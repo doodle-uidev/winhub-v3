@@ -1,0 +1,45 @@
+{
+  "typeTag": "MOBILE PAYMENT & STORE SERVER   ",
+  "thumbnail": "../assets/images/works/01.ak_thumb.png",
+  "featuredOnHome": true,
+  "experienceTitle": "Kotlin 네이티브 기반 고성능 모바일 결제 플랫폼",
+  "date": "2026.05",
+  "homeOrder": 3,
+  "metadata": {
+    "client": "AK PLAZA",
+    "platform": "Android PDA (Mobile 결제 단말기)\nLinux 점포 통신/중계 서버 (Store AP/DB Server)",
+    "role": "Android 네이티브(Kotlin) PDA 결제 어플리케이션 아키텍처 설계 및 구축\nSpring Boot 기반 점포 중계 서버 구축 및 실시간 마스터/매출 TR 분산 처리 개발\n카드사 직승인/VAN 연계, 여전법 IC 보안 인증 연동 및 중앙관제/원격제어 모듈 구현",
+    "period": "2025.07 ~ 2026.05"
+  },
+  "homeDesc": "Kotlin 네이티브 기반 백화점 모바일 결제 PDA 및 점포 분산 중계 서버",
+  "experienceTag": "AK PLAZA / MOBILE PDA PAYMENT",
+  "techStack": [
+    {
+      "key": "Mobile Client",
+      "value": "Kotlin, Android Jetpack, Coroutines, View Binding, Device Kotlin SDK"
+    },
+    {
+      "key": "Server Architecture",
+      "value": "Spring Boot, Java/Kotlin, Linux, L4 로드밸런싱, Active-Standby DB"
+    },
+    {
+      "key": "Data",
+      "value": "SQLite (PDA Local), MS-SQL Server / MySQL (점 서버 DB)"
+    },
+    {
+      "key": "Security & Payment",
+      "value": "여신전문금융업법 IC 결제 보안 인증, KMS 연동 암호화, 직승인·VAN 연계, 간편결제"
+    }
+  ],
+  "subtitle": "Kotlin 네이티브 기반 고속 결제 및 점포 중계 분산 서버 플랫폼",
+  "title": "AK플라자 新 PDA 시스템 구축",
+  "overview": "백화점 현장 결제의 고속 처리를 위해 Kotlin 네이티브 환경과 클린 아키텍처(Layered)를 적용하여 성능과 안정성을 극대화한 모바일 결제 플랫폼 프로젝트입니다.\n\n점 서버(Linux/Spring Boot) 분산 중계 구조를 설계하여 통신 지연을 최소화하고, 승인 시점 즉시 저장 방식을 도입해 결제 단계를 대폭 간소화(10단계 → 6단계)하며 무결락 망취소 프로세스를 실현했습니다.",
+  "id": "ak-pos",
+  "experienceDesc": "백화점 현장 결제의 고속 처리를 위해 Kotlin 네이티브 환경과 클린 아키텍처(Layered)를 적용하여 성능과 안정성을 극대화한 모바일 결제 플랫폼을 구축했습니다. 점 서버 분산 중계 구조를 통해 통신 지연을 최소화하고, 승인 시점 즉시 저장 방식을 도입해 결제 단계를 대폭 간소화(10단계 → 6단계)하며 무결락 망취소 프로세스를 실현했습니다.",
+  "categories": [
+    "app",
+    "solution",
+    "pos"
+  ],
+  "screenshotImg": "../assets/images/works/01.ak.png"
+}

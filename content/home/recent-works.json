@@ -1,0 +1,20 @@
+{
+  "recentWorks": [
+    {
+      "projectId": "abc-mart-pos",
+      "desc": "ABC MART 차세대 POS/SCO/모바일 시스템 구축"
+    },
+    {
+      "projectId": "shinsegae-inc",
+      "desc": "신세계I&C 전기차(EV) 충전관제시스템(Spharos EV CSMS) 구축 및 운영"
+    },
+    {
+      "projectId": "ak-pos",
+      "desc": "AK플라자 新 PDA 시스템 구축"
+    },
+    {
+      "projectId": "lx-hausys",
+      "desc": "LX하우시스 인테리어 IT 개선 프로젝트"
+    }
+  ]
+}

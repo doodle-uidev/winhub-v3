@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WINHUB Content Manager · Decap CMS</title>
+  <!-- <link rel="shortcut icon"
+    href="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/690b4b79b2b59fd6a07eff55_Favicon32.svg"
+    type="image/x-icon" /> -->
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* 포트폴리오 그리드 뷰 썸네일 오른쪽 상단 메인노출 뱃지 */
+    .wh-cms-main-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff !important;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      letter-spacing: -0.02em;
+      z-index: 10;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* 상단 선택 / 저장 관리자 툴바 */
+    .wh-main-selector-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 12px;
+      vertical-align: middle;
+    }
+
+    .wh-cms-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .wh-cms-btn-select {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .wh-cms-btn-select:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .wh-cms-btn-select.is-active {
+      background: #3b82f6;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .wh-cms-btn-save {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .wh-cms-btn-save:hover {
+      background: #059669;
+    }
+
+    .wh-cms-btn-save:disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .wh-cms-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-left: 4px;
+    }
+
+    /* 썸네일 카드 체크박스 오버레이 */
+    .wh-card-checkbox-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 6px;
+      z-index: 25;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .wh-card-checkbox-overlay:hover {
+      background: rgba(15, 23, 42, 0.3);
+    }
+
+    .wh-card-checkbox-overlay.is-checked {
+      background: rgba(16, 185, 129, 0.25);
+      border: 3px solid #10b981;
+    }
+
+    .wh-card-checkbox {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #ffffff;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .wh-card-checkbox-overlay.is-checked .wh-card-checkbox {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .wh-card-checkbox-order {
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    div:has(> #wh-main-selector-bar) {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Decap CMS Core Script -->
+  <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
+
+  <script>
+    // Register Preview Styles for Decap CMS iframe preview
+    (function () {
+      if (typeof CMS !== 'undefined' && typeof CMS.registerPreviewStyle === 'function') {
+        CMS.registerPreviewStyle(`
+          body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 24px;
+            color: #1e293b;
+            line-height: 1.6;
+          }
+          img {
+            max-width: 320px;
+            max-height: 240px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 12px 0;
+            display: block;
+            background: #f8fafc;
+          }
+          h1, h2, h3 { color: #0f172a; margin-top: 16px; margin-bottom: 8px; }
+          p { margin: 6px 0; white-space: pre-line; color: #475569; }
+        `, { raw: true });
+      }
+    })();
+
+    // Local Testing Auto-Login Helper
+    // Automatically clicks the Login button when running in local development mode
+    (function () {
+      var checkInterval = setInterval(function () {
+        var btn = document.querySelector('button');
+        if (btn && btn.textContent && (btn.textContent.includes('Login') || btn.textContent.includes('로그인'))) {
+          var emailInput = document.querySelector('input[type="email"]');
+          if (!emailInput) {
+            btn.click();
+            clearInterval(checkInterval);
+          }
+        }
+      }, 200);
+
+      setTimeout(function () {
+        clearInterval(checkInterval);
+      }, 5000);
+    })();
+
+    // Works Collection "메인노출" Badge Overlay & Batch Selection Manager
+    (function () {
+      var worksCache = null;
+      var lastFetch = 0;
+      var isSelectionMode = false;
+      var selectedIds = []; // Array of entryIds in selection order
+
+      async function fetchWorksData(forceRefresh) {
+        var now = Date.now();
+        if (!forceRefresh && worksCache && now - lastFetch < 2500) return worksCache;
+        try {
+          var res = await fetch('/content/works-manifest.json?t=' + now);
+          if (res.ok) {
+            var manifest = await res.json();
+            var map = {};
+            await Promise.all(
+              manifest.map(async function (item) {
+                try {
+                  var itemRes = await fetch('/content/works/' + encodeURIComponent(item.id) + '.json?t=' + now);
+                  if (itemRes.ok) {
+                    var detail = await itemRes.json();
+                    map[item.id] = detail;
+                  }
+                } catch (_) { }
+              })
+            );
+            worksCache = map;
+            lastFetch = now;
+            return worksCache;
+          }
+        } catch (e) {
+          console.warn('Failed to fetch works data for CMS badges:', e);
+        }
+        return {};
+      }
+
+      // Save via Decap CMS Local Server Backend (Port 8081)
+      async function saveEntryViaDecap(entryId, fullData) {
+        var payload = {
+          action: 'persistEntry',
+          params: {
+            branch: 'main',
+            assets: [],
+            options: {
+              useWorkflow: false,
+              status: 'published',
+              commitMessage: 'Update main featured status: ' + entryId
+            },
+            entry: {
+              slug: entryId,
+              path: 'content/works/' + entryId + '.json',
+              raw: JSON.stringify(fullData, null, 2) + '\n'
+            }
+          }
+        };
+
+        var response = await fetch('http://localhost:8081/api/v1', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Server returned ' + response.status);
+        }
+        return response.json();
+      }
+
+      // Inject / Update Top Selection Toolbar
+      function updateToolbar(works) {
+        var hash = window.location.hash || '';
+        // Only show toolbar in Works collection view
+        if (!hash.includes('/collections/works')) {
+          var bar = document.getElementById('wh-main-selector-bar');
+          if (bar) bar.remove();
+          return;
+        }
+
+        // Target the collection header: find h1 / h2 or header button
+        var addBtn = document.querySelector('a[href*="/collections/works/new"]') ||
+          document.querySelector('button[class*="Button"]') ||
+          document.querySelector('h1, h2');
+        var container = addBtn ? (addBtn.parentElement || addBtn) : null;
+        if (!container) return;
+
+        var bar = document.getElementById('wh-main-selector-bar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'wh-main-selector-bar';
+          bar.className = 'wh-main-selector-bar';
+          bar.innerHTML = [
+            '<button type="button" id="wh-btn-select-main" class="wh-cms-btn wh-cms-btn-select">',
+            '  <span>☑ 메인노출 선택</span>',
+            '</button>',
+            '<button type="button" id="wh-btn-save-main" class="wh-cms-btn wh-cms-btn-save" style="display:none;" disabled>',
+            '  <span>💾 저장 (게시)</span>',
+            '</button>',
+            '<span id="wh-counter" class="wh-cms-counter" style="display:none;">(0/4개 선택)</span>'
+          ].join('');
+
+          // Insert next to add project button or header
+          if (addBtn && addBtn.parentElement) {
+            addBtn.parentElement.insertBefore(bar, addBtn.nextSibling);
+          } else {
+            container.appendChild(bar);
+          }
+
+          // Button click events
+          var selectBtn = document.getElementById('wh-btn-select-main');
+          var saveBtn = document.getElementById('wh-btn-save-main');
+
+          selectBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSelectionMode();
+          });
+
+          saveBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            saveSelectedMainWorks();
+          });
+        }
+
+        // Update counter & save button state
+        var counterEl = document.getElementById('wh-counter');
+        var saveBtn = document.getElementById('wh-btn-save-main');
+        if (counterEl) {
+          counterEl.textContent = '(' + selectedIds.length + '/4개 선택)';
+        }
+        if (saveBtn) {
+          saveBtn.disabled = (selectedIds.length === 0);
+        }
+      }
+
+      function toggleSelectionMode() {
+        isSelectionMode = !isSelectionMode;
+        var selectBtn = document.getElementById('wh-btn-select-main');
+        var saveBtn = document.getElementById('wh-btn-save-main');
+        var counterEl = document.getElementById('wh-counter');
+
+        if (isSelectionMode) {
+          if (selectBtn) {
+            selectBtn.classList.add('is-active');
+            selectBtn.innerHTML = '<span>✕ 선택 취소</span>';
+          }
+          if (saveBtn) saveBtn.style.display = 'inline-flex';
+          if (counterEl) counterEl.style.display = 'inline-block';
+
+          // Initialize selectedIds from currently featured items
+          fetchWorksData().then(function (works) {
+            var currentFeatured = [];
+            Object.keys(works).forEach(function (id) {
+              var d = works[id];
+              if (d && (d.featuredOnHome === true || d.featuredOnHome === 'true')) {
+                currentFeatured.push({ id: id, order: d.homeOrder || 999 });
+              }
+            });
+            currentFeatured.sort(function (a, b) { return a.order - b.order; });
+            selectedIds = currentFeatured.map(function (item) { return item.id; });
+            updateBadgesAndCheckboxes();
+          });
+        } else {
+          if (selectBtn) {
+            selectBtn.classList.remove('is-active');
+            selectBtn.innerHTML = '<span>☑ 메인노출 선택</span>';
+          }
+          if (saveBtn) saveBtn.style.display = 'none';
+          if (counterEl) counterEl.style.display = 'none';
+          updateBadgesAndCheckboxes();
+        }
+      }
+
+      function onCardCheckToggle(entryId, e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var idx = selectedIds.indexOf(entryId);
+        if (idx >= 0) {
+          // Deselect
+          selectedIds.splice(idx, 1);
+        } else {
+          // Check max 4
+          if (selectedIds.length >= 4) {
+            alert('⚠️ 메인 노출은 최대 4개까지만 선택할 수 있습니다.\n기존에 선택된 항목을 해제한 후 다시 선택해 주세요.');
+            return;
+          }
+          selectedIds.push(entryId);
+        }
+
+        updateToolbar();
+        updateBadgesAndCheckboxes();
+      }
+
+      async function saveSelectedMainWorks() {
+        if (!confirm('선택된 ' + selectedIds.length + '개의 프로젝트를 메인(index.html) RECENT WORKS 영역에 게시하시겠습니까?')) {
+          return;
+        }
+
+        var saveBtn = document.getElementById('wh-btn-save-main');
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<span>⏳ 저장 및 게시 중...</span>';
+        }
+
+        try {
+          var works = await fetchWorksData(true);
+          var allIds = Object.keys(works);
+
+          // Update each work JSON
+          for (var i = 0; i < allIds.length; i++) {
+            var id = allIds[i];
+            var data = works[id];
+            if (!data) continue;
+
+            var chosenIdx = selectedIds.indexOf(id);
+            var isFeatured = chosenIdx >= 0;
+            var orderNum = isFeatured ? (chosenIdx + 1) : null;
+
+            // Only persist if changed
+            if (data.featuredOnHome !== isFeatured || data.homeOrder !== orderNum) {
+              data.featuredOnHome = isFeatured;
+              data.homeOrder = orderNum;
+              if (isFeatured && !data.homeDesc) {
+                data.homeDesc = data.subtitle || data.title || '';
+              }
+              await saveEntryViaDecap(id, data);
+            }
+          }
+
+          alert('✅ 성공적으로 저장 및 게시되었습니다!\n메인 화면(index.html)에 반영되었습니다.');
+          isSelectionMode = false;
+          var selectBtn = document.getElementById('wh-btn-select-main');
+          if (selectBtn) {
+            selectBtn.classList.remove('is-active');
+            selectBtn.innerHTML = '<span>☑ 메인노출 선택</span>';
+          }
+          if (saveBtn) saveBtn.style.display = 'none';
+          var counterEl = document.getElementById('wh-counter');
+          if (counterEl) counterEl.style.display = 'none';
+
+          // Refresh cache
+          await fetchWorksData(true);
+          updateBadgesAndCheckboxes();
+        } catch (err) {
+          console.error('Error saving main featured works:', err);
+          alert('❌ 저장 중 오류가 발생했습니다: ' + (err.message || err));
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<span>💾 저장 (게시)</span>';
+          }
+        }
+      }
+
+      function updateBadgesAndCheckboxes() {
+        fetchWorksData().then(function (works) {
+          if (!works) return;
+          updateToolbar(works);
+
+          // 1. Grid View Card Images: a[href*="/collections/works/entries/"]
+          var cards = document.querySelectorAll('a[href*="/collections/works/entries/"]');
+          cards.forEach(function (card) {
+            var href = card.getAttribute('href') || '';
+            var match = href.match(/\/collections\/works\/entries\/([^/?#]+)/);
+            if (!match) return;
+            var entryId = decodeURIComponent(match[1]);
+            var data = works[entryId];
+
+            // 1) Ensure card image container has relative positioning
+            var imgContainer = card.querySelector('div') || card;
+            imgContainer.style.position = 'relative';
+
+            // 2) Main badge handling (when NOT in selection mode)
+            var existingBadge = card.querySelector('.wh-cms-main-badge');
+            var isFeatured = data && (data.featuredOnHome === true || data.featuredOnHome === 'true');
+            var orderText = (data && data.homeOrder) ? ' #' + data.homeOrder : '';
+
+            if (!isSelectionMode && isFeatured) {
+              if (!existingBadge) {
+                var badge = document.createElement('div');
+                badge.className = 'wh-cms-main-badge';
+                badge.innerHTML = '★ 메인노출' + orderText;
+                imgContainer.appendChild(badge);
+              } else {
+                existingBadge.style.display = 'inline-flex';
+                existingBadge.innerHTML = '★ 메인노출' + orderText;
+              }
+            } else if (existingBadge) {
+              if (isSelectionMode) {
+                existingBadge.style.display = 'none';
+              } else {
+                existingBadge.remove();
+              }
+            }
+
+            // 3) Selection Checkbox Overlay handling (when in selection mode)
+            var existingOverlay = card.querySelector('.wh-card-checkbox-overlay');
+            if (isSelectionMode) {
+              var isChecked = selectedIds.indexOf(entryId) >= 0;
+              var checkOrder = isChecked ? (selectedIds.indexOf(entryId) + 1) : '';
+
+              if (!existingOverlay) {
+                var overlay = document.createElement('div');
+                overlay.className = 'wh-card-checkbox-overlay' + (isChecked ? ' is-checked' : '');
+                overlay.innerHTML = '<div class="wh-card-checkbox"><span class="wh-card-checkbox-order">' + (isChecked ? checkOrder : '') + '</span></div>';
+                overlay.addEventListener('click', function (e) {
+                  onCardCheckToggle(entryId, e);
+                });
+                imgContainer.appendChild(overlay);
+              } else {
+                existingOverlay.className = 'wh-card-checkbox-overlay' + (isChecked ? ' is-checked' : '');
+                var orderSpan = existingOverlay.querySelector('.wh-card-checkbox-order');
+                if (orderSpan) orderSpan.textContent = isChecked ? checkOrder : '';
+              }
+            } else if (existingOverlay) {
+              existingOverlay.remove();
+            }
+          });
+        });
+      }
+
+      setInterval(updateBadgesAndCheckboxes, 1000);
+      window.addEventListener('hashchange', function () {
+        setTimeout(updateBadgesAndCheckboxes, 300);
+      });
+    })();
+  </script>
+</body>
+
+</html>

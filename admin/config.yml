@@ -1,0 +1,102 @@
+# ==============================================================================
+# WINHUB Renewal - Decap CMS Configuration
+# File: admin/config.yml
+# ==============================================================================
+
+# Enable Local Backend Proxy for offline / local testing without Git credentials
+local_backend:
+  url: "http://localhost:8081/api/v1"
+  allowed_hosts: ["localhost", "127.0.0.1"]
+
+# Production Git Backend (GitHub + Cloudflare Pages Functions)
+backend:
+  name: github
+  repo: doodleb75/winhub-v2
+  branch: main
+  base_url: https://winhub-v2.pages.dev
+  auth_endpoint: api/auth
+
+# Media Upload Storage
+media_folder: "assets/images/works"
+public_folder: "/assets/images/works"
+
+# Editor UI
+site_url: "https://winhub-v2.pages.dev"
+display_url: "https://winhub-v2.pages.dev"
+locale: "ko"
+
+collections:
+  # ----------------------------------------------------------------------------
+  # 1. WORKS (Portfolio Showcase & Detail Pages)
+  # ----------------------------------------------------------------------------
+  - name: "works"
+    label: "포트폴리오 (Works)"
+    label_singular: "포트폴리오 프로젝트"
+    folder: "content/works"
+    create: true
+    slug: "{{id}}"
+    format: "json"
+    extension: "json"
+    summary: "{{title}} ({{metadata.client}}) - {{date}}"
+    sortable_fields: ["date", "title", "id"]
+    fields:
+      - { label: "프로젝트 식별자 (Slug/ID)", name: "id", widget: "string", hint: "영문 소문자와 하이픈으로 입력 (예: abc-mart-pos, ak-pos)" }
+      - { label: "메인 노출 여부 (최대 4개)", name: "featuredOnHome", widget: "boolean", default: false, hint: "체크 시 포트폴리오 목록 카드에 '메인노출' 배지가 표시되고 메인 화면(index.html) RECENT WORKS 영역에 노출됩니다." }
+      - { label: "메인 노출 순서 (1~4)", name: "homeOrder", widget: "number", value_type: "int", min: 1, max: 4, required: false, hint: "메인 노출 순서 번호 (1번이 최상단)" }
+      - { label: "메인용 설명문 (미입력시 서브타이틀 사용)", name: "homeDesc", widget: "string", required: false, hint: "메인화면 RECENT WORKS 리스트 우측에 표시될 설명문" }
+      - { label: "프로젝트 타이틀", name: "title", widget: "string" }
+      - { label: "서브 타이틀 (간략 설명)", name: "subtitle", widget: "string" }
+      - { label: "카테고리 태그", name: "categories", widget: "select", multiple: true, options: ["web", "app", "pos", "solution"] }
+      - { label: "완료 년월", name: "date", widget: "string", default: "2025.11" }
+      - { label: "분야 태그 (상단 우측)", name: "typeTag", widget: "string", default: "POS SYSTEM ADVANCEMENT" }
+      - { label: "목록 썸네일 이미지", name: "thumbnail", widget: "image" }
+
+      # S.01 Project Overview
+      - { label: "프로젝트 개요 (줄바꿈 문단)", name: "overview", widget: "text", hint: "문단 구분을 위해 빈 줄(Enter 2번)로 입력하십시오." }
+
+      # S.01 Technical Stack
+      - label: "기술 스택 (Technical Stack)"
+        name: "techStack"
+        widget: "list"
+        summary: "{{fields.key}}: {{fields.value}}"
+        fields:
+          - { label: "구분 (항목명)", name: "key", widget: "string" }
+          - { label: "기술 내용 (스택명)", name: "value", widget: "string" }
+
+      # S.01 Metadata Grid
+      - label: "프로젝트 메타 정보"
+        name: "metadata"
+        widget: "object"
+        fields:
+          - { label: "Client (고객사)", name: "client", widget: "string" }
+          - { label: "Platform (플랫폼)", name: "platform", widget: "string" }
+          - { label: "Role (수행 역할 - 줄바꿈 가능)", name: "role", widget: "text" }
+          - { label: "Period (수행 기간)", name: "period", widget: "string" }
+
+      # S.02 Screenshots
+      - { label: "스크린샷 목업 이미지", name: "screenshotImg", widget: "image" }
+      - { label: "스크린샷 상단 태그", name: "experienceTag", widget: "string", default: "ABC MART / POS EXPERIENCE" }
+      - { label: "스크린샷 섹션 헤드라인", name: "experienceTitle", widget: "string", default: "매장 판매의 흐름을 하나의 화면으로" }
+      - { label: "스크린샷 상세 설명문", name: "experienceDesc", widget: "text" }
+
+  # ----------------------------------------------------------------------------
+  # 2. ABOUT (History Cylinder & Milestones)
+  # ----------------------------------------------------------------------------
+  - name: "about"
+    label: "회사 소개 (About)"
+    files:
+      - name: "history"
+        label: "연혁 관리 (History)"
+        file: "content/about/history.json"
+        format: "json"
+        media_folder: "assets/images/about"
+        public_folder: "/assets/images/about"
+        fields:
+          - label: "연혁 목록"
+            name: "history"
+            widget: "list"
+            summary: "{{fields.year}}년 - {{fields.description}}"
+            fields:
+              - { label: "년도", name: "year", widget: "string", hint: "예: 2026" }
+              - { label: "썸네일 이미지", name: "thumbnail", widget: "image", hint: "연혁 해당 년도 대표 이미지" }
+              - { label: "설명 (줄바꿈 문단)", name: "description", widget: "text", hint: "줄바꿈으로 여러 항목 입력 가능" }

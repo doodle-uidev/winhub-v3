@@ -1,0 +1,16 @@
+# Large video originals (Cloudflare Pages 25MB limit)
+assets/mp4/original/
+
+# Temporary and scratch folders
+scratch/
+backups/
+backup/
+.temp_browser/
+
+# OS / Editor generated
+.DS_Store
+Thumbs.db
+*.log
+
+# Node dependencies
+node_modules/

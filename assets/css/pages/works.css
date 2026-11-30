@@ -1,0 +1,378 @@
+/* ==========================================================================
+   프로젝트 실적 목록 전용 스타일 (Works Showcase)
+   ========================================================================== */
+
+/* 1. 히어로 섹션 (#hero) - 공통 레이아웃은 custom.css 기준 */
+
+/* 2. 섹션 인트로 타이틀 */
+.wh-works-intro {
+  background-color: #ffffff;
+  color: #151515;
+  padding: 42px var(--_spacings---site-margin, 2.5rem) 150px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wh-works-intro__inner {
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+  position: relative;
+}
+
+.wh-works-intro__inner .eyebrows {
+  float: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 2.2rem;
+  margin-bottom: 0.8rem;
+  padding-top: 0;
+  margin-top: 0.65rem;
+  position: static;
+}
+
+.wh-works-intro__title {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(2rem, 3.33vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #151515;
+  margin: 0;
+  padding: 0;
+  word-break: keep-all;
+}
+
+/* 3. 프로젝트 카드 그리드 및 필터 */
+.wh-works-showcase {
+  background-color: #ffffff;
+  color: #151515;
+  padding: 40px var(--_spacings---site-margin, 2.5rem) 160px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wh-works-showcase__inner {
+  margin: 0 auto;
+  width: 100%;
+  /* max-width: 1440px; */
+}
+
+.wh-showcase-header {
+  margin-bottom: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5.8rem;
+}
+
+.wh-showcase-title {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(2.2rem, 3.4vw, 62px);
+  font-weight: 800;
+
+  text-align: center;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #151515;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* 카테고리 필터 탭 */
+.wh-filter-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wh-filter-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #777777;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.wh-filter-btn:hover {
+  color: #151515;
+  background-color: #f3f3f5;
+}
+
+.wh-filter-btn.is-active {
+  background-color: #ff7f00;
+  color: #ffffff;
+  font-weight: 700;
+  border-color: #ff7f00;
+
+}
+
+/* 3열 카드 그리드 */
+.wh-works-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 32px;
+  width: 100%;
+}
+
+
+
+.wh-works-card.is-hidden {
+  display: none;
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* 프로젝트 썸네일 목업 영역 */
+.wh-works-card__visual {
+  width: 100%;
+  aspect-ratio: 596 / 420;
+  min-height: auto;
+  background-color: #f5f5f5;
+  /* border: 1px solid rgba(212, 212, 212, 0.6); */
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  /* transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease; */
+}
+
+.wh-works-card {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: opacity, transform;
+}
+
+.wh-works-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff7f00;
+  transition: border-color 0.3s ease;
+  z-index: 10;
+
+}
+
+.wh-works-card:hover .wh-works-card__visual {
+  background-color: #fbfbfb;
+}
+
+img.wh-works-card__img {
+  width: 70%;
+  transition: transform 0.25s ease-out;
+}
+
+.wh-works-card:hover .wh-works-card__img {
+  width: 80%;
+  transform: scale(1.04);
+  transition: transform 0.35s ease;
+}
+
+/* 카드 하단 텍스트 정보 */
+.wh-works-card__info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  background-color: #ffffff;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 태그 및 연도 표시 */
+.wh-works-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wh-works-card__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #151515;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.wh-works-card__date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a8a8a;
+  letter-spacing: 0;
+}
+
+.wh-works-card__title {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(20px, 1.45vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #151515;
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.wh-works-card:hover .wh-works-card__title {
+  color: #ff7f00;
+}
+
+.wh-works-card__sub {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #595959;
+  line-height: 1.5;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 상세보기 링크 (VIEW CASE) */
+.wh-works-card__footer {
+  display: flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.wh-works-card__view {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8a8a8a;
+  transition: color 0.25s ease;
+}
+
+.wh-works-card:hover .wh-works-card__view {
+  color: #ff7f00;
+}
+
+.wh-works-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a8a8a;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.wh-works-card:hover .wh-works-card__arrow {
+  transform: translateX(4px);
+  color: #ff7f00;
+}
+
+/* 반응형 (태블릿 / 모바일) */
+@media screen and (max-width: 1100px) {
+  .wh-works-showcase__inner {
+    max-width: 100%;
+  }
+
+  .wh-works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 44px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .wh-works-intro {
+    padding-top: 42px;
+    padding-bottom: 28px;
+  }
+
+  .wh-works-showcase {
+    padding-top: 28px;
+    padding-bottom: 120px;
+  }
+
+  .wh-showcase-header {
+    margin-bottom: 2.5rem;
+    gap: 1.4rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .wh-works-grid {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+
+  .wh-works-intro {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+
+  .wh-works-intro .eyebrows,
+  .wh-works-intro .wh-eyebrow-tag {
+    float: none;
+    margin-right: 0;
+    margin-bottom: 1.25rem;
+    margin-top: 0;
+  }
+
+  .wh-works-intro .wh-works-intro__title {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .wh-works-showcase {
+    padding-top: 20px;
+    padding-bottom: 90px;
+  }
+
+  .wh-showcase-header {
+    margin-bottom: 2rem;
+    gap: 1.2rem;
+  }
+
+  .wh-filter-tabs {
+    gap: 8px;
+  }
+
+  .wh-filter-btn {
+    font-size: 13px;
+    padding: 6px 14px;
+  }
+
+  .wh-works-card__visual {
+    padding: 1.2rem;
+  }
+}

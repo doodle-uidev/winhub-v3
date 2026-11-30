@@ -1,0 +1,44 @@
+{
+  "typeTag": "ENTERPRISE INTEGRATION & CLOUD",
+  "thumbnail": "../assets/images/works/04.lxhausys_thumb.png",
+  "featuredOnHome": true,
+  "experienceTitle": "API Gateway 기반 엔터프라이즈 통합 및 현대화",
+  "date": "2024.05",
+  "homeOrder": 4,
+  "metadata": {
+    "client": "LX하우시스",
+    "platform": "Web Application (대리점 파트너포털 ‘지인스페이스’ 및 판매기준정보 어드민)\nHybrid Cloud Integration Platform (온프레미스 기간계 + 클라우드 SaaS 연계)",
+    "role": "판매기준정보 및 주문 시스템 엔터프라이즈 아키텍처 설계/SI 구축 총괄\n판매 BOM 모델링, 복합 견적 산출 로직 구현 및 표준 REST API 설계\nSaaS 3D 설계 툴(CooHom) 연동 인터페이스 및 기간계 실시간 데이터 파이프라인 구축",
+    "period": "2023.06 ~ 2024.05"
+  },
+  "homeDesc": "API Gateway 및 Kafka 기반 실시간 데이터 파이프라인 엔터프라이즈 현대화",
+  "experienceTag": "LX HAUSYS / ENTERPRISE INTEGRATION ",
+  "techStack": [
+    {
+      "key": "Data Pipeline & Sync",
+      "value": "CDC (Oracle GoldenGate, Debezium Log Miner), Apache Kafka"
+    },
+    {
+      "key": "Backend & Gateway",
+      "value": "Java, Spring Boot, API Gateway, OAuth2 / JWT 기반 Auth Service"
+    },
+    {
+      "key": "Database & Cache",
+      "value": "RDBMS (Master/Replica 분산 구조), Redis (In-Memory Cache)"
+    },
+    {
+      "key": "External Integration",
+      "value": "CooHom (SaaS 3D Cloud CAD), WINS (창호 주문), SAP ERP/MDM"
+    }
+  ],
+  "subtitle": "API Gateway 기반 RESTful 아키텍처 및 Kafka 실시간 데이터 파이프라인 현대화",
+  "title": "LX하우시스 인테리어 IT 개선 프로젝트",
+  "overview": "기존 DB Link의 높은 결합도를 탈피하여 API Gateway 기반 RESTful 아키텍처와 JWT 인증 체계로 전면 현대화한 엔터프라이즈 통합 프로젝트입니다.\n\n판매 BOM 구조화 및 실시간 견적 산출 엔진을 구축하고, 이기종 기간계(ERP/MDM) 및 대용량 트랜잭션의 데이터 정합성을 보장하기 위해 CDC 및 Kafka 기반 실시간 데이터 파이프라인을 수립했습니다.",
+  "id": "lx-hausys",
+  "experienceDesc": "기존 DB Link 중심의 높은 결합도를 탈피하고 API Gateway 기반 RESTful 아키텍처와 JWT 인증으로 현대화하여, 판매 BOM 구조화와 실시간 견적 산출, 그리고 대용량 트랜잭션의 데이터 정합성을 보장하는 엔터프라이즈 통합을 이룹니다.",
+  "categories": [
+    "web",
+    "solution"
+  ],
+  "screenshotImg": "../assets/images/works/04.lxhausys.png"
+}

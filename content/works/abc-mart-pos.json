@@ -1,0 +1,45 @@
+{
+  "typeTag": "POS SYSTEM ADVANCEMENT",
+  "thumbnail": "../assets/images/works/02.abc_thumb.png",
+  "featuredOnHome": true,
+  "experienceTitle": "C# One-Source 기반 멀티 디바이스 통합 고성능 결제 인프라",
+  "date": "2025.12",
+  "homeOrder": 1,
+  "metadata": {
+    "client": "ABC MART",
+    "platform": "Windows POS (일반 POS / SCO 무인 키오스크)\nMobile Tablet POS (iOS, Android)",
+    "role": "POS/SCO/모바일 클라이언트 아키텍처 설계 및 C#/.NET MAUI SI 구축\nMVVM 기반 UI/UX 설계 및 XAML 퍼블리싱\n실시간 동기화 통신 서버 개발 및 결제/주변기기(POS for .NET) 제어 모듈 연동",
+    "period": "2025.04 ~ 2025.12"
+  },
+  "homeDesc": "C# One-Source 멀티 디바이스 POS/SCO/모바일 시스템 구축",
+  "experienceTag": "ABC MART / MULTI-DEVICE POS INFRASTRUCTURE",
+  "techStack": [
+    {
+      "key": "Core & Architecture",
+      "value": "C#, .NET Framework, .NET MAUI (Cross-Platform), MVVM Pattern"
+    },
+    {
+      "key": "UI/UX",
+      "value": "XAML, WPF, DevExpress"
+    },
+    {
+      "key": "Device & Protocol",
+      "value": "POS for .NET, OPOS, Serial/USB, REST API, Socket"
+    },
+    {
+      "key": "Data & Security",
+      "value": "SQLite, MS-SQL, 통합승인 Agent 모듈화(여전법 보안인증 대상 분리), SSL/TLS, VPN"
+    }
+  ],
+  "subtitle": "C# One-Source 멀티 디바이스 결제 인프라 & 실시간 동기화",
+  "title": "ABC MART 차세대 POS/SCO/모바일 시스템 구축",
+  "overview": "C# One-Source 멀티 디바이스 아키텍처를 기반으로 Windows 일반 POS, 무인 SCO, 모바일 태블릿 환경을 통합 구현한 고성능 결제 인프라 프로젝트입니다.\n\n기존 소켓 통신을 고성능 RESTful API로 전면 전환하여 마스터/프로모션의 실시간 동기화를 달성하고, 무결락 TR 전송 및 자동 망취소 메커니즘을 구축하여 결제 신뢰성을 극대화했습니다.",
+  "id": "abc-mart-pos",
+  "experienceDesc": "C# One-Source 멀티 디바이스 아키텍처를 기반으로 Windows 일반 POS, 무인 SCO, 모바일 태블릿 환경을 통합 구현했습니다. 기존 소켓 통신을 고성능 RESTful API로 전면 전환하여 마스터 및 프로모션의 실시간 동기화를 달성하고, 무결락 TR 전송과 자동 망취소 메커니즘을 구축하여 결제 신뢰성을 극대화했습니다.",
+  "categories": [
+    "pos",
+    "solution",
+    "app"
+  ],
+  "screenshotImg": "../assets/images/works/02.abc.png"
+}

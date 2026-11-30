@@ -1,0 +1,1575 @@
+/* ==========================================================================
+   회사 소개 페이지 전용 스타일 (About WINHUB)
+   ========================================================================== */
+
+/* 1. 히어로 섹션 (#hero) - 공통 레이아웃은 custom.css 기준 */
+.wh-hero-scroll svg {
+  width: 14px;
+  height: 14px;
+  animation: wh-hero-bounce 1.9s infinite ease-in-out;
+}
+
+@keyframes wh-hero-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* 2. 회사 비전 및 CEO 메시지 섹션 */
+.section_about.wh-s01-about-section {
+  background-color: #ffffff;
+  color: #151515;
+  padding: 42px var(--_spacings---site-margin, 2.5rem) 160px;
+  grid-row-gap: 3.5rem;
+  row-gap: 3.5rem;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.section_about.wh-s01-about-section>.intro {
+  display: block;
+  padding-right: 0;
+  width: 100%;
+  margin: 0 0 9.5rem 0;
+}
+
+.section_about.wh-s01-about-section>.intro .eyebrows {
+  float: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 2.2rem;
+  margin-bottom: 0.8rem;
+  padding-top: 0;
+  margin-top: 0.65rem;
+  position: static;
+}
+
+/* 좌우 분할 레이아웃 (Figma 1:1 비율: 좌측 46fr : 우측 54fr - column-gap 포함 100% 가두기) */
+.section_about.wh-s01-about-section>.content {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  column-gap: clamp(2.5rem, 4.2vw, 68px);
+  align-items: start;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+/* 좌측 컬럼: 100vh 세로 확장 및 슬림 비율 이미지 카드 */
+.wh-about-split__visual-col {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.wh-about-split__visual-col .image-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  background-color: #f5f5f5;
+}
+
+.wh-about-split__visual-col .image-wrapper img.image-p.is-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 16px;
+}
+
+/* 우측 컬럼: 텍스트 콘텐츠 (Webflow .align-r 덮어씀 방지 및 강제 좌측 정렬) */
+.wh-about-split__content-col,
+.content_column.wh-about-split__content-col,
+.content_column.align-r.wh-about-split__content-col {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CEO 인사말 및 기업 철학 (Figma 1:1 배치 및 우측 마킹 비율 정렬 - 좌측 기준 정렬) */
+.wh-ceo-block {
+  min-height: 80vh;
+  height: 80vh;
+  /* width: calc(100% - clamp(3.5rem, 6.5vw, 8.5rem)); */
+  width: calc(100% - clamp(3.5rem, 17.5vw, 24.5rem));
+  max-width: 100%;
+  margin: 0 auto 0 0 !important;
+  align-self: flex-start !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* 배경 실루엣: 우측 기준선(빨간 마킹)에 정렬 */
+.wh-ceo-block__silhouette {
+  position: absolute;
+  right: 0;
+  bottom: 0.8rem;
+  height: clamp(460px, 66vh, 680px);
+  max-height: 85%;
+  width: auto;
+  max-width: 55%;
+  opacity: 0.92;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* 상단 제목: 좌측 상단 정렬 */
+.wh-ceo-block__heading {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(2.2rem, 3.2vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #151515;
+  margin: 0;
+  text-transform: uppercase;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+/* 메인 카피: 피그마 및 마킹 기준선(빨간 선) 시작 정렬 */
+.wh-ceo-block__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+  text-align: left;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wh-ceo-block__quote {
+  font-family: 'Pretendard', sans-serif;
+  font-size: clamp(1.4rem, 2.05vw, 38px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #151515;
+  margin: 0;
+  word-break: keep-all;
+  text-align: left;
+}
+
+/* 대표이사 직함: 우측 기준선(빨간 마킹) 실루엣 다리 우측 정렬 */
+.wh-ceo-block__meta {
+  font-family: 'Pretendard', 'JetBrains Mono', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #555555;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* 4대 핵심 가치 지그재그 계단식 순차 배치 (01 아래 -> 02, 02 아래 -> 03, 03 아래 -> 04) */
+.wh-pillars-block {
+  padding-top: 4rem;
+  width: calc(100% - clamp(7.5rem, 13.5vw, 18.5rem));
+  max-width: 100%;
+  margin: 0 auto 0 0 !important;
+  align-self: flex-start !important;
+  box-sizing: border-box;
+}
+
+.wh-pillars-zigzag {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2rem, 3.5vw, 48px);
+  row-gap: clamp(2.5rem, 4vw, 4rem);
+  width: 100%;
+}
+
+.wh-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0rem 0 0rem 1.5rem;
+  border-left: 1px solid rgba(21, 21, 21, 0.15);
+  min-height: 260px;
+  background-color: #ffffff;
+  isolation: isolate;
+  transition: transform 0.3s ease;
+  box-sizing: border-box;
+}
+
+.wh-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 1px;
+  height: 100%;
+  background-color: #151515;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wh-pillar-card:hover::before {
+  transform: scaleY(1);
+}
+
+/* PC 버전: 01 아래에 02, 02 아래에 03, 03 아래에 04가 이어지는 계단식 지그재그 Grid 배치 */
+.wh-pillar-card.is-trust {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 0;
+}
+
+.wh-pillar-card.is-tech {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.wh-pillar-card.is-synergy {
+  grid-column: 1;
+  grid-row: 3;
+  margin-top: 0;
+}
+
+.wh-pillar-card.is-precision {
+  grid-column: 2;
+  grid-row: 4;
+  margin-top: 0;
+}
+
+/* .wh-pillar-card:hover handled via ::before */
+
+.wh-pillar-card__top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 8.3rem;
+}
+
+.wh-pillar-card__num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 400;
+  color: #999999;
+}
+
+.wh-pillar-card__icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #151515;
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wh-pillar-card__icon img,
+.wh-pillar-card__icon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  overflow: visible;
+}
+
+.wh-pillar-svg__part {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), fill 0.35s ease, color 0.35s ease;
+}
+
+.wh-pillar-card:hover .wh-pillar-card__icon {
+  color: #ffa600;
+}
+
+/* 01. TRUST: Cube fades/shrinks away, hand lifts, sprout blooms up */
+.is-trust-svg .is-sprout {
+  opacity: 0;
+}
+
+.is-trust-svg .is-sprout-stem {
+  transform-origin: center bottom;
+  transform: scaleY(0);
+}
+
+.is-trust-svg .is-sprout-leaf-left {
+  transform-origin: right bottom;
+  transform: scale(0.25) rotate(22deg);
+}
+
+.is-trust-svg .is-sprout-leaf-right {
+  transform-origin: left bottom;
+  transform: scale(0.25) rotate(-22deg);
+}
+
+.wh-pillar-card:hover .is-trust-svg .is-hand {
+  transform: translateY(-2.5px);
+}
+
+.wh-pillar-card:hover .is-trust-svg .is-cube {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.wh-pillar-card:hover .is-trust-svg .is-sprout {
+  opacity: 1;
+}
+
+.wh-pillar-card:hover .is-trust-svg .is-sprout-stem {
+  transform: scaleY(1);
+}
+
+.wh-pillar-card:hover .is-trust-svg .is-sprout-leaf-left,
+.wh-pillar-card:hover .is-trust-svg .is-sprout-leaf-right {
+  transform: scale(1) rotate(0deg);
+  transition-delay: 0.08s;
+}
+
+/* 02. TECH: Outer circuit expands slightly, inner core rotates 90deg & scales */
+.wh-pillar-card:hover .is-tech-svg .is-circuit {
+  transform: scale(1.05);
+}
+
+.wh-pillar-card:hover .is-tech-svg .is-core {
+  transform: rotate(90deg) scale(1.15);
+}
+
+/* 03. SYNERGY: Center hub rotates around its exact circle center (40.12, 45.02), 3 members converge toward center */
+.is-synergy-svg .is-hub {
+  transform-box: view-box;
+  transform-origin: 40.12px 45.02px;
+}
+
+.wh-pillar-card:hover .is-synergy-svg .is-hub {
+  transform: rotate(120deg) scale(1.08);
+}
+
+.wh-pillar-card:hover .is-synergy-svg .is-person-top {
+  transform: translateY(3px);
+}
+
+.wh-pillar-card:hover .is-synergy-svg .is-person-left {
+  transform: translate(3px, -2px);
+}
+
+.wh-pillar-card:hover .is-synergy-svg .is-person-right {
+  transform: translate(-3px, -2px);
+}
+
+/* 04. PRECISION: Pencil glides diagonally, ruler expands in counterpoint */
+.wh-pillar-card:hover .is-precision-svg .is-pencil {
+  transform: translate(4px, -4px);
+}
+
+.wh-pillar-card:hover .is-precision-svg .is-ruler {
+  transform: translate(-2px, 2px) scale(1.04);
+}
+
+.wh-pillar-card__name {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(1.8rem, 2.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #151515;
+  margin: 0 0 1.25rem 0;
+  text-transform: uppercase;
+}
+
+.wh-pillar-card__desc {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: #666666;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 3. 연혁 타임라인 원통 슬라이더 (#history) */
+.wh-about-history-intro {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+  padding: 80px var(--_spacings---site-margin, 2.5rem) 40px !important;
+  position: relative !important;
+  z-index: 30 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  isolation: isolate;
+}
+
+.wh-about-history-intro__inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 31 !important;
+}
+
+.wh-about-history-intro__inner .eyebrows {
+  float: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  margin-right: 2.2rem !important;
+  margin-bottom: 0.8rem !important;
+  padding-top: 0 !important;
+  margin-top: 0.65rem !important;
+  position: static !important;
+}
+
+.wh-about-history-intro__title {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif !important;
+  font-size: clamp(2rem, 3.33vw, 64px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  color: #151515 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  word-break: keep-all !important;
+}
+
+.section_partners.wh-about-history-cylinder {
+  background-color: #ffffff !important;
+  color: #151515 !important;
+  padding-top: 50px !important;
+  margin-top: 0 !important;
+  position: relative !important;
+  z-index: 5 !important;
+  overflow: visible;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* site-styles.js 전역 margin-top: -10em 음수 마진 덮어씀 방지 (데스크톱 및 공통) */
+.section_partners.wh-about-history-cylinder>.content.is-12-col {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+.wh-about-history-mobile-header {
+  display: none;
+}
+
+.cylindar__wrapper {
+  position: relative;
+}
+
+/* 플로팅 연혁 썸네일 슬롯 */
+.wh-history-center-thumb-slot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.wh-history-thumb-frame {
+  position: relative;
+  width: 100%;
+  height: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.wh-history-thumb {
+  position: absolute;
+  top: 50%;
+  width: clamp(160px, 13.5vw, 300px);
+  aspect-ratio: 4 / 3;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  border: 1px solid rgba(21, 21, 21, 0.08);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.4s;
+  will-change: opacity, transform;
+}
+
+/* 좌측 연혁 썸네일: 좌측 인디케이터와 중앙 연혁 텍스트의 정중앙 배치 */
+.wh-history-thumb.is-left {
+  left: calc(25% - 135px);
+  right: auto;
+  transform: translateY(-50%) translateX(calc(-50% - 20px)) scale(0.96);
+}
+
+/* 우측 연혁 썸네일: 우측 인디케이터와 중앙 연혁 텍스트의 정중앙 배치 */
+.wh-history-thumb.is-right {
+  right: calc(25% - 135px);
+  left: auto;
+  transform: translateY(-50%) translateX(calc(50% + 20px)) scale(0.96);
+}
+
+/* 활성 썸네일 위치 */
+.wh-history-thumb.is-left.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(-50%) scale(1);
+}
+
+.wh-history-thumb.is-right.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(50%) scale(1);
+}
+
+@media screen and (max-width: 1200px) {
+  .wh-history-center-thumb-slot,
+  .wh-history-thumb {
+    display: none !important;
+  }
+}
+
+.wh-history-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 원통 타임라인 중앙 정렬 */
+.section_partners.wh-about-history-cylinder .cylindar__text__wrapper {
+  margin: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.section_partners.wh-about-history-cylinder .cylindar__text__item.wh-history-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  padding: 0;
+  overflow: visible;
+  backface-visibility: hidden;
+}
+
+.wh-history-item__row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  text-align: left;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  white-space: nowrap;
+}
+
+.wh-history-year {
+  font-family: 'Helvetica Now Display', Arial, sans-serif;
+  font-size: clamp(3.2rem, 4.5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  min-width: 140px;
+  text-align: right;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.wh-history-year.is-multi-year {
+  font-size: clamp(3.2rem, 4.5vw, 68px);
+  line-height: 0.9;
+  gap: 0;
+}
+
+.wh-history-year.is-multi-year span {
+  display: block;
+}
+
+.wh-history-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #666666;
+  opacity: 0.3;
+  transition: opacity 0.4s ease, color 0.4s ease;
+  word-break: keep-all;
+  min-width: 280px;
+  max-width: clamp(300px, 26vw, 460px);
+  text-align: left;
+  white-space: normal;
+}
+
+.wh-history-desc p {
+  margin: 0;
+  padding: 0;
+}
+
+.wh-history-item.is-active-item .wh-history-desc,
+.cylindar__text__item:has(.is-active) .wh-history-desc,
+.wh-history-year.is-active+.wh-history-desc {
+  opacity: 1;
+  color: #151515;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION: WIREFRAME GLOBE & 4 CORE DX ARCHITECTURES
+   - Full width: 100% with standard site margin padding
+   - High-contrast wireframe depth globe with #555555 front stroke
+   -------------------------------------------------------------------------- */
+.wh-about-globe-section {
+  background-color: #F8FDFF;
+  color: #151515;
+  padding: 30px var(--_spacings---site-margin, 2.5rem);
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wh-about-globe-wrap {
+  width: 100%;
+  max-width: 1836px;
+  margin: 0 auto;
+  position: relative;
+  height: 100%;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wh-globe-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.wh-globe-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wh-globe-center__label {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(2rem, 2.8vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #151515;
+  /* background: rgba(255, 255, 255, 0.88); */
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  /* border: 1px solid rgba(21, 21, 21, 0.12); */
+  z-index: 3;
+}
+
+/* 카드 연결선 SVG */
+.wh-globe-connector-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.wh-globe-connector-path {
+  fill: none;
+  stroke: #777777;
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 0.25s ease, stroke 0.25s ease;
+}
+
+.wh-globe-connector-path.is-active {
+  opacity: 0.9;
+}
+
+.wh-globe-quadrants {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-content: space-between;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.wh-quadrant {
+  display: inline-flex;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  width: fit-content;
+  max-width: 480px;
+  background-color: transparent;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.wh-quadrant:hover,
+.wh-quadrant.is-hovered {
+  background-color: #e8f3f7;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wh-quadrant.is-top-left {
+  align-self: start;
+  justify-self: start;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.wh-quadrant.is-top-right {
+  align-self: start;
+  justify-self: end;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.wh-quadrant.is-bottom-left {
+  align-self: end;
+  justify-self: start;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.wh-quadrant.is-bottom-right {
+  align-self: end;
+  justify-self: end;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.wh-quadrant__title {
+  font-family: 'Helvetica Now Display', 'Pretendard', Arial, sans-serif;
+  font-size: clamp(1.3rem, 1.66vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #151515;
+  margin: 0 0 0.85rem 0;
+  line-height: 1.2;
+}
+
+.wh-quadrant__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wh-quadrant__list li {
+  font-family: 'Pretendard', sans-serif;
+  font-size: clamp(0.9rem, 0.95vw, 15px);
+  line-height: 1.5;
+  color: #666666;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1400px) {
+  .wh-globe-quadrants {
+    column-gap: 280px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .section_about.wh-s01-about-section>.content {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .wh-about-split__visual-col {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 480px;
+    min-height: 480px;
+    max-height: 480px;
+    overflow: hidden;
+  }
+
+  .wh-about-split__visual-col .image-wrapper {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+  }
+
+  .wh-about-split__visual-col .image-wrapper img.image-p.is-portrait {
+    height: 100% !important;
+    top: 0 !important;
+  }
+
+  .wh-ceo-block,
+  .wh-pillars-block {
+    width: 100%;
+  }
+
+  .wh-history-center-thumb-slot,
+  .wh-history-thumb {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .wh-about-globe-section {
+    height: auto;
+    min-height: auto;
+    padding: 80px var(--_spacings---site-margin, 2.5rem) 100px;
+  }
+
+  .wh-about-globe-wrap {
+    height: auto;
+    max-height: none;
+  }
+
+  .wh-about-split__visual-col {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 480px;
+    min-height: 480px;
+    max-height: 480px;
+    overflow: visible;
+  }
+
+  .wh-about-split__visual-col .image-wrapper {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+
+  .wh-about-split__visual-col .image-wrapper img.image-p.is-portrait {
+    height: 100% !important;
+    top: 0 !important;
+    border-radius: 8px !important;
+  }
+
+  .wh-pillars-zigzag {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .wh-pillar-card.is-trust,
+  .wh-pillar-card.is-tech,
+  .wh-pillar-card.is-synergy,
+  .wh-pillar-card.is-precision {
+    margin-top: 0;
+  }
+
+  .wh-pillars-subcol.is-right {
+    padding-top: 0;
+  }
+
+
+  .wh-history-center-thumb-slot,
+  .wh-history-thumb {
+    display: none !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__text__wrapper {
+    margin-left: 0;
+  }
+
+  .wh-globe-quadrants {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    column-gap: 0;
+  }
+
+  .wh-quadrant.is-top-right,
+  .wh-quadrant.is-bottom-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .wh-globe-center {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 2rem auto;
+  }
+}
+
+/* 모바일 (767px 이하): 태그와 타이틀 상하 줄바꿈 및 4 Pillars 세로 01,02,03,04 정렬 */
+@media screen and (max-width: 767px) {
+
+  /* S.01 모바일 섹션 패딩 & 인트로 마진 최적화 (home.css와 동일한 간격 체계) */
+  .section_about.wh-s01-about-section {
+    padding: 2.5rem var(--_spacings---site-margin, 1.25rem) 4rem !important;
+    row-gap: 2rem !important;
+  }
+
+  .section_about.wh-s01-about-section>.intro {
+    margin: 0 0 2.5rem 0 !important;
+  }
+
+  .section_about.wh-s01-about-section>.content {
+    row-gap: 2.5rem;
+  }
+
+  .wh-about-split__visual-col {
+    height: 360px;
+    min-height: 360px;
+    max-height: 360px;
+  }
+
+  /* 모바일 CEO 블럭 레이아웃 정리 */
+  .wh-ceo-block {
+    min-height: 360px;
+    height: auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.5rem 0 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.75rem;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .wh-ceo-block__heading {
+    font-size: clamp(1.6rem, 5.8vw, 2.2rem);
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  /* 모바일에서는 CEO 실루엣 배경 숨김 처리 */
+  .wh-ceo-block__silhouette {
+    /* display: none !important; */
+  }
+
+  .wh-ceo-block__center {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .wh-ceo-block__quote {
+    font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+    line-height: 1.5;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .wh-ceo-block__meta {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 0.5rem;
+    text-align: right;
+    align-self: flex-end;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .section_about.wh-s01-about-section>.intro .eyebrows,
+  .wh-about-history-intro__inner .wh-eyebrow-tag {
+    float: none;
+    width: auto;
+    max-width: max-content;
+    display: inline-flex;
+    margin-right: 0;
+    margin-bottom: 0.85rem;
+    margin-top: 0;
+  }
+
+  /* 4 Pillars 모바일 폭 100% 및 세로 01, 02, 03, 04 순차 정렬 & border-top 적용 */
+  .wh-pillars-block {
+    padding-top: 2rem;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .wh-pillars-zigzag {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 2rem;
+  }
+
+  .wh-pillar-card {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    margin-top: 0 !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(21, 21, 21, 0.15);
+    padding: 1.5rem 0 0.5rem 0;
+    min-height: auto;
+    width: 100%;
+  }
+
+  .wh-pillar-card::before {
+    display: none !important;
+  }
+
+  .wh-pillar-card.is-trust {
+    order: 1;
+  }
+
+  .wh-pillar-card.is-tech {
+    order: 2;
+  }
+
+  .wh-pillar-card.is-synergy {
+    order: 3;
+  }
+
+  .wh-pillar-card.is-precision {
+    order: 4;
+  }
+
+  .wh-pillar-card:hover {
+    border-left-color: transparent !important;
+    border-top-color: #FFA800;
+    transform: translateY(-4px);
+  }
+
+  .wh-pillar-card__top {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .wh-pillar-card__num {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    line-height: 1;
+  }
+
+  .wh-pillar-card__icon {
+    min-height: 44px;
+    height: 48px;
+    width: auto;
+  }
+
+  .wh-pillar-card__icon img,
+  .wh-pillar-card__icon svg {
+    max-height: 40px;
+    max-width: 58px;
+    width: auto;
+    height: auto;
+  }
+
+  .wh-pillar-card__name {
+    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+    line-height: 1.1;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .wh-pillar-card__desc {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  /* -------------------------------------------------------------
+     S.02 History Cylinder (모바일 뷰포트 레이아웃 & 폰트 크기 최적화)
+     - 인트로 타이틀(.wh-about-history-intro)은 일반 스크롤로 위로 올라가고,
+       실린더 섹션이 핀 고정될 때는 100vh 화면 전체에 연혁 실린더만 표시
+     ------------------------------------------------------------- */
+  .wh-about-history-intro {
+    display: block !important;
+    padding: 24px var(--_spacings---site-margin, 1.25rem) 8px !important;
+    background-color: #ffffff !important;
+  }
+
+  .wh-about-history-intro__inner {
+    display: block !important;
+  }
+
+  .wh-about-history-intro .eyebrows {
+    float: none !important;
+    width: auto !important;
+    display: inline-flex !important;
+    margin-right: 0 !important;
+    margin-bottom: 0.85rem !important;
+    margin-top: 0 !important;
+  }
+
+  .wh-about-history-intro .wh-eyebrow-tag {
+    float: none !important;
+    width: auto !important;
+    max-width: max-content !important;
+    display: inline-flex !important;
+    margin-right: 0 !important;
+    margin-bottom: 0.85rem !important;
+    margin-top: 0 !important;
+  }
+
+  .wh-about-history-intro .wh-about-history-intro__title {
+    font-size: clamp(1.35rem, 5.0vw, 1.85rem) !important;
+    line-height: 1.28 !important;
+    text-align: left !important;
+    color: #151515 !important;
+    margin: 0 !important;
+    word-break: keep-all !important;
+  }
+
+  .wh-about-history-mobile-header {
+    display: none !important;
+  }
+
+  /* 좌우 플로팅 썸네일 숨김 (모바일) */
+  .wh-history-center-thumb-slot,
+  .wh-history-thumb {
+    display: none !important;
+  }
+
+  /* 스크롤 동기화 눈금 인디케이터: 90도 회전하여 하단 중앙 빨간색 박스 영역에 가로 배치 */
+  .section_partners.wh-about-history-cylinder .cylindar__text__wrapper~.cylindar__text__wrapper-2,
+  .section_partners.wh-about-history-cylinder .content.is-base {
+    display: none !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__text__wrapper-2:first-of-type {
+    display: flex !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+    margin: 0 !important;
+    transform: translate(-50%, 0) rotate(-90deg) !important;
+    transform-origin: center center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 30 !important;
+    pointer-events: none !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__text__item-2 {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .scroll-indicator_c {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 24px !important;
+    height: min(var(--cylinder-indicator-height, 280px), calc(100vw - 48px)) !important;
+    transform: translate(-50%, -50%) !important;
+    transform-origin: center center !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .scroll-tick {
+    display: block !important;
+    background-color: #151515;
+  }
+
+  /* site-styles.js의 margin-top: -25em 및 global.css의 display: flex(pinSpacing 비활성화 원인) 강제 초기화 */
+  .section_partners.wh-about-history-cylinder {
+    display: block !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background-color: #ffffff !important;
+  }
+
+  .section_partners.wh-about-history-cylinder>.content.is-12-col {
+    display: block !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__wrapper {
+    perspective: 900px;
+    box-sizing: border-box;
+    width: 100% !important;
+    height: var(--cylinder-viewport-height, 100svh);
+    overflow: hidden !important;
+    background-color: #ffffff !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__text__wrapper {
+    top: -10% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+
+  .section_partners.wh-about-history-cylinder .cylindar__text__item.wh-history-item {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* 각 연동 아이템: 연도(상단) + 설명 리스트(하단) 세로 배치 */
+  .wh-history-item__row {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(88vw, 320px) !important;
+    max-width: min(88vw, 320px) !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+
+  /* 연혁 연도 기본 및 비활성 상태 */
+  .wh-history-year,
+  .cylindar__text__item .body-xl.wh-history-year,
+  .cylindar__text__item .body-xl.is-o-20.wh-history-year {
+    font-size: 32px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
+    line-height: 1 !important;
+    letter-spacing: -0.03em !important;
+    flex-shrink: 0 !important;
+    text-align: center !important;
+    margin-bottom: 0 !important;
+    transition: font-size 0.25s ease, opacity 0.25s ease, color 0.25s ease !important;
+  }
+
+  .wh-history-year.is-multi-year,
+  .cylindar__text__item .body-xl.wh-history-year.is-multi-year {
+    font-size: 26px !important;
+    line-height: 0.95 !important;
+  }
+
+  /* 요청사항: 활성화(is-active)된 연혁 텍스트는 52px */
+  .wh-history-year.is-active,
+  .wh-history-year.is-multi-year.is-active,
+  .body-xl.wh-history-year.is-multi-year.is-active,
+  .body-xl.wh-history-year.is-active,
+  .cylindar__text__item .body-xl.wh-history-year.is-active {
+    font-size: 52px !important;
+    line-height: 0.95 !important;
+    color: #151515 !important;
+    opacity: 1 !important;
+    font-weight: 800 !important;
+  }
+
+  .wh-history-year.is-multi-year.is-active span {
+    display: block !important;
+    font-size: 52px !important;
+    line-height: 0.9 !important;
+  }
+
+  /* 요청사항: wh-history-desc gap: 5px, font-size: 13px */
+  .wh-history-desc {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+
+  .wh-history-desc p {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: center !important;
+    word-break: normal !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* -------------------------------------------------------------
+   Page background safety: ensure container backgrounds are white
+   so pin-spacers never expose the dark body background
+   ------------------------------------------------------------- */
+.page-wrap,
+.content-wrap {
+  background-color: #ffffff;
+}
+
+.pin-spacer {
+  background-color: transparent;
+}
+
+/* -------------------------------------------------------------
+   S.03 3D Globe Section (모바일 100vh 스크롤 스와이프 싱크 레이아웃)
+   ------------------------------------------------------------- */
+.wh-about-globe-section {
+  background-color: #F8FDFF !important;
+}
+
+@media screen and (max-width: 767px) {
+  .wh-about-globe-section {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: relative;
+    /* DO NOT use !important so GSAP pin (position: fixed) works! */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .wh-about-globe-wrap {
+    width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 115px) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 85px) !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+
+  /* 지구본 상단 중앙 배치 (안정적으로 조금 더 내려오도록 여백 조정) */
+  .wh-globe-center {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: clamp(235px, 60vw, 285px) !important;
+    height: clamp(235px, 60vw, 285px) !important;
+    margin: 24px auto 0 auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .wh-globe-center__label {
+    font-size: clamp(1.15rem, 4.0vw, 1.5rem) !important;
+    padding: 0.35rem 1.0rem !important;
+  }
+
+  /* 모바일 연결선 숨김 */
+  .wh-globe-connector-svg {
+    display: none !important;
+  }
+
+  /* 4개 텍스트 그룹 블럭: 화면 하단(녹색 마킹 영역)에 배치되어 우->좌 스와이프 */
+  .wh-globe-quadrants {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    margin: auto auto 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    z-index: 10 !important;
+  }
+
+  .wh-quadrant {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0.5rem !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    will-change: transform, opacity;
+  }
+
+  /* 첫 번째 카드는 초기 상태에서 즉시 표시 (CSS transform을 주지 않아야 GSAP xPercent와 충돌하지 않음) */
+  .wh-quadrant:first-child,
+  .wh-quadrant[data-quadrant="0"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .wh-quadrant:not(:first-child) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .wh-quadrant.is-top-left,
+  .wh-quadrant.is-top-right,
+  .wh-quadrant.is-bottom-left,
+  .wh-quadrant.is-bottom-right {
+    align-self: auto !important;
+    justify-self: auto !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .wh-quadrant__title {
+    font-size: clamp(1.2rem, 4.6vw, 1.5rem) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.75rem !important;
+    text-align: center !important;
+    word-break: keep-all !important;
+    color: #151515 !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+  }
+
+  .wh-quadrant__list {
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.35rem !important;
+  }
+
+  .wh-quadrant__list li {
+    font-size: clamp(0.85rem, 3.4vw, 0.95rem) !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    word-break: keep-all !important;
+    color: #444444 !important;
+    opacity: 1 !important;
+  }
+}

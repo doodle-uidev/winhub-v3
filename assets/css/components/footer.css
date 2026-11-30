@@ -1,0 +1,326 @@
+/* ==========================================================================
+   공통 푸터 (Footer) 컴포넌트 스타일
+   - PC: 1920 기준 좌우 60px 여백 및 비례 반응형
+   - 모바일: 375 기준 좌우 16px 여백
+   - 고해상도(QHD / 4K): 뷰포트 비율에 맞춰 유연하게 확장
+   ========================================================================== */
+
+:root {
+  /* 반응형 외부 여백 (모바일 16px ~ PC 60px) */
+  --wh-footer-gutter: max(16px, 3.125vw);
+
+  /* 상단 라인 대비 내부 콘텐츠 여백 */
+  --wh-footer-inset: max(12px, 1.667vw);
+}
+
+/* 푸터 전체 래퍼 */
+.footer.wh-footer {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 36px 0 50px;
+  background-color: #ffffff;
+  color: #151515;
+  border: none;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* 상단 구분선 */
+.wh-footer__top-line {
+  width: calc(100% - (var(--wh-footer-gutter) * 2));
+  max-width: none;
+  height: 1px;
+  background-color: #c4c4c4;
+  margin: 0 auto 32px;
+  border: none;
+}
+
+/* 내부 콘텐츠 컨테이너 */
+.wh-footer__inner {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - ((var(--wh-footer-gutter) + var(--wh-footer-inset)) * 2));
+  max-width: none;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 상단 영역: 로고 및 링크 컬럼 */
+.wh-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: clamp(50px, 8vw, 140px);
+}
+
+/* 로고 영역 */
+.wh-footer__brand {
+  flex-shrink: 0;
+  width: auto;
+}
+
+.wh-footer__logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  color: #000000;
+}
+
+.wh-footer__logo-svg {
+  display: block;
+  width: 140px;
+  height: 25.37px;
+  color: #000000;
+}
+
+.wh-footer__logo-text {
+  font-family: 'Helvetica Now Display', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.42px;
+  line-height: 44px;
+  color: #000000;
+  display: block;
+}
+
+/* 우측 링크 컬럼 그룹 */
+.wh-footer__columns {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1;
+  margin-left: clamp(40px, 8vw, 300px);
+}
+
+.wh-footer__subgroup {
+  display: contents;
+}
+
+.wh-footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wh-footer__col--quick {
+  width: auto;
+  min-width: 120px;
+}
+
+.wh-footer__col--legal {
+  width: auto;
+  min-width: 140px;
+}
+
+.wh-footer__col--contact {
+  width: auto;
+  min-width: 135px;
+}
+
+/* 소제목 뱃지 (아이콘 + 텍스트) */
+.wh-footer__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 31px;
+  padding: 0 10px;
+  border: 1px solid #151515;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  user-select: none;
+  margin-bottom: 8px;
+}
+
+.wh-footer__badge-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.wh-footer__badge-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 17px;
+  letter-spacing: 0;
+  color: #151515;
+  white-space: nowrap;
+}
+
+/* 링크 목록 */
+.wh-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wh-footer__link {
+  font-family: 'Helvetica Now Display', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.32px;
+  color: #595959;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.wh-footer__link:hover:not(.is-static) {
+  color: #000000;
+}
+
+.wh-footer__link.is-static {
+  cursor: default;
+}
+
+/* 하단 카피라이트 및 구분선 */
+.footer-bottom.wh-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.wh-footer__divider {
+  width: 100%;
+  height: 1px;
+  background-color: #c4c4c4;
+  border: none;
+  margin: 0 0 11px 0;
+}
+
+.wh-footer__copy {
+  font-family: 'Helvetica Now Display', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.32px;
+  color: #595959;
+  margin: 0;
+  text-align: center;
+}
+
+.wh-footer__copy-main,
+.wh-footer__copy-addr,
+.wh-footer__copy-sep {
+  display: inline;
+}
+
+/* --------------------------------------------------------------------------
+   반응형 (태블릿 / 모바일: 767px 이하)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767px) {
+  .footer.wh-footer {
+    padding: 26px 0 34px;
+  }
+
+  .wh-footer__top-line {
+    margin: 0 auto 20px;
+  }
+
+  .wh-footer__top {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  /* 모바일 로고 텍스트 */
+  .wh-footer__brand {
+    width: auto;
+    margin-bottom: 24px;
+  }
+
+  .wh-footer__logo-svg {
+    width: 120px;
+    height: 21.75px;
+  }
+
+  /* 모바일 링크 컬럼 배치 */
+  .wh-footer__columns {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .wh-footer__col--quick {
+    width: 100%;
+  }
+
+  .wh-footer__subgroup {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .wh-footer__col--legal {
+    width: 139px;
+    min-width: 0;
+  }
+
+  .wh-footer__col--contact {
+    width: 118px;
+    min-width: 0;
+  }
+
+  /* 모바일 뱃지 */
+  .wh-footer__badge {
+    height: 25px;
+    padding: 0 8px;
+    gap: 4px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .wh-footer__badge-icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .wh-footer__badge-text {
+    font-size: 12px;
+    line-height: 13px;
+  }
+
+  /* 모바일 링크 */
+  .wh-footer__link {
+    font-size: 14px;
+    line-height: 29px;
+    letter-spacing: -0.28px;
+  }
+
+  /* 모바일 카피라이트 (줄바꿈 처리) */
+  .wh-footer__divider {
+    margin-bottom: 11px;
+  }
+
+  .wh-footer__copy {
+    font-size: 13px;
+    line-height: 27px;
+    letter-spacing: -0.26px;
+  }
+
+  .wh-footer__copy-main,
+  .wh-footer__copy-addr {
+    display: block;
+  }
+
+  .wh-footer__copy-sep {
+    display: none;
+  }
+}

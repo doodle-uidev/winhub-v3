@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <!-- @component:head -->
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <!-- [Backup] Original External CDN Preconnects
+  <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://d3e54v103j8qbb.cloudfront.net" crossorigin />
+  -->
+
+  <!-- Global Early Play Guard: Hero videos must stay frozen at frame 0 until entrance settles -->
+  <script>
+    (function () {
+      window.__WINHUB_HERO_PLAY_ALLOWED = false;
+      document.addEventListener('play', function (e) {
+        var target = e.target;
+        if (target && (target.id === 'hero-bg-video' || (target.tagName === 'VIDEO' && target.closest && target.closest('.hero-background, .background_video, .wh-hero-bg, .section_hero')))) {
+          if (!window.__WINHUB_HERO_PLAY_ALLOWED) {
+            try {
+              target.pause();
+              target.currentTime = 0;
+            } catch (err) { }
+          }
+        }
+      }, true);
+    })();
+  </script>
+
+  <!-- Webflow Base Stylesheet (Localized) -->
+  <!-- [Backup] Original External CDN Stylesheet
+  <link
+    href="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/css/cominvi-staging.webflow.shared.451204bcb.min.css"
+    rel="stylesheet" type="text/css" integrity="sha384-RRIEvLd1jOUEkPVlBGnNWpOoMUM+nQiyupL0DAUU6Vz+EssmVIKRXnNopahRI6zc"
+    crossorigin="anonymous" />
+  -->
+  <link href="/assets/vendor/webflow/webflow.shared.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/icons/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/assets/icons/favicon/favicon-16x16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/assets/icons/favicon/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/assets/icons/favicon/site.webmanifest" />
+
+  <!-- Core Global & Shared Styles -->
+  <link href="/assets/css/global.css" rel="stylesheet" type="text/css" />
+  <link href="/dist/css/styles.bundle.css" rel="stylesheet" type="text/css" />
+  <link href="/assets/css/components/footer.css" rel="stylesheet" type="text/css" />
+  <!-- @component:head:end -->
+
+  <title>Works &amp; Technology · WINHUB Enterprise Digital Architecture</title>
+  <meta
+    content="WINHUB Works &amp; Technology - Flagship enterprise engineering projects, smart POS, cloud ERP, and high-throughput transaction infrastructure."
+    name="description" />
+  <meta content="Works &amp; Technology · WINHUB Enterprise Digital Architecture" property="og:title" />
+  <link href="../assets/css/pages/works.css?v=202611100857" rel="stylesheet" type="text/css" />
+</head>
+
+<body data-barba="wrapper">
+  <!-- 모바일 가로모드 안내 오버레이 -->
+  <div class="m-overlay"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 72 101" fill="none"
+      class="rotate-icon">
+      <rect x="16" y="16" width="40" height="70" rx="5" stroke="white" stroke-width="2"></rect>
+      <rect x="71" y="31" width="40" height="70" rx="5" transform="rotate(90 71 31)" stroke="white" stroke-opacity="0.2"
+        stroke-width="2" stroke-dasharray="4 4"></rect>
+      <path
+        d="M48.8706 95.6103C48.6039 95.6818 48.4456 95.9559 48.517 96.2227L49.6817 100.569C49.7532 100.836 50.0274 100.994 50.2941 100.923C50.5608 100.851 50.7191 100.577 50.6476 100.311L49.6124 96.4468L53.4761 95.4115C53.7428 95.3401 53.9011 95.0659 53.8296 94.7992C53.7582 94.5324 53.484 94.3741 53.2173 94.4456L48.8706 95.6103ZM64.75 87H64.25C64.25 88.7554 63.7879 90.4798 62.9103 92L63.3433 92.25L63.7763 92.5C64.7417 90.8278 65.25 88.9309 65.25 87H64.75ZM63.3433 92.25L62.9103 92C62.0326 93.5202 60.7702 94.7826 59.25 95.6603L59.5 96.0933L59.75 96.5263C61.4222 95.5608 62.8108 94.1722 63.7763 92.5L63.3433 92.25ZM59.5 96.0933L59.25 95.6603C57.7298 96.5379 56.0054 97 54.25 97V97.5V98C56.1809 98 58.0778 97.4917 59.75 96.5263L59.5 96.0933ZM54.25 97.5V97C52.4946 97 50.7702 96.5379 49.25 95.6603L49 96.0933L48.75 96.5263C50.4222 97.4917 52.3191 98 54.25 98V97.5Z"
+        fill="currentColor" class="is-path-white"></path>
+    </svg>
+    <p class="body-m is-white">Turn your phone for <br />a better experience</p>
+  </div>
+
+  <!-- 초기 로더 -->
+  <div class="loader">
+    <div class="loader_inner">
+      <div class="loader_mask"></div>
+      <div class="loader-logo_wrap">
+        <div class="logo-inner">
+          <div class="is-logo-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 25.1 25.1"
+              fill="none" class="logo-icon">
+              <!-- WINHUB 브랜드 심볼 -->
+              <path
+                d="M9.93459 20.915H7.84308L7.65466 20.9104C5.72078 20.8124 4.18295 19.2131 4.18295 17.2549V13.0719H6.79733V17.2549C6.79733 17.8325 7.26553 18.3007 7.84308 18.3007H9.93459V20.915ZM15.6862 20.915H17.7777C19.7992 20.915 21.4379 19.2763 21.4379 17.2549V13.0719H18.8235V17.2549C18.8235 17.8325 18.3553 18.3007 17.7777 18.3007H15.6862V20.915Z"
+                fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+              <path d="M4.18295 13.0718L4.18295 4.70581L6.79733 4.70581L6.79733 13.0718L4.18295 13.0718Z"
+                fill="#000000" />
+              <path d="M18.8235 13.0718L18.8235 4.70581L21.4379 4.70581L21.4379 13.0718L18.8235 13.0718Z"
+                fill="#000000" />
+              <path d="M11.5034 20.9151L11.5034 11.5034L14.1178 11.5034L14.1178 20.9151L11.5034 20.9151Z"
+                fill="#000000" />
+            </svg>
+            <div class="logo-square w-variant-b540e45f-e554-cd4a-24e2-58da324cc9cf"></div>
+          </div>
+          <div class="is-logo-text w-variant-b540e45f-e554-cd4a-24e2-58da324cc9cf"><svg
+              xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 98 18" fill="none" class="logo-text">
+              <path
+                d="M 2 1.5 L 6.5 16.5 L 10 16.5 L 13.5 6 L 17 16.5 L 20.5 16.5 L 25 1.5 L 21.5 1.5 L 18.8 11.5 L 15.2 1.5 L 11.8 1.5 L 8.2 11.5 L 5.5 1.5 Z"
+                fill="var(--white)" />
+              <path d="M 28 1.5 L 32 1.5 L 32 16.5 L 28 16.5 Z" fill="var(--white)" />
+              <path
+                d="M 35 1.5 L 39 1.5 L 46 11.5 L 46 1.5 L 49.5 1.5 L 49.5 16.5 L 45.5 16.5 L 38.5 6.5 L 38.5 16.5 L 35 16.5 Z"
+                fill="var(--white)" />
+              <path
+                d="M 53 1.5 L 56.5 1.5 L 56.5 7.5 L 63.5 7.5 L 63.5 1.5 L 67 1.5 L 67 16.5 L 63.5 16.5 L 63.5 10.5 L 56.5 10.5 L 56.5 16.5 L 53 16.5 Z"
+                fill="var(--white)" />
+              <path
+                d="M 70.5 1.5 L 74 1.5 L 74 12 C 74 13.8 75.2 14.2 77 14.2 C 78.8 14.2 80 13.8 80 12 L 80 1.5 L 83.5 1.5 L 83.5 12 C 83.5 15.8 81 16.8 77 16.8 C 73 16.8 70.5 15.8 70.5 12 Z"
+                fill="var(--white)" />
+              <path
+                d="M 87 1.5 L 94 1.5 C 96.5 1.5 98 2.8 98 5 C 98 6.5 97 7.7 95.5 8.2 C 97.2 8.7 98.2 10.1 98.2 12 C 98.2 14.6 96.5 16.5 93.8 16.5 L 87 16.5 Z M 90.5 4.5 L 90.5 7.5 L 93.5 7.5 C 94.5 7.5 95 6.8 95 6 C 95 5.2 94.5 4.5 93.5 4.5 Z M 90.5 10.5 L 90.5 13.5 L 94 13.5 C 95 13.5 95.5 12.8 95.5 12 C 95.5 11.2 95 10.5 94 10.5 Z"
+                fill="var(--white)" />
+            </svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 그리드 오버레이 -->
+  <div class="site-grid">
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+  </div>
+  <div class="site-grid is-tablet">
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+    <div class="grid-column"></div>
+  </div>
+  <div class="global"></div>
+
+
+  <!-- @component:header -->
+  <nav class="navbar" data-component="header">
+    <a aria-label="home" href="/index.html" class="is-link w-inline-block">
+      <!-- Original Logo (Commented Out) -->
+      <!--
+      <div class="is-logo_main" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;">
+        <span class="wh-navbar-logo-text" style="font-family:'Helvetica Now Display','Syne',Arial,sans-serif;font-size:1.35rem;font-weight:900;letter-spacing:0.06em;color:#ffffff;line-height:1;">WINHUB</span>
+      </div>
+      -->
+
+      <!-- Cloned Interactive SVG Logo with GSAP Animation (X-Axis Flip) -->
+      <div class="is-logo_main wh-navbar-logo-hitbox winhub-logo-stage" id="logo-hitbox" aria-label="WINHUB Logo"
+        style="display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;width:160px;height:29px;">
+        <!-- 1. 왼쪽 심볼 레이어 -->
+        <div class="logo-layer symbol-layer">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect class="symbol-bg" x="0" y="0" width="25.0981" height="25.098" rx="3" fill="currentColor" />
+            <path class="white-u"
+              d="M9.93459 20.915H7.84308L7.65466 20.9104C5.72078 20.8124 4.18295 19.2131 4.18295 17.2549V13.0719H6.79733V17.2549C6.79733 17.8325 7.26553 18.3007 7.84308 18.3007H9.93459V20.915ZM15.6862 20.915H17.7777C19.7992 20.915 21.4379 19.2763 21.4379 17.2549V13.0719H18.8235V17.2549C18.8235 17.8325 18.3553 18.3007 17.7777 18.3007H15.6862V20.915Z"
+              fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+            <path class="white-bar-left"
+              d="M4.18295 13.0718L4.18295 4.70581L6.79733 4.70581L6.79733 13.0718L4.18295 13.0718Z" fill="#000000" />
+            <path class="white-bar-right"
+              d="M18.8235 13.0718L18.8235 4.70581L21.4379 4.70581L21.4379 13.0718L18.8235 13.0718Z" fill="#000000" />
+            <path class="white-bar-mid"
+              d="M11.5034 20.9151L11.5034 11.5034L14.1178 11.5034L14.1178 20.9151L11.5034 20.9151Z" fill="#000000" />
+          </svg>
+        </div>
+
+        <!-- 2. W 레이어 -->
+        <div class="logo-layer letter-wrap letter-w">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M56.4707 9.41174L58.0393 1.5686H63.7909L57.5164 24.0523H51.2419L49.6733 16.2091C49.0737 13.8302 48.64 10.8746 48.1046 7.84311C47.6335 10.2852 46.6769 13.2408 46.0131 16.2091L44.4445 24.0523H38.17L31.8955 1.5686H37.6471L39.2157 9.41174C40.0294 12.6959 40.7719 15.7112 41.3072 18.3006C42.0353 14.5112 42.9276 11.4959 43.3987 9.41174L44.9674 1.5686H50.719L52.2876 9.41174C52.8872 11.9801 53.7796 14.9533 54.3791 18.3006C54.6789 16.9533 55.4214 13.9801 56.4707 9.41174Z"
+              fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- 3. I 레이어 (Hover 시 상단 사선 모양 변형 포함) -->
+        <div class="logo-layer letter-wrap letter-i">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="path-i" d="M70.0655 24.0523L64.8367 24.0523L64.8367 1.5686L70.0655 1.5686L70.0655 24.0523Z"
+              fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- 4. N 레이어 -->
+        <div class="logo-layer letter-wrap letter-n">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M87.3204 6.27449V1.5686H92.5491V24.0523H86.7975L81.0459 15.1634C79.3476 12.3634 78.5667 10.173 77.9086 8.88887C77.9935 11.773 77.9086 15.3044 77.9086 19.3464V24.0523H72.6798V1.5686H78.4315L84.1831 10.4575C85.7752 13.068 86.5562 15.2163 87.3204 16.732C87.2355 13.8058 87.3204 10.3165 87.3204 6.27449Z"
+              fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- 5. H 레이어 -->
+        <div class="logo-layer letter-wrap letter-h">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M110.85 1.5686V9.93462H103.007C102.745 12.8104 103.268 14.6405 105.621 15.1634H110.85V24.0523H116.079V1.5686H110.85ZM101.438 15.1634V24.0523H96.2094V1.5686H101.438V9.93462V15.1634Z"
+              fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- 6. U 레이어 -->
+        <div class="logo-layer letter-wrap letter-u">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M128.105 24.5751C125.209 24.5751 123.078 23.5409 121.307 21.9608C119.536 20.4228 118.693 18.6147 118.693 15.6863V1.5686H123.922V15.1634V15.6863C123.922 16.3688 123.989 16.9409 124.14 17.435C124.707 20.3463 126.339 22.8899 128.601 24.5658C128.521 24.5688 128.44 24.5711 128.359 24.5727C128.275 24.5743 128.19 24.5751 128.105 24.5751Z"
+              fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+            <path
+              d="M131.765 18.8235C131.638 18.9448 131.492 19.0545 131.329 19.1531C130.505 19.654 129.271 19.8693 128.105 19.8693C127.789 19.8693 127.494 19.8535 127.219 19.8204C128.261 21.7066 129.908 23.207 131.873 23.9937C132.499 23.7895 133.086 23.5359 133.628 23.2403C134.301 22.8738 134.904 22.4427 135.425 21.9608C137.154 20.3806 138.039 18.5726 138.039 15.6863V1.5686H132.811V15.6863C132.811 17.1189 132.536 18.065 131.765 18.8235Z"
+              fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- 7. B 레이어 -->
+        <div class="logo-layer letter-wrap letter-b">
+          <svg viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M155.817 12.0261C157.051 12.4682 158.252 13.1071 158.954 14.1176C159.657 15.1071 160 16.076 160 17.2549C160 19.318 159.313 21.3258 157.909 22.4836C156.525 23.6204 154.337 24.0523 151.634 24.0523H140.654V8.36599H145.882V10.4575V14.6405V18.3006V19.8693H151.634C152.592 19.8693 153.215 19.7885 153.725 19.3464C154.249 18.9117 154.249 18.1035 154.248 17.296V17.2549C154.248 15.5497 153.635 14.6405 151.634 14.6405H148.497V10.4575H151.111C151.941 10.4575 152.756 10.3767 153.203 9.93462C153.671 9.49252 153.725 9.12388 153.725 8.36599C153.725 7.65023 153.671 6.69553 153.203 6.27449C152.756 5.85345 151.941 5.75161 151.111 5.75161H146.928H145.882H140.654V1.5686H151.634C154.145 1.5686 156.109 2.08462 157.386 3.13723C158.684 4.18984 158.954 5.59396 158.954 7.32024C158.954 9.55175 157.839 11.0788 155.817 12.0261Z"
+              fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    <link rel="prefetch" href="/index.html" />
+    <button aria-expanded="false" aria-controls="nav-inner" aria-label="open menu" class="is-menu">
+      <div class="menu-icon">
+        <div class="menu-icon_bar is-1"></div>
+        <div class="menu-icon_bar is-2"></div>
+      </div>
+      <span class="sr-only">open menu</span>
+    </button>
+  </nav>
+
+  <div id="nav-inner" class="nav-inner" data-component="nav-drawer">
+    <ul role="list" class="links nav-links-row">
+      <li class="link-item">
+        <a href="/index.html" class="navlink w-inline-block" data-nav="home">
+          <span class="navlink_label" data-label="Home">Home</span>
+        </a>
+        <link rel="prefetch" href="/index.html" />
+      </li>
+      <li class="link-item">
+        <a href="/pages/about.html" class="navlink w-inline-block" data-nav="about">
+          <span class="navlink_label" data-label="About Us">About Us</span>
+        </a>
+        <link rel="prefetch" href="/pages/about.html" />
+      </li>
+      <li class="link-item">
+        <a href="/pages/works.html" class="navlink w-inline-block" data-nav="works">
+          <span class="navlink_label" data-label="Works">Works</span>
+        </a>
+        <link rel="prefetch" href="/pages/works.html" />
+      </li>
+      <li class="link-item">
+        <a href="/pages/contact.html" class="navlink w-inline-block" data-nav="contact">
+          <span class="navlink_label" data-label="Contact Us">Contact Us</span>
+        </a>
+        <link rel="prefetch" href="/pages/contact.html" />
+      </li>
+    </ul>
+    <div class="nav-right-cluster">
+      <div data-hover="false" data-delay="0" class="locale-switch w-dropdown">
+        <div class="navlink locale-switch_toggle w-dropdown-toggle">
+          <div class="w-icon-dropdown-toggle"></div>
+          <span class="navlink_label">
+            <div>En</div>
+          </span>
+        </div>
+        <nav class="locale-switch_list w-dropdown-list">
+          <a hrefLang="es" href="/es" class="navlink-locale is-first w-dropdown-link"><span
+              class="navlink_label">Es</span></a>
+          <a hrefLang="en" href="/" class="navlink-locale w-dropdown-link w--current"><span
+              class="navlink_label">En</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <!-- @component:header:end -->
+
+
+
+  <div class="page-info">
+    <div class="page-info_wrap">
+      <div class="page-info_inner">
+        <div class="page-info__inner_row"><span id="page-from" class="body-xl">Works</span></div>
+        <div class="page-info__inner_row"><span id="page-to" class="body-xl">Works</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barba 컨테이너: Works -->
+  <div data-barba-namespace="works" data-barba="container" class="page-wrap">
+    <main class="content-wrap">
+
+      <!-- Hero 섹션 -->
+      <div bg="hero" class="section_hero wh-hero" id="hero">
+        <div class="hero-content">
+          <div class="hero-content_left">
+            <h1 class="h1">
+              <div class="is-h1-span-wrap"><span class="is-h1-span">Proven Enterprise</span></div>
+              <div class="is-h1-span-wrap"><span class="is-h1-span">Deliverables</span></div>
+            </h1>
+            <div class="wh-works-hero-tag">Works</div>
+          </div>
+          <div class="hero-content_right">
+            <p class="wh-works-hero-sub wh-hero-caption wh-hero-caption--preserve-case">
+              <!-- 성공적인 비즈니스로 증명된 기술적 혁신과 실질적인 결과물 -->
+              Proven tech innovation,<br> measurable enterprise outcomes.
+            </p>
+          </div>
+        </div>
+
+        <a href="#showcase" data-scroll-to="#showcase" class="wh-hero-scroll" aria-label="Scroll to Works Showcase">
+          <span>scroll down</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+
+        <div class="hero-background">
+          <div class="background-overlay" style="background:rgba(2,6,23,0.48);z-index:2;position:absolute;inset:0;">
+          </div>
+          <div class="background-inner" style="width:100%;height:100%;position:relative;">
+            <div class="is-video w-embed" style="width:100%;height:100%;">
+              <div class="background_video" data-wf-ignore="true" style="width:100%;height:100%;background:#020617;">
+                <video id="hero-bg-video" data-cominvi-hero-intro-video="true" loop muted playsinline preload="auto"
+                  src="../assets/mp4/triangle_connect_opt.mp4" onloadedmetadata="this.playbackRate=0.75;"
+                  onplay="this.playbackRate=0.75;" style="width:100%;height:100%;object-fit:cover;display:block;"
+                  data-object-fit="cover">
+                  <source src="../assets/mp4/triangle_connect_opt.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S.01: Intro 헤드라인 -->
+      <section class="wh-works-intro">
+        <div class="wh-works-intro__inner">
+          <div class="eyebrows">
+            <div class="wh-eyebrow-tag is-light-bg">
+              <div class="wh-eyebrow-tag__badge">
+                <svg class="wh-eyebrow-tag__icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                    fill="currentColor" />
+                  <path
+                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                    fill="currentColor" />
+                  <path
+                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                    fill="currentColor" />
+                </svg>
+                <span>S.01</span>
+              </div>
+              <div class="wh-eyebrow-tag__title">WINHUB WORKS</div>
+            </div>
+          </div>
+          <h2 tr="1" class="wh-works-intro__title body-xl wh-section-headline is-black">
+            성공적인 비즈니스로 뚜렷하게 증명된 기술적 혁신, 그리고 이를 바탕으로 완성해낸 실질적인 결과물
+          </h2>
+        </div>
+      </section>
+
+      <!-- S.02: Works 쇼케이스 -->
+      <section class="wh-works-showcase" id="showcase">
+        <div class="wh-works-showcase__inner">
+
+          <!-- 헤더 & 카테고리 필터 탭 -->
+          <div class="wh-showcase-header">
+            <h2 class="wh-showcase-title">WORKS SHOWCASE</h2>
+            <div class="wh-filter-tabs" role="tablist" aria-label="Works Categories">
+              <button class="wh-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">_ ALL
+                (4)</button>
+              <button class="wh-filter-btn" data-filter="web" role="tab" aria-selected="false">Web (2)</button>
+              <button class="wh-filter-btn" data-filter="app" role="tab" aria-selected="false">App (2)</button>
+              <button class="wh-filter-btn" data-filter="pos" role="tab" aria-selected="false">POS (2)</button>
+              <button class="wh-filter-btn" data-filter="solution" role="tab" aria-selected="false">Solution
+                (4)</button>
+            </div>
+          </div>
+
+          <!-- 프로젝트 카드 그리드 (3열) -->
+          <div class="wh-works-grid">
+            <!-- Card: AK POS/SCO -->
+            <a pt-inner="" href="/pages/works-detail.html?id=ak-pos" class="wh-works-card pt-inner"
+              data-category="app solution erp">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/works/ak_mock_sample01.png" alt="AK플라자 新 PDA 시스템 구축"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">MOBILE PAYMENT & STORE SERVER</span>
+                  <span class="wh-works-card__date">2026.05</span>
+                </div>
+                <h3 class="wh-works-card__title">AK플라자 新 PDA 시스템 구축</h3>
+                <p class="wh-works-card__sub">Kotlin 네이티브 기반 고속 결제 및 점포 중계 분산 서버 플랫폼</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: ABC MART 차세대 POS/SCO -->
+            <a pt-inner="" href="/pages/works-detail.html?id=abc-mart-pos" class="wh-works-card pt-inner"
+              data-category="erp solution app">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/works/abc_mock_sample01.png" alt="ABC MART 차세대 POS/SCO/모바일 시스템 구축"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">POS SYSTEM ADVANCEMENT</span>
+                  <span class="wh-works-card__date">2025.12</span>
+                </div>
+                <h3 class="wh-works-card__title">ABC MART 차세대 POS/SCO/모바일 시스템 구축</h3>
+                <p class="wh-works-card__sub">C# One-Source 멀티 디바이스 결제 인프라 & 실시간 동기화</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: SHINSEGAE SIMON -->
+            <a pt-inner="" href="/pages/works-detail.html?id=shinsegae-simon" class="wh-works-card pt-inner"
+              data-category="web app">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2020.png" alt="SHINSEGAE SIMON"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">OUTLET OMNICHANNEL DX</span>
+                  <span class="wh-works-card__date">2023.10</span>
+                </div>
+                <h3 class="wh-works-card__title">SHINSEGAE SIMON</h3>
+                <p class="wh-works-card__sub">프리미엄 아울렛 리테일 유통 플랫폼 구축</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: 현대 L&C ONE-STOP 시스템 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=hyundai-lnc" class="wh-works-card pt-inner"
+              data-category="web erp">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2018.png" alt="현대 L&C ONE-STOP 시스템"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">ENTERPRISE ERP & LOGISTICS</span>
+                  <span class="wh-works-card__date">2022.12</span>
+                </div>
+                <h3 class="wh-works-card__title">현대 L&C ONE-STOP 시스템</h3>
+                <p class="wh-works-card__sub">건축자재 통합 영업·물류 ERP 시스템</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: ABC MART 현장지원 POS/SCO-test001 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=abc-mart-pos-TEST" class="wh-works-card pt-inner"
+              data-category="web app solution">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2019.png" alt="ABC MART 현장지원 POS/SCO-test001"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">STORE MOBILITY SOLUTION</span>
+                  <span class="wh-works-card__date">2021.09</span>
+                </div>
+                <h3 class="wh-works-card__title">ABC MART 현장지원 POS/SCO-test001</h3>
+                <p class="wh-works-card__sub">스마트 매장 결제 시스템 · POS 솔루션</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: 신세계I&C 전기차(EV) 충전관제시스템 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=shinsegae-inc" class="wh-works-card pt-inner"
+              data-category="web erp solution">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/works/shinsegae_electirc_01.png"
+                  alt="신세계I&C 전기차(EV) 충전관제시스템(Spharos EV CSMS) 구축 및 운영" class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">EV CHARGING & CLOUD CSMS</span>
+                  <span class="wh-works-card__date">2024.07</span>
+                </div>
+                <h3 class="wh-works-card__title">신세계I&C 전기차(EV) 충전관제시스템(Spharos EV CSMS) 구축 및 운영</h3>
+                <p class="wh-works-card__sub">OCPP-J 양방향 실시간 제어 및 대규모 클라우드 CSMS 플랫폼</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: AK PLAZA 부가세 제외 시스템 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=ak-plaza-tax" class="wh-works-card pt-inner"
+              data-category="web app">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2018.png" alt="AK PLAZA 부가세 제외 시스템"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">TAX REFUND & CUSTOMS INTERFACE</span>
+                  <span class="wh-works-card__date">2020.06</span>
+                </div>
+                <h3 class="wh-works-card__title">AK PLAZA 부가세 제외 시스템</h3>
+                <p class="wh-works-card__sub">외국인 관광객 즉시 세무 환급 & 결제 연동</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: LX하우시스 인테리어 IT 개선 프로젝트 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=lx-hausys" class="wh-works-card pt-inner"
+              data-category="web erp solution">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/works/lx-hausys-thumb.png" alt="LX하우시스 인테리어 IT 개선 프로젝트"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">ENTERPRISE INTEGRATION & CLOUD</span>
+                  <span class="wh-works-card__date">2024.05</span>
+                </div>
+                <h3 class="wh-works-card__title">LX하우시스 인테리어 IT 개선 프로젝트</h3>
+                <p class="wh-works-card__sub">API Gateway 기반 RESTful 아키텍처 및 Kafka 실시간 데이터 파이프라인 현대화</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: 이마트24 스마트 매장 시스템 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=emart24" class="wh-works-card pt-inner"
+              data-category="web erp">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2019.png" alt="이마트24 스마트 매장 시스템"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">UNMANNED STORE INFRASTRUCTURE</span>
+                  <span class="wh-works-card__date">2023.04</span>
+                </div>
+                <h3 class="wh-works-card__title">이마트24 스마트 매장 시스템</h3>
+                <p class="wh-works-card__sub">스마트 무인/하이브리드 매장 인프라</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card: AI 에이전틱 자동화 관제 플랫폼 -->
+            <a pt-inner="" href="/pages/works-detail.html?id=ai-agent-platform" class="wh-works-card pt-inner"
+              data-category="web">
+              <div class="wh-works-card__visual">
+                <img src="../assets/images/about/history-thumb-2026.png" alt="AI 에이전틱 자동화 관제 플랫폼"
+                  class="wh-works-card__img" loading="lazy" />
+              </div>
+              <div class="wh-works-card__info">
+                <div class="wh-works-card__meta">
+                  <span class="wh-works-card__tag">ENTERPRISE AGENTIC AI</span>
+                  <span class="wh-works-card__date">2026.02</span>
+                </div>
+                <h3 class="wh-works-card__title">AI 에이전틱 자동화 관제 플랫폼</h3>
+                <p class="wh-works-card__sub">엔터프라이즈 AI DX 관제 솔루션</p>
+                <div class="wh-works-card__footer">
+                  <span class="wh-works-card__link-text">VIEW CASE</span>
+                  <svg class="wh-works-card__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- S.04: 하단 CTA 배너 -->
+      <div bg="black" class="section_cta wh-s04-cta" id="contact">
+        <div class="wh-s04-cta__bg">
+          <!-- <img src="../assets/images/works/works_outro_bg.png" alt="Ready to empower your future background"
+            loading="lazy" /> -->
+          <img src="/assets/images/contact/hero-bg.jpg" alt="Ready to empower your future background" loading="lazy" />
+          <div class="wh-s04-cta__overlay"></div>
+        </div>
+
+        <div class="wh-s04-cta__content">
+          <div class="wh-s04-cta__top">
+            <div class="wh-eyebrow-tag is-dark-bg">
+              <div class="wh-eyebrow-tag__badge">
+                <svg class="wh-eyebrow-tag__icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                    fill="currentColor" />
+                  <path
+                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                    fill="currentColor" />
+                  <path
+                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                    fill="currentColor" />
+                </svg>
+                <span>S.02</span>
+              </div>
+              <div class="wh-eyebrow-tag__title">READY TO CONNECT</div>
+            </div>
+            <h2 tr="1" class="wh-s04-cta__title">READY TO EMPOWER YOUR FUTURE?</h2>
+            <p tr="1" class="wh-s04-cta__sub">
+              단순한 시스템 구축을 넘어, 성공적인 디지털 전환을 지금 시작하십시오.
+            </p>
+          </div>
+
+          <div class="wh-s04-cta__action">
+            <a pt-inner="" href="/pages/contact.html" class="wh-cta-btn" aria-label="Let's Connect">
+              <span class="wh-cta-btn__label">Let's Connect</span>
+              <span class="wh-cta-btn__link-line" aria-hidden="true"></span>
+              <svg class="wh-cta-btn__symbol" viewBox="0 0 25.1 25.1" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <rect class="wh-cta-sym__bg" x="0" y="0" width="25.0981" height="25.098" rx="5" />
+                <path class="wh-cta-sym__u"
+                  d="M9.93459 20.915H7.84308L7.65466 20.9104C5.72078 20.8124 4.18295 19.2131 4.18295 17.2549V13.0719H6.79733V17.2549C6.79733 17.8325 7.26553 18.3007 7.84308 18.3007H9.93459V20.915ZM15.6862 20.915H17.7777C19.7992 20.915 21.4379 19.2763 21.4379 17.2549V13.0719H18.8235V17.2549C18.8235 17.8325 18.3553 18.3007 17.7777 18.3007H15.6862V20.915Z"
+                  fill-rule="evenodd" clip-rule="evenodd" />
+                <path class="wh-cta-sym__bar-left"
+                  d="M4.18295 13.0718L4.18295 4.70581L6.79733 4.70581L6.79733 13.0718L4.18295 13.0718Z" />
+                <path class="wh-cta-sym__bar-right"
+                  d="M18.8235 13.0718L18.8235 4.70581L21.4379 4.70581L21.4379 13.0718L18.8235 13.0718Z" />
+                <path class="wh-cta-sym__bar-mid"
+                  d="M11.5034 20.9151L11.5034 11.5034L14.1178 11.5034L14.1178 20.9151L11.5034 20.9151Z" />
+              </svg>
+            </a>
+            <link rel="prefetch" href="/pages/contact.html" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 공통 Footer -->
+      <!-- @component:footer -->
+      <footer class="footer wh-footer" data-component="footer">
+        <!-- Top dividing line (Line 4 in Figma: 1800px) -->
+        <div class="wh-footer__top-line"></div>
+
+        <div class="footer-inner wh-footer__inner">
+          <div class="wh-footer__top">
+            <!-- Column 1: Brand Wordmark (WINHUB) -->
+            <div class="wh-footer__col wh-footer__brand">
+              <a pt-inner="" aria-label="WINHUB Home" href="/index.html" class="wh-footer__logo is-link w-inline-block">
+                <svg class="wh-footer__logo-svg" viewBox="0 0 160 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-label="WINHUB">
+                  <!-- 1. 심볼 -->
+                  <rect x="0" y="0" width="25.0981" height="25.098" rx="3" fill="#000000" />
+                  <path
+                    d="M9.93459 20.915H7.84308L7.65466 20.9104C5.72078 20.8124 4.18295 19.2131 4.18295 17.2549V13.0719H6.79733V17.2549C6.79733 17.8325 7.26553 18.3007 7.84308 18.3007H9.93459V20.915ZM15.6862 20.915H17.7777C19.7992 20.915 21.4379 19.2763 21.4379 17.2549V13.0719H18.8235V17.2549C18.8235 17.8325 18.3553 18.3007 17.7777 18.3007H15.6862V20.915Z"
+                    fill-rule="evenodd" clip-rule="evenodd" fill="#ffffff" />
+                  <path d="M4.18295 13.0718L4.18295 4.70581L6.79733 4.70581L6.79733 13.0718L4.18295 13.0718Z"
+                    fill="#ffffff" />
+                  <path d="M18.8235 13.0718L18.8235 4.70581L21.4379 4.70581L21.4379 13.0718L18.8235 13.0718Z"
+                    fill="#ffffff" />
+                  <path d="M11.5034 20.9151L11.5034 11.5034L14.1178 11.5034L14.1178 20.9151L11.5034 20.9151Z"
+                    fill="#ffffff" />
+                  <!-- 2. W -->
+                  <path
+                    d="M56.4707 9.41174L58.0393 1.5686H63.7909L57.5164 24.0523H51.2419L49.6733 16.2091C49.0737 13.8302 48.64 10.8746 48.1046 7.84311C47.6335 10.2852 46.6769 13.2408 46.0131 16.2091L44.4445 24.0523H38.17L31.8955 1.5686H37.6471L39.2157 9.41174C40.0294 12.6959 40.7719 15.7112 41.3072 18.3006C42.0353 14.5112 42.9276 11.4959 43.3987 9.41174L44.9674 1.5686H50.719L52.2876 9.41174C52.8872 11.9801 53.7796 14.9533 54.3791 18.3006C54.6789 16.9533 55.4214 13.9801 56.4707 9.41174Z"
+                    fill="#000000" />
+                  <!-- 3. I -->
+                  <path d="M70.0655 24.0523L64.8367 24.0523L64.8367 1.5686L70.0655 1.5686L70.0655 24.0523Z"
+                    fill="#000000" />
+                  <!-- 4. N -->
+                  <path
+                    d="M87.3204 6.27449V1.5686H92.5491V24.0523H86.7975L81.0459 15.1634C79.3476 12.3634 78.5667 10.173 77.9086 8.88887C77.9935 11.773 77.9086 15.3044 77.9086 19.3464V24.0523H72.6798V1.5686H78.4315L84.1831 10.4575C85.7752 13.068 86.5562 15.2163 87.3204 16.732C87.2355 13.8058 87.3204 10.3165 87.3204 6.27449Z"
+                    fill="#000000" />
+                  <!-- 5. H -->
+                  <path
+                    d="M110.85 1.5686V9.93462H103.007C102.745 12.8104 103.268 14.6405 105.621 15.1634H110.85V24.0523H116.079V1.5686H110.85ZM101.438 15.1634V24.0523H96.2094V1.5686H101.438V9.93462V15.1634Z"
+                    fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+                  <!-- 6. U -->
+                  <path
+                    d="M128.105 24.5751C125.209 24.5751 123.078 23.5409 121.307 21.9608C119.536 20.4228 118.693 18.6147 118.693 15.6863V1.5686H123.922V15.1634V15.6863C123.922 16.3688 123.989 16.9409 124.14 17.435C124.707 20.3463 126.339 22.8899 128.601 24.5658C128.521 24.5688 128.44 24.5711 128.359 24.5727C128.275 24.5743 128.19 24.5751 128.105 24.5751Z"
+                    fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+                  <path
+                    d="M131.765 18.8235C131.638 18.9448 131.492 19.0545 131.329 19.1531C130.505 19.654 129.271 19.8693 128.105 19.8693C127.789 19.8693 127.494 19.8535 127.219 19.8204C128.261 21.7066 129.908 23.207 131.873 23.9937C132.499 23.7895 133.086 23.5359 133.628 23.2403C134.301 22.8738 134.904 22.4427 135.425 21.9608C137.154 20.3806 138.039 18.5726 138.039 15.6863V1.5686H132.811V15.6863C132.811 17.1189 132.536 18.065 131.765 18.8235Z"
+                    fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+                  <!-- 7. B -->
+                  <path
+                    d="M155.817 12.0261C157.051 12.4682 158.252 13.1071 158.954 14.1176C159.657 15.1071 160 16.076 160 17.2549C160 19.318 159.313 21.3258 157.909 22.4836C156.525 23.6204 154.337 24.0523 151.634 24.0523H140.654V8.36599H145.882V10.4575V14.6405V18.3006V19.8693H151.634C152.592 19.8693 153.215 19.7885 153.725 19.3464C154.249 18.9117 154.249 18.1035 154.248 17.296V17.2549C154.248 15.5497 153.635 14.6405 151.634 14.6405H148.497V10.4575H151.111C151.941 10.4575 152.756 10.3767 153.203 9.93462C153.671 9.49252 153.725 9.12388 153.725 8.36599C153.725 7.65023 153.671 6.69553 153.203 6.27449C152.756 5.85345 151.941 5.75161 151.111 5.75161H146.928H145.882H140.654V1.5686H151.634C154.145 1.5686 156.109 2.08462 157.386 3.13723C158.684 4.18984 158.954 5.59396 158.954 7.32024C158.954 9.55175 157.839 11.0788 155.817 12.0261Z"
+                    fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
+                </svg>
+              </a>
+              <link rel="prefetch" href="/index.html" />
+            </div>
+
+            <!-- Right Columns Container (1351px wide with space-between) -->
+            <div class="wh-footer__columns">
+              <!-- Quick Link Column -->
+              <div class="wh-footer__col wh-footer__col--quick">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">QUICK LINK</span>
+                </div>
+                <ul role="list" class="wh-footer__list w-list-unstyled">
+                  <li><a pt-inner="" href="/pages/about.html" class="footer-link wh-footer__link">About Us</a></li>
+                  <li><a pt-inner="" href="/pages/works.html" class="footer-link wh-footer__link">Works</a></li>
+                  <li><a pt-inner="" href="/pages/contact.html" class="footer-link wh-footer__link">Contact Us</a></li>
+                </ul>
+              </div>
+
+              <!-- Subgroup for mobile 2-column wrapping (Legal & Contact) -->
+              <div class="wh-footer__subgroup">
+                <!-- Legal Column -->
+                <div class="wh-footer__col wh-footer__col--legal">
+                  <div class="wh-footer__badge">
+                    <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none"
+                      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path
+                        d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                        fill="#151515" />
+                      <path
+                        d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                        fill="#151515" />
+                      <path
+                        d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                        fill="#151515" />
+                    </svg>
+                    <span class="wh-footer__badge-text">LEGAL</span>
+                  </div>
+                  <ul role="list" class="wh-footer__list w-list-unstyled">
+                    <li><a pt-inner="" href="/pages/policy-terms.html" class="footer-link wh-footer__link">이용약관</a></li>
+                    <li><a pt-inner="" href="/pages/policy-privacy.html"
+                        class="footer-link wh-footer__link">개인정보취급방침</a></li>
+                    <li><a pt-inner="" href="/pages/policy-email.html"
+                        class="footer-link wh-footer__link">이메일주소무단수집거부</a></li>
+                  </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="wh-footer__col wh-footer__col--contact">
+                  <div class="wh-footer__badge">
+                    <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none"
+                      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path
+                        d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                        fill="#151515" />
+                      <path
+                        d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                        fill="#151515" />
+                      <path
+                        d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                        fill="#151515" />
+                    </svg>
+                    <span class="wh-footer__badge-text">CONTACT</span>
+                  </div>
+                  <ul role="list" class="wh-footer__list w-list-unstyled">
+                    <li><a href="mailto:sales@winhub.co.kr" class="footer-link wh-footer__link">sales@winhub.co.kr</a>
+                    </li>
+                    <li><a href="tel:031-998-1815" class="footer-link wh-footer__link">Tel. 031-998-1815</a></li>
+                    <li><span class="footer-link wh-footer__link is-static">Fax. 031-998-1820</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Copyright -->
+          <div class="footer-bottom wh-footer__bottom">
+            <div class="wh-footer__divider"></div>
+            <p class="footer-p wh-footer__copy">
+              <span class="wh-footer__copy-main">© 2026 WINHUB Inc. All Rights Reserved.</span>
+              <span class="wh-footer__copy-sep"> | </span>
+              <span class="wh-footer__copy-addr">(우:10594) 경기도 고양시 덕양구 동축로 60 309호(에이스하이엔드지축역)</span>
+            </p>
+          </div>
+        </div>
+      </footer>
+      <!-- @component:footer:end -->
+
+    </main>
+  </div>
+
+  <!-- [Backup] Original External CDN Scripts
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6899a2f3f7995d5e3e31b7c6"
+    type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/js/webflow.schunk.380a9cc3d7b92fe0.js"
+    type="text/javascript" integrity="sha384-LAbw0DwQ1GWUYJDKPcWp96zl4D7Fj1FsnPerwjP4KJPzlkWIwZw/YKnQzA5usJmh"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/js/webflow.45db7ba0.6a7654b6d67a8b28.js"
+    type="text/javascript" integrity="sha384-7Cl4tu4b7zP2BpThpGde+2q7Gdzyn2dipVnzn8DRNKvygYZNts4moKVaosrn3G21"
+    crossorigin="anonymous"></script>
+  -->
+  <script src="/assets/vendor/jquery-3.5.1.min.js" type="text/javascript"></script>
+  <script src="/assets/vendor/webflow/webflow.schunk.380a9cc3d7b92fe0.js" type="text/javascript"></script>
+  <script src="/assets/vendor/webflow/webflow.45db7ba0.6a7654b6d67a8b28.js" type="text/javascript"></script>
+  <script src="/dist/js/runtime.bundle.js"></script>
+  <script src="/dist/js/vendors.bundle.js"></script>
+  <script src="/dist/js/main.bundle.js"></script>
+  <script src="/dist/js/works.bundle.js"></script>
+  <script src="/dist/js/layout.bundle.js" data-wh-module="assets/js/common/layout.js"></script>
+  <script src="/dist/js/custom.bundle.js"></script>
+</body>
+
+</html>

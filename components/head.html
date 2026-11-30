@@ -1,0 +1,45 @@
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1" name="viewport" />
+<!-- [Backup] Original External CDN Preconnects
+<link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous" />
+<link rel="preconnect" href="https://d3e54v103j8qbb.cloudfront.net" crossorigin />
+-->
+
+<!-- Global Early Play Guard: Hero videos must stay frozen at frame 0 until entrance settles -->
+<script>
+  (function () {
+    window.__WINHUB_HERO_PLAY_ALLOWED = false;
+    document.addEventListener('play', function (e) {
+      var target = e.target;
+      if (target && (target.id === 'hero-bg-video' || (target.tagName === 'VIDEO' && target.closest && target.closest('.hero-background, .background_video, .wh-hero-bg, .section_hero')))) {
+        if (!window.__WINHUB_HERO_PLAY_ALLOWED) {
+          try {
+            target.pause();
+            target.currentTime = 0;
+          } catch (err) { }
+        }
+      }
+    }, true);
+  })();
+</script>
+
+<!-- Webflow Base Stylesheet (Localized) -->
+<!-- [Backup] Original External CDN Stylesheet
+<link
+  href="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/css/cominvi-staging.webflow.shared.451204bcb.min.css"
+  rel="stylesheet" type="text/css" integrity="sha384-RRIEvLd1jOUEkPVlBGnNWpOoMUM+nQiyupL0DAUU6Vz+EssmVIKRXnNopahRI6zc"
+  crossorigin="anonymous" />
+-->
+<link href="/assets/vendor/webflow/webflow.shared.min.css" rel="stylesheet" type="text/css" />
+
+<!-- Favicon & Touch Icons -->
+<link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/assets/icons/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/assets/icons/favicon/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="apple-touch-icon" href="/assets/icons/favicon/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/assets/icons/favicon/site.webmanifest" />
+
+<!-- Core Global & Shared Styles -->
+<link href="/assets/css/global.css" rel="stylesheet" type="text/css" />
+<link href="/dist/css/styles.bundle.css" rel="stylesheet" type="text/css" />
+<link href="/assets/css/components/footer.css" rel="stylesheet" type="text/css" />

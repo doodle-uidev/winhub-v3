@@ -1,0 +1,44 @@
+{
+  "typeTag": "EV CHARGING & CLOUD CSMS",
+  "thumbnail": "../assets/images/works/03.shinsegae_thumb.png",
+  "featuredOnHome": true,
+  "experienceTitle": "대규모 클라우드 네이티브 기반 전국 충전 인프라 관제 플랫폼",
+  "date": "2024.07",
+  "homeOrder": 2,
+  "metadata": {
+    "client": "신세계I&C",
+    "platform": "Cloud Web Application (실시간 대시보드 및 통합 관제 Admin)",
+    "role": "EV 충전관제시스템(CSMS) 어드민 및 관제 대시보드 화면 설계/기능 정의 총괄\nOCPP-J 표준 상태 코드 매핑, PG 결제내역 대사 및 3rd Party 로밍 인터페이스 연계 정의\n시스템 SI 통합 구축 및 런칭 후 실시간 관제·운영(ITO) 총괄",
+    "period": "2022.01 ~ 2024.07"
+  },
+  "homeDesc": "전국 단위 충전 인프라 실시간 제어 및 대규모 클라우드 CSMS 플랫폼",
+  "experienceTag": "SHINSEGAE I&C / CLOUD NATIVE EV CSMS",
+  "techStack": [
+    {
+      "key": "Cloud & MSA",
+      "value": "AWS, Amazon EKS (Kubernetes), Docker, Microservices Architecture (MSA)"
+    },
+    {
+      "key": "Protocols & Backend",
+      "value": "OCPP-J (WebSocket/JSON), Spring Boot, Java, JPA, Netflix FeignClient"
+    },
+    {
+      "key": "Front-end",
+      "value": "React.js, JavaScript, Ant Design (관제 대시보드 및 Admin)"
+    },
+    {
+      "key": "Data & Observability",
+      "value": "AWS RDS (MySQL), Prometheus, Grafana, Fluentd, JWT Dual Token"
+    }
+  ],
+  "subtitle": "OCPP-J 양방향 실시간 제어 및 대규모 클라우드 CSMS 플랫폼",
+  "title": "신세계I&C 전기차(EV) 충전관제시스템(Spharos EV CSMS) 구축 및 운영",
+  "overview": "전국 단위 충전 인프라의 실시간 제어, 과금 및 정산을 전담하는 대규모 클라우드 네이티브 관제 플랫폼으로, 시스템 구축부터 안정적인 상용 운영(ITO)까지 전 과정을 완수한 프로젝트입니다.\n\n국제 표준 프로토콜 OCPP-J(WebSocket) 기반의 양방향 통신 파이프라인을 구축하여 초단위 실시간 상태 모니터링, 원격 제어 및 펌웨어 OTA 배포를 완벽히 지원했습니다.",
+  "id": "shinsegae-inc",
+  "experienceDesc": "국제 표준 프로토콜 OCPP-J(WebSocket) 기반의 양방향 통신 파이프라인을 구축하여, 초단위 실시간 상태 모니터링부터 원격 제어, 과금 및 정산, 펌웨어 OTA 배포까지 전 과정을 완벽히 지원하는 전국 단위 관제 시스템을 완성했습니다.",
+  "categories": [
+    "web",
+    "solution"
+  ],
+  "screenshotImg": "../assets/images/works/03.shinsegae.png"
+}
