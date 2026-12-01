@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+  <g class="ic-trust__box" stroke="#151515" stroke-width="2.6" stroke-linecap="round">
+    <line x1="27" y1="8" x2="53" y2="8" />
+    <line x1="27" y1="42" x2="53" y2="42" />
+    <line x1="22" y1="13" x2="22" y2="37" />
+    <line x1="58" y1="13" x2="58" y2="37" />
+  </g>
+  <g class="ic-trust__hand" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 70L21 57C23.5 54.5 26.8 53 30.5 53H44C46.8 53 49 55.2 49 58C49 60.8 46.8 63 44 63H33" />
+    <path d="M48 59L63.5 47.5C65.8 45.8 69 46.3 70.7 48.6C72.3 50.8 71.8 54 69.6 55.7L51.5 69.5C49.3 71.1 46.6 72 43.8 72H27L22 76" />
+  </g>
+</svg>

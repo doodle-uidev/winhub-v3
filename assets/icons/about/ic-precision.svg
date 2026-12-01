@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+  <g class="ic-precision__ruler" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 41L10 28C8.5 26.5 8.5 24 10 22.5L22.5 10C24 8.5 26.5 8.5 28 10L41 23" />
+    <line x1="15" y1="23" x2="20" y2="18" />
+    <line x1="19" y1="27" x2="23" y2="23" />
+    <line x1="23" y1="31" x2="28" y2="26" />
+    <path d="M39 57L52 70C53.5 71.5 56 71.5 57.5 70L70 57.5C71.5 56 71.5 53.5 70 52L57 39" />
+    <line x1="47" y1="53" x2="52" y2="48" />
+    <line x1="51" y1="57" x2="55" y2="53" />
+    <line x1="55" y1="61" x2="60" y2="56" />
+  </g>
+  <g class="ic-precision__pencil" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.5 10.5L69.5 21.5C71 23 71 25.5 69.5 27L27 69.5L10 71L11.5 54L54 11.5C55.5 10 57 10 58.5 10.5Z" />
+    <line x1="48" y1="17" x2="63" y2="32" />
+    <line x1="17" y1="49" x2="31" y2="63" />
+    <line x1="24" y1="56" x2="55.5" y2="24.5" />
+  </g>
+</svg>

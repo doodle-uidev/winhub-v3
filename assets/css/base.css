@@ -1,0 +1,144 @@
+/* WINHUB v3 공통 디자인 토큰 및 베이스 스타일 */
+
+:root {
+  /* 브랜드 & 포인트 컬러 */
+  --color-primary: #1a56db;
+  --color-primary-hover: #1545b5;
+  --color-accent: #f5b400;
+  --color-accent-hover: #e0a400;
+  --color-mint: #a7d8de;
+
+  /* 뉴트럴 컬러 */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-dark: #111111;
+  --color-dark-surface: #151515;
+  --color-gray-900: #1a1a1a;
+  --color-gray-700: #4a4a4a;
+  --color-gray-500: #767676;
+  --color-gray-300: #d9d9d9;
+  --color-gray-200: #e5e8ef;
+  --color-gray-100: #f4f4f4;
+  --color-surface-blue: #e8edf8;
+
+  /* 타이포그래피 */
+  --font-sans: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Helvetica Now Display", "Pretendard", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* 레이아웃 & 간격 (1rem = 10px 기준) */
+  --container-max: 120rem;
+  --container-wide: 182rem;
+  --gutter-pc: 3rem;
+  --gutter-mobile: 2rem;
+
+  /* 라운드 & Z-Index */
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 1.6rem;
+  --radius-xl: 2.8rem;
+  --radius-2xl: 3.2rem;
+  --radius-pill: 99.9rem;
+
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 100;
+  --z-curtain: 200;
+}
+
+/* 루트 폰트 기준 고정 (1rem = 10px) */
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 37.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--color-dark);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 키보드 접근성 포커스 링 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 공통 1400px 중앙 컨테이너 */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
+  margin-inline: auto;
+  padding-inline: var(--gutter-pc);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--gutter-mobile);
+  }
+}

@@ -4,16 +4,11 @@ const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = {
   entry: {
-    main: "./assets/js/main.js",
-    custom: "./assets/js/custom.js",
-    layout: "./assets/js/common/layout.js",
-    "career-expect": "./assets/js/sections/career-expect.js",
-    about: "./assets/js/sections/about.js",
-    works: "./assets/js/sections/works.js",
-    "works-detail": "./assets/js/sections/works-detail.js",
-    contact: "./assets/js/sections/contact.js",
-    policy: "./assets/js/sections/policy.js",
-    styles: "./assets/css/custom.css",
+    about: "./assets/js/pages/about.js",
+    base: "./assets/css/base.css",
+    header: "./assets/css/components/header.css",
+    footer: "./assets/css/components/footer.css",
+    "about-css": "./assets/css/pages/about.css",
   },
   output: {
     path: path.resolve(__dirname, "dist"),

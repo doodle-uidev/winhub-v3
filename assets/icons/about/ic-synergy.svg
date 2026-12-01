@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+  <g class="ic-synergy__hub" stroke="#151515" stroke-width="2.6" stroke-linecap="round">
+    <circle cx="40" cy="46" r="4" />
+    <line x1="40" y1="36" x2="40" y2="42" />
+    <line x1="31" y1="51" x2="36.5" y2="48" />
+    <line x1="49" y1="51" x2="43.5" y2="48" />
+  </g>
+  <g class="ic-synergy__people" stroke="#151515" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 36V32C27 28.5 30 26 34 25V21C34 15.5 36.5 12 40 12C43.5 12 46 15.5 46 21V25C50 26 53 28.5 53 32V36" />
+    <path d="M9 71V66C9 62.5 12 60 16 59V55C16 49.5 18.5 46 22 46C25.5 46 28 49.5 28 55V59C32 60 35 62.5 35 66V71" />
+    <path d="M45 71V66C45 62.5 48 60 52 59V55C52 49.5 54.5 46 58 46C61.5 46 64 49.5 64 55V59C68 60 71 62.5 71 66V71" />
+  </g>
+</svg>

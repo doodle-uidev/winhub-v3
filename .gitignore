@@ -6,6 +6,7 @@ scratch/
 backups/
 backup/
 .temp_browser/
+_legacy_v2/
 
 # OS / Editor generated
 .DS_Store

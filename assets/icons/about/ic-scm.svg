@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 68" fill="none" aria-hidden="true">
+  <path d="M6 52H4V10C4 6.686 6.686 4 10 4H59C62.314 4 65 6.686 65 10V52H31" stroke="#1456d9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M65 18H78C80.5 18 82.8 19.4 84 21.6L90 33V52H85" stroke="#1456d9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M72 18V35H90" stroke="#1456d9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="29" y1="52" x2="65" y2="52" stroke="#1456d9" stroke-width="2.2" />
+  <circle cx="20" cy="54" r="9.5" stroke="#1456d9" stroke-width="2.2" />
+  <circle cx="75" cy="54" r="9.5" stroke="#1456d9" stroke-width="2.2" />
+  <text x="34.5" y="35" text-anchor="middle" fill="#1456d9" font-family="Pretendard, sans-serif" font-size="19" font-weight="700" letter-spacing="0.5">SCM</text>
+</svg>
