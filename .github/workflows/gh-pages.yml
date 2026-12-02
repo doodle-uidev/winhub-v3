@@ -1,0 +1,84 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare _site with GitHub Pages subpath (/winhub-v3)
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+
+          const BASE_PATH = "/winhub-v3";
+          const OUT_DIR = path.resolve("_site");
+          const INCLUDE = ["index.html", "pages", "assets", "content", "admin"];
+
+          fs.rmSync(OUT_DIR, { recursive: true, force: true });
+          fs.mkdirSync(OUT_DIR, { recursive: true });
+
+          for (const item of INCLUDE) {
+            if (!fs.existsSync(item)) continue;
+            fs.cpSync(item, path.join(OUT_DIR, item), { recursive: true });
+          }
+
+          // Jekyll 처리 비활성화
+          fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "");
+
+          function rewriteDir(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                rewriteDir(full);
+              } else if (/\.(html|css|js|webmanifest)$/i.test(entry.name)) {
+                let text = fs.readFileSync(full, "utf8");
+                text = text
+                  .replace(/(["\x27(])\/assets\//g, `$1${BASE_PATH}/assets/`)
+                  .replace(/(["\x27])\/pages\//g, `$1${BASE_PATH}/pages/`)
+                  .replace(/(["\x27])\/index\.html/g, `$1${BASE_PATH}/index.html`);
+                fs.writeFileSync(full, text, "utf8");
+              }
+            }
+          }
+
+          rewriteDir(OUT_DIR);
+          console.log("Prepared _site with base path:", BASE_PATH);
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,7 +4,8 @@
   /* 브랜드 & 포인트 컬러 */
   --color-primary: #1a56db;
   --color-primary-hover: #1545b5;
-  --color-accent: #f5b400;
+  --color-accent: #FFAF01;
+  /* --color-accent: #f5b400; */
   --color-accent-hover: #e0a400;
   --color-mint: #a7d8de;
 
@@ -51,6 +52,7 @@ html {
   font-size: 62.5%;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {

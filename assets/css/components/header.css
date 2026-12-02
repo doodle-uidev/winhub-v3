@@ -10,6 +10,7 @@ body {
   position: relative;
   z-index: 2;
   background-color: var(--color-white);
+  overflow-x: clip;
   transform-origin: center top;
   transition:
     transform 0.55s cubic-bezier(0.77, 0, 0.175, 1),
@@ -198,5 +199,45 @@ body.is-nav-open .gnb-curtain__link {
 
   .gnb-curtain__link {
     font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1.8rem var(--gutter-mobile);
+  }
+
+  .site-header__logo-img {
+    width: 12.6rem;
+  }
+
+  .site-header__menu-btn {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.9rem;
+    padding-inline: 1rem;
+  }
+
+  .gnb-curtain {
+    height: 32rem;
+    padding-top: 6.4rem;
+    justify-content: flex-start;
+  }
+
+  body.is-nav-open .page-wrap {
+    transform: translate3d(0, 32rem, 0) scale(0.955);
+  }
+
+  .gnb-curtain__list {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    padding-inline: var(--gutter-mobile);
+  }
+
+  .gnb-curtain__link {
+    font-size: 2.8rem;
+    line-height: 1.3;
   }
 }

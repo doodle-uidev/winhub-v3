@@ -17,10 +17,15 @@ export function initHeaderGnb() {
   const onScroll = () => {
     if (document.body.classList.contains("is-nav-locked")) return;
     const currentY = window.scrollY;
+    if (document.body.dataset.anchorScrolling === "true") {
+      lastScrollY = currentY;
+      return;
+    }
     const delta = currentY - lastScrollY;
 
     if (currentY <= 40) {
       header.classList.remove("is-hidden");
+      document.body.classList.remove("is-header-hidden");
       lastScrollY = currentY;
       return;
     }
@@ -29,8 +34,10 @@ export function initHeaderGnb() {
 
     if (delta > 0 && currentY > 80) {
       header.classList.add("is-hidden");
+      document.body.classList.add("is-header-hidden");
     } else if (delta < 0) {
       header.classList.remove("is-hidden");
+      document.body.classList.remove("is-header-hidden");
     }
     lastScrollY = currentY;
   };
@@ -98,5 +105,40 @@ export function initHeaderGnb() {
     if (e.key === "Escape" && document.body.classList.contains("is-nav-open")) {
       closeMenu();
     }
+  });
+
+  initBackToTop();
+  initDisabledLinks();
+}
+
+// 임시 비활성화된 타 페이지 이동 링크 클릭 차단
+function initDisabledLinks() {
+  document.addEventListener("click", (e) => {
+    const disabledLink = e.target.closest("a[data-disabled-link]");
+    if (disabledLink) {
+      e.preventDefault();
+    }
+  });
+}
+
+// 스크롤 다운 시 우측 하단 Top 버튼 노출 및 클릭 시 상단으로 부드럽게 이동
+function initBackToTop() {
+  const topBtn = document.querySelector(".wh-back-to-top");
+  if (!topBtn) return;
+
+  // .page-wrap의 transform 컨테이닝 블록 영향 없이 뷰포트 기준 fixed 고정되도록 body 직계로 이동
+  if (topBtn.parentElement !== document.body) {
+    document.body.appendChild(topBtn);
+  }
+
+  const updateVisibility = () => {
+    topBtn.classList.toggle("is-visible", window.scrollY > 120);
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+
+  topBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }

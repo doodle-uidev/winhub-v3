@@ -216,68 +216,158 @@ function initDomainTabs() {
     }, 160);
   };
 
+  const dots = document.querySelectorAll(".domain-dot");
+
+  const activateTab = (idx) => {
+    const targetBtn = [...buttons].find((b) => (b.dataset.index || "0") === String(idx));
+    if (!targetBtn) return;
+
+    buttons.forEach((b) => {
+      const active = b === targetBtn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    dots.forEach((d) => {
+      const active = d.dataset.index === String(idx);
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    renderDetail(targetBtn.dataset.domain, targetBtn.dataset.index || "0");
+  };
+
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      buttons.forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-pressed", "true");
-      renderDetail(btn.dataset.domain, btn.dataset.index || "0");
+      activateTab(btn.dataset.index || "0");
     });
   });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      activateTab(dot.dataset.index || "0");
+    });
+  });
+
+  // 모바일 터치 스와이프로 핵심 사업영역 카드 전환
+  if (cardsWrap) {
+    let touchStartX = 0;
+    cardsWrap.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    cardsWrap.addEventListener(
+      "touchend",
+      (e) => {
+        if (window.innerWidth > 768) return;
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) < 40) return;
+        const next = diff < 0 ? Math.min(buttons.length - 1, currentIndex + 1) : Math.max(0, currentIndex - 1);
+        activateTab(next);
+      },
+      { passive: true }
+    );
+  }
 }
 
 function initHistorySlider() {
   const track = document.querySelector(".history-track");
   const prevBtn = document.querySelector(".history-btn--prev");
   const nextBtn = document.querySelector(".history-btn--next");
-  const items = document.querySelectorAll(".history-item");
+  const originals = [...document.querySelectorAll(".history-item")];
 
-  if (!track || !prevBtn || !nextBtn || !items.length) return;
+  if (!track || !prevBtn || !nextBtn || originals.length < 2) return;
 
-  // 기본 활성 항목은 가운데(2번째: 2019)로 시작하고, 좌우 이동 시 활성 항목이 중앙에 위치
-  let activeIndex = items.length > 1 ? 1 : 0;
-  const maxIndex = items.length - 1;
+  const total = originals.length;
+  const cloneCount = 2;
 
-  const update = () => {
-    const itemWidth = items[0].getBoundingClientRect().width;
+  // 무한 루프를 위해 앞뒤로 2개씩 복제 노드 배치 (2018 활성 시 좌측에 2026이 자연스럽게 연결)
+  const headClones = originals.slice(-cloneCount).map((el) => {
+    const clone = el.cloneNode(true);
+    clone.classList.remove("is-active");
+    clone.setAttribute("aria-hidden", "true");
+    return clone;
+  });
+  const tailClones = originals.slice(0, cloneCount).map((el) => {
+    const clone = el.cloneNode(true);
+    clone.classList.remove("is-active");
+    clone.setAttribute("aria-hidden", "true");
+    return clone;
+  });
+
+  headClones.reverse().forEach((clone) => track.prepend(clone));
+  tailClones.forEach((clone) => track.append(clone));
+
+  const allItems = [...track.querySelectorAll(".history-item")];
+  // 초기 활성 항목: 2019 (원본 index 1 -> 복제 포함 trackIndex 3)
+  let trackIndex = cloneCount + 1;
+
+  const getStep = () => {
+    const itemWidth = allItems[0].getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(track).gap) || 0;
-    const offset = (1 - activeIndex) * (itemWidth + gap);
-    track.style.transform = `translateX(${offset}px)`;
-    items.forEach((item, i) => item.classList.toggle("is-active", i === activeIndex));
-    prevBtn.disabled = activeIndex === 0;
-    nextBtn.disabled = activeIndex >= maxIndex;
+    return itemWidth + gap;
   };
 
-  prevBtn.addEventListener("click", () => {
-      if (activeIndex > 0) {
-        activeIndex -= 1;
-        update();
-      }
-    });
+  const applyTransform = (animate = true) => {
+    // 모바일(<=768px)은 세로 타임라인 레이아웃이므로 가로 이동 초기화
+    if (window.innerWidth <= 768) {
+      track.style.transition = "";
+      track.style.transform = "";
+      allItems.forEach((item) => item.classList.add("is-active"));
+      return;
+    }
 
-  nextBtn.addEventListener("click", () => {
-      if (activeIndex < maxIndex) {
-        activeIndex += 1;
-        update();
-      }
-    });
+    if (!animate) track.style.transition = "none";
+    const offset = (1 - trackIndex) * getStep();
+    track.style.transform = `translateX(${offset}px)`;
+    allItems.forEach((item, i) => item.classList.toggle("is-active", i === trackIndex));
+    if (!animate) {
+      void track.offsetWidth;
+      track.style.transition = "";
+    }
+  };
 
-  items.forEach((item, i) => {
+  const normalizeIndex = () => {
+    if (trackIndex < cloneCount) {
+      trackIndex += total;
+      applyTransform(false);
+    } else if (trackIndex >= cloneCount + total) {
+      trackIndex -= total;
+      applyTransform(false);
+    }
+  };
+
+  const moveTo = (nextTrackIndex) => {
+    normalizeIndex();
+    trackIndex = nextTrackIndex;
+    applyTransform(true);
+  };
+
+  track.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "transform") normalizeIndex();
+  });
+
+  prevBtn.addEventListener("click", () => moveTo(trackIndex - 1));
+  nextBtn.addEventListener("click", () => moveTo(trackIndex + 1));
+
+  allItems.forEach((item, i) => {
     item.addEventListener("click", () => {
-      if (activeIndex === i) return;
-      activeIndex = i;
-      update();
+      if (i === trackIndex) return;
+      moveTo(i);
     });
   });
 
-  window.addEventListener("resize", update);
-  update();
+  window.addEventListener("resize", () => applyTransform(false));
+  applyTransform(false);
 }
 
 function initAnchorTabs() {
+  const nav = document.querySelector(".about-tabs");
+  const toggleBtn = document.querySelector(".about-tabs__toggle");
+  const toggleText = document.querySelector(".about-tabs__toggle-text");
   const links = document.querySelectorAll(".about-tabs__link");
   const sections = [...links]
     .map((l) => document.querySelector(l.getAttribute("href")))
@@ -285,13 +375,78 @@ function initAnchorTabs() {
 
   if (!links.length || !sections.length) return;
 
+  const setActiveLink = (targetId) => {
+    links.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${targetId}`;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch && toggleText) {
+        toggleText.textContent = link.textContent.trim();
+      }
+    });
+  };
+
+  let anchorScrollTimer = null;
+  const headerEl = document.querySelector(".site-header");
+
+  const startAnchorScrollLock = () => {
+    document.body.dataset.anchorScrolling = "true";
+    headerEl?.classList.add("is-hidden");
+    document.body.classList.add("is-header-hidden");
+
+    const release = () => {
+      delete document.body.dataset.anchorScrolling;
+      clearTimeout(anchorScrollTimer);
+      window.removeEventListener("scrollend", release);
+    };
+
+    clearTimeout(anchorScrollTimer);
+    window.removeEventListener("scrollend", release);
+    window.addEventListener("scrollend", release, { once: true });
+    anchorScrollTimer = setTimeout(release, 900);
+  };
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      startAnchorScrollLock();
+      if (nav) nav.classList.remove("is-open");
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+      const id = link.getAttribute("href")?.slice(1);
+      if (id) setActiveLink(id);
+    });
+  });
+
+  if (toggleBtn && nav) {
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+        nav.classList.remove("is-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  const updateStuck = () => {
+    if (!nav) return;
+    const stuck = nav.getBoundingClientRect().top <= 2;
+    nav.classList.toggle("is-stuck", stuck);
+    if (stuck && !document.body.classList.contains("is-header-hidden") && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      toggleBtn?.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  updateStuck();
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        links.forEach((link) => {
-          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
-        });
+        setActiveLink(entry.target.id);
       });
     },
     { rootMargin: "-35% 0px -55% 0px" }
@@ -300,9 +455,41 @@ function initAnchorTabs() {
   sections.forEach((sec) => observer.observe(sec));
 }
 
+function initSectionReveal() {
+  const targets = document.querySelectorAll(
+    "#sec-vision, .philosophy-grid, #sec-business, #sec-competency, #sec-history"
+  );
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.16 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+function initHeroScrollIndicator() {
+  const scrollEl = document.querySelector(".about-hero__scroll");
+  if (!scrollEl) return;
+
+  const update = () => {
+    scrollEl.classList.toggle("is-hidden", window.scrollY > 20);
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initHeaderGnb();
+  initHeroScrollIndicator();
   initDomainTabs();
   initHistorySlider();
   initAnchorTabs();
+  initSectionReveal();
 });

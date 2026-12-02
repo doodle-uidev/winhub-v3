@@ -5,27 +5,28 @@
   <!-- @component:head -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  
   <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
-
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  
   <!-- 파비콘 & 앱 아이콘 -->
   <link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/assets/icons/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/assets/icons/favicon/favicon-16x16.png" type="image/png" sizes="16x16" />
   <link rel="apple-touch-icon" href="/assets/icons/favicon/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/assets/icons/favicon/site.webmanifest" />
-
+  
   <!-- 공통 베이스 & 컴포넌트 스타일 -->
   <link rel="stylesheet" href="/assets/css/base.css" />
   <link rel="stylesheet" href="/assets/css/components/header.css" />
   <link rel="stylesheet" href="/assets/css/components/footer.css" />
+  <link rel="stylesheet" href="/assets/css/components/back-to-top.css" />
   <!-- @component:head:end -->
   <title>About Us | WINHUB</title>
   <meta name="description" content="99.98%의 압도적 시스템 안정성, 엔터프라이즈의 기준을 세우는 WINHUB입니다." />
@@ -37,32 +38,42 @@
   <!-- 공통 상단 헤더 -->
   <header class="site-header" data-component="header">
     <div class="site-header__inner">
-      <a href="/index.html" class="site-header__logo" aria-label="WINHUB 홈">
+      <!-- 임시 링크 비활성화: href="/index.html" -->
+      <a href="#none" data-disabled-link="/index.html" class="site-header__logo" aria-label="WINHUB 홈" aria-disabled="true">
         <img src="/assets/images/common/winhub_v3_logo.svg" alt="WINHUB" class="site-header__logo-img" />
       </a>
-
-      <button type="button" class="site-header__menu-btn" aria-expanded="false" aria-controls="gnb-curtain"
-        aria-label="전체 메뉴 열기">
+  
+      <button
+        type="button"
+        class="site-header__menu-btn"
+        aria-expanded="false"
+        aria-controls="gnb-curtain"
+        aria-label="전체 메뉴 열기"
+      >
         <span class="site-header__menu-bar site-header__menu-bar--top" aria-hidden="true"></span>
         <span class="site-header__menu-bar site-header__menu-bar--bottom" aria-hidden="true"></span>
       </button>
     </div>
   </header>
-
+  
   <!-- v2 커튼 플로우 상단 GNB (페이지 래퍼가 아래로 내려가며 노출) -->
   <nav id="gnb-curtain" class="gnb-curtain" aria-label="주 메뉴" aria-hidden="true">
     <ul class="gnb-curtain__list">
       <li class="gnb-curtain__item">
-        <a href="/index.html" class="gnb-curtain__link">Home</a>
+        <!-- 임시 링크 비활성화: href="/index.html" -->
+        <a href="#none" data-disabled-link="/index.html" class="gnb-curtain__link" aria-disabled="true">Home</a>
       </li>
       <li class="gnb-curtain__item">
-        <a href="/pages/about.html" class="gnb-curtain__link">About us</a>
+        <!-- 임시 링크 비활성화: href="/pages/about.html" -->
+        <a href="#none" data-disabled-link="/pages/about.html" class="gnb-curtain__link" aria-disabled="true">About us</a>
       </li>
       <li class="gnb-curtain__item">
-        <a href="/pages/works.html" class="gnb-curtain__link">Works</a>
+        <!-- 임시 링크 비활성화: href="/pages/works.html" -->
+        <a href="#none" data-disabled-link="/pages/works.html" class="gnb-curtain__link" aria-disabled="true">Works</a>
       </li>
       <li class="gnb-curtain__item">
-        <a href="/pages/contact.html" class="gnb-curtain__link">Contact Us</a>
+        <!-- 임시 링크 비활성화: href="/pages/contact.html" -->
+        <a href="#none" data-disabled-link="/pages/contact.html" class="gnb-curtain__link" aria-disabled="true">Contact Us</a>
       </li>
     </ul>
   </nav>
@@ -74,27 +85,33 @@
       <section class="about-hero">
         <div class="about-hero__inner">
           <span class="about-hero__badge">
-            <svg class="about-hero__badge-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M1 1v10h10M1 11L9 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
-                stroke-linejoin="round" />
+            <svg class="about-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path
+                d="M1.10742 17.4463C1.10735 17.7521 0.859547 18 0.553711 18C0.247937 17.9999 7.2754e-05 17.7521 0 17.4463L7.38398e-07 0.553711C7.38089e-05 0.247937 0.247938 7.30438e-05 0.553712 0C0.859547 1.33685e-08 1.10735 0.247892 1.10742 0.553711L1.10742 17.4463Z"
+                fill="currentColor" />
+              <path
+                d="M17.4463 16.8926C17.7521 16.8927 18 17.1405 18 17.4463C17.9999 17.7521 17.7521 17.9999 17.4463 18H0.553711C0.247937 17.9999 7.2754e-05 17.7521 0 17.4463C0 17.1405 0.247893 16.8927 0.553712 16.8926H17.4463Z"
+                fill="currentColor" />
+              <path
+                d="M11.4681 16.8253C11.6844 17.0416 11.6844 17.3921 11.4681 17.6084C11.2518 17.8246 10.9013 17.8247 10.685 17.6084L0.391371 7.31477C0.175208 7.09851 0.175208 6.74797 0.391371 6.53171C0.607629 6.31545 0.958138 6.31551 1.17444 6.53171L11.4681 16.8253Z"
+                fill="currentColor" />
             </svg>
             <span>ABOUT US</span>
           </span>
 
           <h1 class="about-hero__title">
-            99.98%의 압도적 시스템 안정성,<br />
-            엔터프라이즈의 기준을 세우는<br />
-            <span class="is-accent">WINHUB</span>입니다.
+            <span class="about-hero__line">99.98%의 압도적 시스템 안정성,</span>
+            <span class="about-hero__line">엔터프라이즈의 기준을 세우는</span>
+            <span class="about-hero__line"><span class="is-accent">WINHUB</span>입니다.</span>
           </h1>
 
           <div class="about-hero__actions">
-            <a href="/pages/contact.html" class="about-hero__btn about-hero__btn--white">문의</a>
-            <a href="/pages/contact.html" class="about-hero__btn about-hero__btn--accent">
+            <!-- 임시 링크 비활성화: href="/pages/contact.html" -->
+            <a href="#none" data-disabled-link="/pages/contact.html" class="about-hero__btn about-hero__btn--white" aria-disabled="true">문의</a>
+            <a href="#none" data-disabled-link="/pages/contact.html" class="about-hero__btn about-hero__btn--accent" aria-disabled="true">
               <span>회사 소개서</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <img class="about-hero__btn-icon" src="/assets/icons/common/ic-download.svg" alt="" />
             </a>
           </div>
         </div>
@@ -110,19 +127,27 @@
 
       <!-- 2. 섹션 앵커 탭 네비게이션 -->
       <nav class="about-tabs" aria-label="회사 소개 섹션 이동">
-        <div class="container">
-          <ul class="about-tabs__list">
+        <div class="container about-tabs__wrap">
+          <button type="button" class="about-tabs__toggle" aria-expanded="false" aria-controls="about-tabs-list">
+            <span class="about-tabs__toggle-text">01 비전 및 철학</span>
+            <svg class="about-tabs__toggle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <ul id="about-tabs-list" class="about-tabs__list">
             <li class="about-tabs__item">
-              <a href="#sec-vision" class="about-tabs__link is-active">01 비전 및 철학</a>
+              <a href="#sec-vision" class="about-tabs__link is-active"><span class="about-tabs__label" data-label="01 비전 및 철학">01 비전 및 철학</span></a>
             </li>
             <li class="about-tabs__item">
-              <a href="#sec-business" class="about-tabs__link">02 핵심 사업영역</a>
+              <a href="#sec-business" class="about-tabs__link"><span class="about-tabs__label" data-label="02 핵심 사업영역">02 핵심 사업영역</span></a>
             </li>
             <li class="about-tabs__item">
-              <a href="#sec-competency" class="about-tabs__link">03 기술 역량</a>
+              <a href="#sec-competency" class="about-tabs__link"><span class="about-tabs__label" data-label="03 기술 역량">03 기술 역량</span></a>
             </li>
             <li class="about-tabs__item">
-              <a href="#sec-history" class="about-tabs__link">04 기업 연혁</a>
+              <a href="#sec-history" class="about-tabs__link"><span class="about-tabs__label" data-label="04 기업 연혁">04 기업 연혁</span></a>
             </li>
           </ul>
         </div>
@@ -282,7 +307,10 @@
               </div>
               <div class="domain-card__content">
                 <h3 class="domain-card__title">유통/서비스</h3>
-                <p class="domain-card__desc">POP, POS, SCM 등 유통물류 전 과정 통합<br />서비스 솔루션</p>
+                <p class="domain-card__desc">
+                  <span class="domain-card__line">POP, POS, SCM 등 유통물류 전 과정 통합</span>
+                  <span class="domain-card__line">서비스 솔루션</span>
+                </p>
               </div>
             </button>
 
@@ -292,7 +320,10 @@
               </div>
               <div class="domain-card__content">
                 <h3 class="domain-card__title">인테리어/ERP</h3>
-                <p class="domain-card__desc">공사 현장부터 대리점, 협력사 관리까지 가능한<br />기업자원관리 (ERP) 시스템</p>
+                <p class="domain-card__desc">
+                  <span class="domain-card__line">공사 현장부터 대리점, 협력사 관리까지 가능한</span>
+                  <span class="domain-card__line">기업자원관리 (ERP) 시스템</span>
+                </p>
               </div>
             </button>
 
@@ -302,9 +333,21 @@
               </div>
               <div class="domain-card__content">
                 <h3 class="domain-card__title">하드웨어</h3>
-                <p class="domain-card__desc">POS, 하드웨어, 키오스크, 모바일, POS 등<br />최적화된 하드웨어 인프라</p>
+                <p class="domain-card__desc">
+                  <span class="domain-card__line">POS, 하드웨어, 키오스크, 모바일, POS 등</span>
+                  <span class="domain-card__line">최적화된 하드웨어 인프라</span>
+                </p>
               </div>
             </button>
+          </div>
+
+          <div class="domain-dots" role="tablist" aria-label="핵심 사업영역 선택">
+            <button type="button" class="domain-dot is-active" data-index="0" aria-label="유통/서비스 보기"
+              aria-selected="true"></button>
+            <button type="button" class="domain-dot" data-index="1" aria-label="인테리어/ERP 보기"
+              aria-selected="false"></button>
+            <button type="button" class="domain-dot" data-index="2" aria-label="하드웨어 보기"
+              aria-selected="false"></button>
           </div>
 
           <div id="domain-detail" class="domain-detail" data-active-index="0" aria-live="polite">
@@ -386,9 +429,13 @@
               </div>
               <svg class="competency-card__icon" viewBox="0 0 80 72" fill="none" aria-hidden="true">
                 <circle cx="20" cy="20" r="16" fill="currentColor" />
-                <path d="M20 12V28M13.5 18.5L20 12L26.5 18.5" stroke="#ffb800" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M39.5 13.5C42.5 12.5 45.7 12 49 12C63.9 12 76 24.1 76 39C76 53.9 63.9 66 49 66C34.9 66 23.3 55.2 22.1 41.4" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
-                <path d="M49 23V39L60 47" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 12V28M13.5 18.5L20 12L26.5 18.5" stroke="#ffbb00" stroke-width="3.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path
+                  d="M39.5 13.5C42.5 12.5 45.7 12 49 12C63.9 12 76 24.1 76 39C76 53.9 63.9 66 49 66C34.9 66 23.3 55.2 22.1 41.4"
+                  stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M49 23V39L60 47" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </article>
 
@@ -398,14 +445,14 @@
                   <p class="competency-card__eyebrow">SMART PLATFORM &amp; ERP</p>
                   <h3 class="competency-card__heading">데이터 연동</h3>
                 </div>
-                <svg class="competency-card__icon" viewBox="0 0 66 58" fill="none" aria-hidden="true">
-                  <ellipse cx="24" cy="10" rx="19.5" ry="6.5" stroke="currentColor" stroke-width="3" />
-                  <path d="M4.5 10V22C4.5 25.6 13.2 28.5 24 28.5C34.8 28.5 43.5 25.6 43.5 22V10" stroke="currentColor" stroke-width="3" />
-                  <path d="M4.5 22V34C4.5 37.6 13.2 40.5 24 40.5C27.2 40.5 30.2 40.2 32.8 39.8" stroke="currentColor" stroke-width="3" />
-                  <path d="M4.5 34V45C4.5 48.6 13.2 51.5 24 51.5C26.5 51.5 28.9 51.3 31.1 51" stroke="currentColor" stroke-width="3" />
-                  <rect x="31" y="41.5" width="14" height="10" rx="5" stroke="currentColor" stroke-width="3" />
-                  <rect x="47" y="41.5" width="14" height="10" rx="5" stroke="currentColor" stroke-width="3" />
-                  <line x1="41" y1="46.5" x2="51" y2="46.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <svg class="competency-card__icon" viewBox="0 0 65 58" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M45.6405 10.9344C45.6405 10.8239 45.6216 10.6654 45.5439 10.459C45.4347 10.1691 45.2088 9.78459 44.7518 9.30671C43.9511 8.46949 42.6117 7.54211 40.6643 6.68081C36.7794 4.96254 31.146 3.80328 24.7219 3.80328C18.2978 3.80328 12.6645 4.96254 8.77951 6.68081C6.83218 7.54211 5.49272 8.46949 4.692 9.30671C4.23501 9.78459 4.00914 10.1691 3.89994 10.459C3.82221 10.6654 3.80337 10.8239 3.80337 10.9344C3.80337 11.2003 3.9097 11.7441 4.692 12.5622C5.21141 13.1052 5.95766 13.686 6.94933 14.2623C7.48641 14.5744 8.09537 14.8855 8.77951 15.1881C12.6645 16.9063 18.2978 18.0656 24.7219 18.0656C31.146 18.0656 36.7794 16.9063 40.6643 15.1881C41.3483 14.8855 41.9575 14.5744 42.4945 14.2623C43.4862 13.686 44.2324 13.1052 44.7518 12.5622C45.5341 11.7441 45.6405 11.2003 45.6405 10.9344ZM45.6405 16.7638C41.2616 19.8311 33.5299 21.8689 24.7219 21.8689C15.914 21.8689 8.1822 19.8311 3.80337 16.7638C1.39441 15.0763 0 13.0776 0 10.9344C0 4.89551 11.0684 0 24.7219 0C38.3755 0 49.4438 4.89551 49.4438 10.9344C49.4438 13.0776 48.0494 15.0763 45.6405 16.7638Z" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M45.6405 10.9359C45.6405 10.8263 45.6219 10.6666 45.5439 10.4604H49.4438V10.9359C49.4438 13.0789 48.0501 15.0771 45.6405 16.7652V14.2637H42.4945C43.4862 13.688 44.2328 13.1068 44.7518 12.5627C45.5337 11.7455 45.6405 11.2014 45.6405 10.9359ZM0 10.9359V10.4604H3.89994C3.82194 10.6666 3.80337 10.8263 3.80337 10.9359C3.80337 11.2014 3.91016 11.7455 4.692 12.5627C5.21107 13.1068 5.95763 13.688 6.94933 14.2637H3.80337V16.7652C1.39377 15.0771 0 13.0789 0 10.9359Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M0 10.9326C0 13.0757 1.39377 15.0739 3.80337 16.762V23.2561C3.80337 23.4288 3.84609 23.7074 4.06894 24.0937C4.20265 24.3258 4.40136 24.5951 4.69572 24.9034C5.49706 25.7446 6.83697 26.6731 8.78323 27.5385C12.6674 29.2619 18.2991 30.4244 24.7219 30.4244C31.1448 30.4244 36.7765 29.2619 40.6606 27.5385C41.605 27.1188 42.4063 26.6843 43.073 26.2516C43.7806 25.7929 44.3358 25.3361 44.7481 24.9034C45.0991 24.5357 45.3155 24.2218 45.4464 23.9618C45.607 23.6443 45.6405 23.4084 45.6405 23.2561V16.762C48.0501 15.0739 49.4438 13.0757 49.4438 10.9326V23.2561L49.4355 23.5403C49.0966 29.468 38.1619 34.2277 24.7219 34.2277L24.084 34.224C10.9375 34.0754 0.341709 29.3733 0.00835702 23.5403L0 23.2561V10.9326Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M3.80337 28.6506C1.39377 26.9626 0 24.9643 0 22.8213V35.1448L0.00835702 35.4289C0.341709 41.262 10.9375 45.9641 24.084 46.1127L24.7219 46.1164C26.4444 46.1164 28.1251 46.0384 29.7482 45.8898C29.5708 45.2083 29.4761 44.4877 29.4761 43.7393C29.4761 43.1711 29.5309 42.6158 29.6368 42.0791C28.0657 42.2314 26.4212 42.3131 24.7219 42.3131C18.2991 42.3131 12.6674 41.1506 8.78323 39.4272C6.83697 38.5618 5.49706 37.6333 4.69572 36.792C4.40136 36.4838 4.20265 36.2145 4.06894 35.9823C3.84609 35.5961 3.80337 35.3175 3.80337 35.1448V28.6506ZM45.6135 35.3918C45.634 35.2934 45.6405 35.2117 45.6405 35.1448V28.6506C48.0501 26.9626 49.4438 24.9643 49.4438 22.8213V35.1448L49.4355 35.4289C49.4253 35.6054 49.4058 35.7799 49.377 35.9545L49.2721 36.0028C49.1291 36.0715 48.9879 36.1421 48.8486 36.2163C48.6722 36.3129 48.4995 36.415 48.3305 36.5228C47.5097 35.9991 46.5941 35.6128 45.6135 35.3918Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M3.80337 40.5359C1.39377 38.8478 0 36.8496 0 34.7065V47.0301L0.00835702 47.3142C0.341709 53.1473 10.9375 57.8494 24.084 57.9979L24.7219 58.0016C34.7884 58.0016 43.45 55.3312 47.3063 51.5C46.2078 51.9996 45.0174 52.2651 43.8112 52.2967H43.775H38.0588C34.4337 53.463 29.8281 54.1984 24.7219 54.1984C18.2991 54.1984 12.6674 53.0358 8.78323 51.3125C6.83697 50.4471 5.49706 49.5185 4.69572 48.6773C4.53508 48.5101 4.40322 48.3542 4.29458 48.2093C4.20451 48.0867 4.13022 47.9735 4.06894 47.8676C3.84609 47.4813 3.80337 47.2028 3.80337 47.0301V40.5359ZM49.2721 36.0028L49.377 35.9545L49.4438 35.9229V34.7065C49.4438 35.1448 49.3853 35.5775 49.2721 36.0028Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M44.6896 44.6888C44.6896 44.1637 45.1153 43.738 45.6404 43.738H51.3455C51.8706 43.738 52.2963 44.1637 52.2963 44.6888C52.2963 45.2139 51.8706 45.6396 51.3455 45.6396H45.6404C45.1153 45.6396 44.6896 45.2139 44.6896 44.6888Z" fill="#E3D2A2" style="mix-blend-mode:screen"/>
+                  <path d="M43.7387 38.9839C45.6218 38.9839 47.2914 39.8976 48.3304 41.3034C49.3705 39.8964 51.0392 38.9839 52.9222 38.9839H58.6272C61.7778 38.9839 64.3323 41.5374 64.3323 44.6888C64.3323 47.8577 61.7314 50.3151 58.6272 50.3937H52.9222C51.1114 50.3479 49.4183 49.548 48.3304 48.0742C47.2427 49.5482 45.5495 50.3479 43.7387 50.3937H38.0337C34.9295 50.3151 32.3286 47.8577 32.3286 44.6888C32.3286 41.5374 34.8831 38.9839 38.0337 38.9839H43.7387ZM50.7976 42.7872H45.8633C45.3414 42.204 44.5828 41.8363 43.7387 41.8363H38.0337C36.4579 41.8363 35.1811 43.114 35.1811 44.6888C35.1811 46.2636 36.4579 47.5413 38.0337 47.5413H43.7387C44.5787 47.5413 45.3379 47.1835 45.8651 46.5904H50.7958C51.3321 47.1938 52.1172 47.5413 52.9222 47.5413H58.6272C60.203 47.5413 61.4798 46.2636 61.4798 44.6888C61.4798 43.114 60.203 41.8363 58.6272 41.8363H52.9222C52.0781 41.8363 51.3195 42.204 50.7976 42.7872Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E3D2A2" style="mix-blend-mode:screen"/>
                 </svg>
               </article>
 
@@ -417,8 +464,10 @@
                 <svg class="competency-card__icon" viewBox="0 0 84 59" fill="none" aria-hidden="true">
                   <rect x="2.5" y="2.5" width="79" height="54" rx="4" stroke="currentColor" stroke-width="4.5" />
                   <path d="M21 44L63 16V44H21Z" fill="currentColor" />
-                  <path d="M66 15L74.5 9.5M69.5 9.5H74.5V14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M18 44L9.5 49.5M14.5 49.5H9.5V44.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M66 15L74.5 9.5M69.5 9.5H74.5V14.5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 44L9.5 49.5M14.5 49.5H9.5V44.5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </article>
             </div>
@@ -430,7 +479,8 @@
               </div>
               <svg class="competency-card__icon" viewBox="0 0 64 56" fill="none" aria-hidden="true">
                 <rect x="3" y="3" width="58" height="40" rx="4" stroke="currentColor" stroke-width="2.6" />
-                <path d="M14 27L25 18L36 25L49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14 27L25 18L36 25L49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
                 <circle cx="14" cy="27" r="3" fill="#ffffff" stroke="currentColor" stroke-width="2" />
                 <circle cx="25" cy="18" r="3" fill="#ffffff" stroke="currentColor" stroke-width="2" />
                 <circle cx="36" cy="25" r="3" fill="#ffffff" stroke="currentColor" stroke-width="2" />
@@ -444,212 +494,221 @@
 
       <!-- 6. 04 기업 연혁 -->
       <section id="sec-history" class="history-section">
-            <div class="history-slider">
-              <button type="button" class="history-btn history-btn--prev" aria-label="이전 연혁">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </button>
+        <div class="history-slider">
+          <button type="button" class="history-btn history-btn--prev" aria-label="이전 연혁">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
 
-              <button type="button" class="history-btn history-btn--next" aria-label="다음 연혁">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </button>
+          <button type="button" class="history-btn history-btn--next" aria-label="다음 연혁">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
 
-              <div class="container">
-                <div class="history-viewport">
-                  <div class="history-track">
-                      <article class="history-item">
-                        <div class="history-item__thumb">
-                          <img src="/assets/images/about/history-2018.png" alt="2018년 법인 설립" loading="lazy" />
-                        </div>
-                        <div class="history-item__node"><span class="history-item__dot"></span></div>
-                        <h3 class="history-item__year">2018</h3>
-                        <ul class="history-item__events">
-                          <li>(주)윈허브 법인 설립</li>
-                          <li>현대 L&amp;C 인테리어 소매점 Mobile 및 웹 시스템 구축</li>
-                          <li>AK PLAZA 부가세 제외 시스템 구축</li>
-                          <li>도시바(TGCS) 협력사 등록</li>
-                        </ul>
-                      </article>
-
-                        <article class="history-item is-active">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2019.png" alt="2019년 주요 구축" loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2019</h3>
-                          <ul class="history-item__events">
-                            <li>AK PLAZA 우리 카드 제휴 시스템 구축</li>
-                            <li>이마트 POS 연동 자동정산 주차 시스템 개발</li>
-                            <li>롯데컬처웍스 통합정산 분석/설계</li>
-                          </ul>
-                        </article>
-
-                        <article class="history-item">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2020.png" alt="2020년 주요 구축" loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2020</h3>
-                          <ul class="history-item__events">
-                            <li>스타벅스 실시간 점검 품질 관리 시스템(BDS) 구축</li>
-                            <li>비욘드아이앤씨 배달 중계 플랫폼 개발</li>
-                            <li>올리브영 POS 기능 개선</li>
-                          </ul>
-                        </article>
-
-                        <article class="history-item">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2021-2022.png" alt="2021~2022년 주요 구축"
-                              loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2021~2022</h3>
-                          <ul class="history-item__events">
-                            <li>신세계아이앤씨 리테일 POS 고도화</li>
-                            <li>LX하우시스 인테리어 ERP 시스템 구축</li>
-                          </ul>
-                        </article>
-
-                        <article class="history-item">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2023.png" alt="2023년 주요 구축" loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2023</h3>
-                          <ul class="history-item__events">
-                            <li>ABC마트 차세대 POS 시스템 구축</li>
-                            <li>클라우드 기반 통합 운영 플랫폼 확장</li>
-                          </ul>
-                        </article>
-
-                        <article class="history-item">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2024-2025.png" alt="2024~2025년 주요 구축"
-                              loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2024~2025</h3>
-                          <ul class="history-item__events">
-                            <li>엔터프라이즈 AI·Big Data 연동 솔루션 고도화</li>
-                            <li>무인 키오스크 및 스마트 리테일 인프라 확대</li>
-                          </ul>
-                        </article>
-
-                        <article class="history-item">
-                          <div class="history-item__thumb">
-                            <img src="/assets/images/about/history-2026.png" alt="2026년 도약" loading="lazy" />
-                          </div>
-                          <div class="history-item__node"><span class="history-item__dot"></span></div>
-                          <h3 class="history-item__year">2026</h3>
-                          <ul class="history-item__events">
-                            <li>WINHUB v3 엔터프라이즈 통합 아키텍처 런칭</li>
-                          </ul>
-                        </article>
+          <div class="container">
+            <div class="history-viewport">
+              <div class="history-track">
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2018.png" alt="2018년 법인 설립" loading="lazy" />
                   </div>
-                </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2018</h3>
+                  <ul class="history-item__events">
+                    <li>(주)윈허브 법인 설립</li>
+                    <li>현대 L&amp;C 인테리어 소매점 Mobile 및 웹 시스템 구축</li>
+                    <li>AK PLAZA 부가세 제외 시스템 구축</li>
+                    <li>도시바(TGCS) 협력사 등록</li>
+                  </ul>
+                </article>
+
+                <article class="history-item is-active">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2019.png" alt="2019년 주요 구축" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2019</h3>
+                  <ul class="history-item__events">
+                    <li>AK PLAZA 우리 카드 제휴 시스템 구축</li>
+                    <li>이마트 POS 연동 자동정산 주차 시스템 개발</li>
+                    <li>롯데컬처웍스 통합정산 분석/설계</li>
+                  </ul>
+                </article>
+
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2020.png" alt="2020년 주요 구축" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2020</h3>
+                  <ul class="history-item__events">
+                    <li>스타벅스 실시간 점검 품질 관리 시스템(BDS) 구축</li>
+                    <li>비욘드아이앤씨 배달 중계 플랫폼 개발</li>
+                    <li>올리브영 POS 기능 개선</li>
+                  </ul>
+                </article>
+
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2021-2022.png" alt="2021~2022년 주요 구축" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2021~2022</h3>
+                  <ul class="history-item__events">
+                    <li>신세계아이앤씨 리테일 POS 고도화</li>
+                    <li>LX하우시스 인테리어 ERP 시스템 구축</li>
+                  </ul>
+                </article>
+
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2023.png" alt="2023년 주요 구축" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2023</h3>
+                  <ul class="history-item__events">
+                    <li>ABC마트 차세대 POS 시스템 구축</li>
+                    <li>클라우드 기반 통합 운영 플랫폼 확장</li>
+                  </ul>
+                </article>
+
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2024-2025.png" alt="2024~2025년 주요 구축" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2024~2025</h3>
+                  <ul class="history-item__events">
+                    <li>엔터프라이즈 AI·Big Data 연동 솔루션 고도화</li>
+                    <li>무인 키오스크 및 스마트 리테일 인프라 확대</li>
+                  </ul>
+                </article>
+
+                <article class="history-item">
+                  <div class="history-item__thumb">
+                    <img src="/assets/images/about/history-2026.png" alt="2026년 도약" loading="lazy" />
+                  </div>
+                  <div class="history-item__node"><span class="history-item__dot"></span></div>
+                  <h3 class="history-item__year">2026</h3>
+                  <ul class="history-item__events">
+                    <li>WINHUB v3 엔터프라이즈 통합 아키텍처 런칭</li>
+                  </ul>
+                </article>
               </div>
             </div>
+          </div>
+        </div>
       </section>
     </main>
 
     <!-- @component:footer -->
-    <!-- 공통 푸터 -->
-    <footer class="wh-footer" data-component="footer">
-      <div class="wh-footer__top-line"></div>
-
-      <div class="container wh-footer__inner">
-        <div class="wh-footer__top">
-          <div class="wh-footer__brand">
-            <a href="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈">
-              <img src="/assets/images/common/winhub_v3_logo_black.svg" alt="WINHUB" class="wh-footer__logo-img" />
-            </a>
-          </div>
-
-          <div class="wh-footer__columns">
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">QUICK LINK</span>
-              </div>
-              <ul class="wh-footer__list">
-                <li><a href="/pages/about.html" class="wh-footer__link">About Us</a></li>
-                <li><a href="/pages/works.html" class="wh-footer__link">Works</a></li>
-                <li><a href="/pages/contact.html" class="wh-footer__link">Contact Us</a></li>
-              </ul>
+      <!-- 공통 푸터 -->
+      <footer class="wh-footer" data-component="footer">
+        <!-- <div class="wh-footer__top-line"></div> -->
+      
+        <div class="container wh-footer__inner">
+          <div class="wh-footer__top">
+            <div class="wh-footer__brand">
+              <!-- 임시 링크 비활성화: href="/index.html" -->
+              <a href="#none" data-disabled-link="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈" aria-disabled="true">
+                <img src="/assets/images/common/winhub_v3_logo_black.svg" alt="WINHUB" class="wh-footer__logo-img" />
+              </a>
             </div>
-
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">LEGAL</span>
+      
+            <div class="wh-footer__columns">
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">QUICK LINK</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <!-- 임시 링크 비활성화: /pages/about.html, /pages/works.html, /pages/contact.html -->
+                  <li><a href="#none" data-disabled-link="/pages/about.html" class="wh-footer__link" aria-disabled="true">About Us</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/works.html" class="wh-footer__link" aria-disabled="true">Works</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/contact.html" class="wh-footer__link" aria-disabled="true">Contact Us</a></li>
+                </ul>
               </div>
-              <ul class="wh-footer__list">
-                <li><a href="/pages/policy-terms.html" class="wh-footer__link">이용약관</a></li>
-                <li><a href="/pages/policy-privacy.html" class="wh-footer__link">개인정보취급방침</a></li>
-                <li><a href="/pages/policy-email.html" class="wh-footer__link">이메일주소무단수집거부</a></li>
-              </ul>
-            </div>
-
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">CONTACT</span>
+      
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">LEGAL</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <!-- 임시 링크 비활성화: /pages/policy-terms.html, /pages/policy-privacy.html, /pages/policy-email.html -->
+                  <li><a href="#none" data-disabled-link="/pages/policy-terms.html" class="wh-footer__link" aria-disabled="true">이용약관</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/policy-privacy.html" class="wh-footer__link" aria-disabled="true">개인정보취급방침</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/policy-email.html" class="wh-footer__link" aria-disabled="true">이메일주소무단수집거부</a></li>
+                </ul>
               </div>
-              <ul class="wh-footer__list">
-                <li><a href="mailto:sales@winhub.co.kr" class="wh-footer__link">sales@winhub.co.kr</a></li>
-                <li><a href="tel:031-998-1815" class="wh-footer__link">Tel. 031-998-1815</a></li>
-                <li><span class="wh-footer__link is-static">Fax. 031-998-1820</span></li>
-              </ul>
+      
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">CONTACT</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <li><a href="mailto:sales@winhub.co.kr" class="wh-footer__link">sales@winhub.co.kr</a></li>
+                  <li><a href="tel:031-998-1815" class="wh-footer__link">Tel. 031-998-1815</a></li>
+                  <li><span class="wh-footer__link is-static">Fax. 031-998-1820</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="wh-footer__bottom">
-        <p class="wh-footer__copyright">
-          © 2026 WINHUB Inc. All Rights Reserved. | (우:10594) 경기도 고양시 덕양구 동축로 60 309호(에이스하이엔드지축역)
-        </p>
-      </div>
-    </footer>
-    <!-- @component:footer:end -->
+      
+        <div class="wh-footer__bottom">
+          <p class="wh-footer__copyright">
+            © 2026 WINHUB Inc. All Rights Reserved. | (우:10594) 경기도 고양시 덕양구 동축로 60 309호(에이스하이엔드지축역)
+          </p>
+        </div>
+      </footer>
+      
+      <!-- 공통 우측 하단 Top 플로팅 버튼 -->
+      <button type="button" class="wh-back-to-top" aria-label="맨 위로 이동">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <!-- @component:footer:end -->
   </div>
 
   <script type="module" src="/assets/js/pages/about.js"></script>
