@@ -241,3 +241,119 @@ body.is-nav-open .gnb-curtain__link {
     line-height: 1.3;
   }
 }
+
+/* v2 커튼 플로우 좌우 슬라이드 페이지 전환 + 페이지명 롤링 배너 */
+.wh-page-info {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.wh-page-info.is-visible {
+  opacity: 1;
+}
+
+.wh-page-info__wrap {
+  height: 6.4rem;
+  overflow: hidden;
+}
+
+.wh-page-info__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wh-page-info__inner.is-rolled {
+  transform: translateY(-6.4rem);
+}
+
+.wh-page-info__row {
+  height: 6.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+  .wh-page-info {
+    height: 16rem;
+    padding-top: 2.4rem;
+  }
+
+  .wh-page-info__wrap,
+  .wh-page-info__row {
+    height: 4.4rem;
+  }
+
+  .wh-page-info__inner.is-rolled {
+    transform: translateY(-4.4rem);
+  }
+
+  .wh-page-info__row {
+    font-size: 3rem;
+  }
+
+  body.is-nav-open.is-page-sliding .page-wrap {
+    transform: translate3d(0, 16rem, 0) scale(0.94);
+  }
+}
+
+body.is-page-sliding .gnb-curtain {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.wh-slide-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wh-slide-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wh-slide-pane {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-white);
+  transform-origin: center top;
+  transform: translate3d(0, 22rem, 0) scale(0.94);
+  border-radius: 1.8rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+  .wh-slide-pane {
+    transform: translate3d(0, 32rem, 0) scale(0.94);
+  }
+
+  body.is-page-sliding .wh-slide-pane {
+    transform: translate3d(0, 16rem, 0) scale(0.94);
+  }
+}

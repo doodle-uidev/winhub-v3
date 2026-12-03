@@ -321,7 +321,8 @@ function initHistorySlider() {
     }
 
     if (!animate) track.style.transition = "none";
-    const offset = (1 - trackIndex) * getStep();
+    const activeSlot = window.innerWidth <= 1024 ? 0 : 1;
+    const offset = (activeSlot - trackIndex) * getStep();
     track.style.transform = `translateX(${offset}px)`;
     allItems.forEach((item, i) => item.classList.toggle("is-active", i === trackIndex));
     if (!animate) {
@@ -485,11 +486,15 @@ function initHeroScrollIndicator() {
   update();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initHeaderGnb();
+export function initAboutPage() {
   initHeroScrollIndicator();
   initDomainTabs();
   initHistorySlider();
   initAnchorTabs();
   initSectionReveal();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initHeaderGnb();
+  initAboutPage();
 });

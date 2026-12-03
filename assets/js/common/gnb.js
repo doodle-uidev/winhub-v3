@@ -9,9 +9,39 @@ export function initHeaderGnb() {
 
   if (!header || !menuBtn || !curtain || !pageWrap) return;
 
+  const normalizePath = (p) => (p === "/" ? "/index.html" : p);
+  let activePath = normalizePath(window.location.pathname);
+
+  // 전환 시 상단 다크 영역에 노출되는 페이지명 롤링 배너
+  const pageInfo = document.createElement("div");
+  pageInfo.className = "wh-page-info";
+  pageInfo.setAttribute("aria-hidden", "true");
+  pageInfo.innerHTML = `
+    <div class="wh-page-info__wrap">
+      <div class="wh-page-info__inner">
+        <div class="wh-page-info__row" data-page-from>Home</div>
+        <div class="wh-page-info__row" data-page-to>Home</div>
+      </div>
+    </div>
+  `;
+  document.body.insertBefore(pageInfo, pageWrap);
+
+  const pageInfoInner = pageInfo.querySelector(".wh-page-info__inner");
+  const pageFromEl = pageInfo.querySelector("[data-page-from]");
+  const pageToEl = pageInfo.querySelector("[data-page-to]");
+
+  const getPageLabel = (pathname) => {
+    const p = pathname.toLowerCase();
+    if (p.includes("about")) return "About us";
+    if (p.includes("works")) return "Works";
+    if (p.includes("contact")) return "Contact Us";
+    return "Home";
+  };
+
   let lastScrollY = window.scrollY;
   let savedScrollY = 0;
   let closeTimer = null;
+  let isTransitioning = false;
 
   // 스크롤 방향에 따라 헤더 숨김/노출 처리 (미세 떨림 방지용 델타 임계값 적용)
   const onScroll = () => {
@@ -93,12 +123,210 @@ export function initHeaderGnb() {
     }
   });
 
+  const getPageOrder = (pathname) => {
+    const p = pathname.toLowerCase();
+    if (p.includes("about")) return 1;
+    if (p.includes("works")) return 2;
+    if (p.includes("contact")) return 3;
+    return 0;
+  };
+
+  const loadPageStylesheets = async (doc) => {
+    const nextLinks = [...doc.querySelectorAll('link[rel="stylesheet"][href*="/assets/css/pages/"]')];
+    const currentLinks = [...document.querySelectorAll('link[rel="stylesheet"][href*="/assets/css/pages/"]')];
+
+    await Promise.all(
+      nextLinks.map((link) => {
+        const href = link.getAttribute("href");
+        if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return Promise.resolve();
+        return new Promise((resolve) => {
+          const el = document.createElement("link");
+          el.rel = "stylesheet";
+          el.href = href;
+          el.onload = resolve;
+          el.onerror = resolve;
+          document.head.appendChild(el);
+        });
+      })
+    );
+
+    return () => {
+      currentLinks.forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!nextLinks.some((n) => n.getAttribute("href") === href)) {
+          link.remove();
+        }
+      });
+    };
+  };
+
+  const runPageModule = async (pathname) => {
+    const p = pathname.toLowerCase();
+    try {
+      if (p.includes("about")) {
+        const mod = await import("../pages/about.js");
+        mod.initAboutPage?.();
+      } else {
+        const mod = await import("../pages/index.js");
+        mod.initIndexPage?.();
+      }
+    } catch (err) {
+      console.error("Page module init error:", err);
+    }
+  };
+
+  // v2 커튼 플로우 좌우 슬라이드 페이지 전환
+  const navigateWithCurtain = async (e, href, pushHistory = true) => {
+    if (!href || href.startsWith("#")) return;
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+
+    const targetUrl = new URL(href, window.location.origin);
+    const currentNorm = activePath;
+    const targetNorm = normalizePath(targetUrl.pathname);
+
+    if (targetNorm === currentNorm) {
+      if (!targetUrl.hash) {
+        if (e) e.preventDefault();
+      }
+      if (document.body.classList.contains("is-nav-open")) closeMenu();
+      return;
+    }
+
+    if (e) e.preventDefault();
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    try {
+      const res = await fetch(targetUrl.href);
+      if (!res.ok) throw new Error("Fetch failed");
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const nextWrap = doc.querySelector(".page-wrap");
+      if (!nextWrap) throw new Error("Missing .page-wrap");
+
+      const cleanupOldStyles = await loadPageStylesheets(doc);
+
+      const wasMenuOpen = document.body.classList.contains("is-nav-open");
+      const showPageInfo = !wasMenuOpen;
+      const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+      // 1단계: 메뉴 외 경로(섹션 링크, 푸터, 브라우저 이전/다음 등)로 이동 시에만 메뉴 대신 페이지명 배너 노출
+      if (showPageInfo) {
+        document.body.classList.add("is-page-sliding");
+        openMenu();
+        await wait(480);
+
+        pageFromEl.textContent = getPageLabel(currentNorm);
+        pageToEl.textContent = getPageLabel(targetNorm);
+        pageInfoInner.style.transition = "none";
+        pageInfoInner.classList.remove("is-rolled");
+        pageInfoInner.offsetHeight;
+        pageInfoInner.style.transition = "";
+        pageInfo.classList.add("is-visible");
+      }
+
+      // GNB 활성 표시 업데이트 (다음 오픈 시 반영)
+      navLinks.forEach((l) => {
+        const lHref = l.getAttribute("href");
+        l.classList.toggle("is-active", Boolean(lHref && normalizePath(lHref) === targetNorm));
+      });
+
+      const isForward = getPageOrder(targetNorm) >= getPageOrder(currentNorm);
+
+      // 2단계: 좌우 슬라이드 스테이지 구성 및 실행
+      const stage = document.createElement("div");
+      stage.className = "wh-slide-stage";
+      const track = document.createElement("div");
+      track.className = "wh-slide-track";
+
+      const currentPane = document.createElement("div");
+      currentPane.className = "wh-slide-pane";
+      currentPane.innerHTML = pageWrap.innerHTML;
+
+      const nextPane = document.createElement("div");
+      nextPane.className = "wh-slide-pane";
+      nextPane.innerHTML = nextWrap.innerHTML;
+
+      if (isForward) {
+        track.appendChild(currentPane);
+        track.appendChild(nextPane);
+        track.style.transform = "translate3d(0, 0, 0)";
+      } else {
+        track.appendChild(nextPane);
+        track.appendChild(currentPane);
+        track.style.transform = "translate3d(-50%, 0, 0)";
+      }
+
+      stage.appendChild(track);
+      document.body.appendChild(stage);
+      currentPane.scrollTop = savedScrollY;
+      pageWrap.style.visibility = "hidden";
+
+      await wait(showPageInfo ? 160 : 60);
+      requestAnimationFrame(() => {
+        if (showPageInfo) {
+          pageInfoInner.classList.add("is-rolled");
+        }
+        track.style.transform = isForward ? "translate3d(-50%, 0, 0)" : "translate3d(0, 0, 0)";
+      });
+
+      await wait(740);
+
+      // 3단계: 새 페이지 반영 후 잠깐 정착한 뒤 커튼 위로 복귀
+      document.title = doc.title;
+      document.body.className = `${doc.body.className} is-nav-locked is-nav-open${showPageInfo ? " is-page-sliding" : ""}`.trim();
+      pageWrap.innerHTML = nextWrap.innerHTML;
+      pageWrap.scrollTop = 0;
+      savedScrollY = 0;
+      pageWrap.style.visibility = "";
+      stage.remove();
+      cleanupOldStyles();
+
+      activePath = targetNorm;
+      if (pushHistory) {
+        history.pushState({ href: targetUrl.href }, "", targetUrl.href);
+      }
+
+      await runPageModule(targetNorm);
+      await wait(100);
+      pageInfo.classList.remove("is-visible");
+      closeMenu();
+
+      await wait(560);
+      document.body.classList.remove("is-page-sliding");
+      isTransitioning = false;
+    } catch {
+      window.location.href = targetUrl.href;
+    }
+  };
+
+  window.addEventListener("popstate", () => {
+    navigateWithCurtain(null, window.location.href, false);
+  });
+
+  // 모든 활성 내부 페이지 링크(헤더, GNB, 섹션 버튼, 푸터 등)에 커튼 플로우 전환 적용
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    if (link.hasAttribute("data-disabled-link")) return;
+    if (link.target === "_blank" || link.hasAttribute("download")) return;
+
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+      return;
+    }
+
+    const url = new URL(rawHref, window.location.origin);
+    if (url.origin !== window.location.origin) return;
+
+    navigateWithCurtain(e, url.href);
+  });
+
   navLinks.forEach((link) => {
     const href = link.getAttribute("href");
     if (href && window.location.pathname.endsWith(href)) {
       link.classList.add("is-active");
     }
-    link.addEventListener("click", closeMenu);
   });
 
   document.addEventListener("keydown", (e) => {
@@ -133,9 +361,18 @@ function initBackToTop() {
 
   const updateVisibility = () => {
     topBtn.classList.toggle("is-visible", window.scrollY > 120);
+
+    const footerBottom = document.querySelector(".wh-footer__bottom");
+    if (footerBottom) {
+      const baseBottom = window.innerWidth <= 768 ? 20 : 28;
+      const rect = footerBottom.getBoundingClientRect();
+      const limitBottom = window.innerHeight - rect.top + 16;
+      topBtn.style.bottom = limitBottom > baseBottom ? `${limitBottom}px` : "";
+    }
   };
 
   window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("resize", updateVisibility, { passive: true });
   updateVisibility();
 
   topBtn.addEventListener("click", () => {
