@@ -4,11 +4,15 @@ const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = {
   entry: {
+    index: "./assets/js/pages/index.js",
     about: "./assets/js/pages/about.js",
+    works: "./assets/js/pages/works.js",
     base: "./assets/css/base.css",
     header: "./assets/css/components/header.css",
     footer: "./assets/css/components/footer.css",
+    "index-css": "./assets/css/pages/index.css",
     "about-css": "./assets/css/pages/about.css",
+    "works-css": "./assets/css/pages/works.css",
   },
   output: {
     path: path.resolve(__dirname, "dist"),

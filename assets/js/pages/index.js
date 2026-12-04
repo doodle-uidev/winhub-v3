@@ -9,9 +9,9 @@ const FLOW_SVGS = {
   db: '<svg class="flow-svg flow-svg--db" viewBox="0 0 38 40" fill="none"><g class="flow-svg__db-tier flow-svg__db-tier--3"><path d="M3 24.5V31.5C3 35.1 10.2 38 19 38C27.8 38 35 35.1 35 31.5V24.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><ellipse cx="19" cy="24.5" rx="16" ry="6.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /></g><g class="flow-svg__db-tier flow-svg__db-tier--2"><path d="M3 16.5V24.5C3 28.1 10.2 31 19 31C27.8 31 35 28.1 35 24.5V16.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><ellipse cx="19" cy="16.5" rx="16" ry="6.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /></g><g class="flow-svg__db-tier flow-svg__db-tier--1"><path d="M3 8.5V16.5C3 20.1 10.2 23 19 23C27.8 23 35 20.1 35 16.5V8.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><ellipse cx="19" cy="8.5" rx="16" ry="6.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /></g></svg>',
   apiHub: '<svg class="flow-svg flow-svg--api-hub" viewBox="0 0 54 44" fill="none"><path d="M12.5 32H41C46.5 32 51 27.6 51 22.2C51 17.1 47.1 12.9 42.1 12.4C41.1 6.1 35.4 2 28.5 2C21.3 2 15.3 7.3 14.7 14.2C14.2 14.1 13.6 14.1 13 14.1C7.6 14.1 3.2 18.3 3.2 23.5C3.2 28.2 6.8 32 12.5 32Z" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><circle cx="27" cy="29" r="11" fill="#ffffff" /><g class="flow-svg__sync"><path d="M21.5 26C22.8 23.6 25.6 22.4 28.4 23C30.2 23.4 31.6 24.4 32.5 25.8M32.5 25.8V22.8M32.5 25.8H29.5" stroke="#151515" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /><path d="M32.5 32C31.2 34.4 28.4 35.6 25.6 35C23.8 34.6 22.4 33.6 21.5 32.2M21.5 32.2V35.2M21.5 32.2H24.5" stroke="#151515" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /></g></svg>',
   dashboard: '<svg class="flow-svg flow-svg--dashboard" viewBox="0 0 46 38" fill="none"><rect x="2" y="2" width="42" height="34" rx="3" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><path d="M2 9.5H44" stroke="#406a92" stroke-width="1.35" /><circle cx="7" cy="5.8" r="1.2" fill="#406a92" /><circle cx="11" cy="5.8" r="1.2" fill="#406a92" /><circle cx="15" cy="5.8" r="1.2" fill="#406a92" /><circle cx="13.5" cy="22.5" r="6" stroke="#406a92" stroke-width="1.35" /><path d="M13.5 16.5V22.5H19.5" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /><rect class="flow-svg__bar" x="23.5" y="23" width="2.4" height="7" fill="#406a92" /><rect class="flow-svg__bar" x="28" y="18" width="2.4" height="12" fill="#406a92" /><rect class="flow-svg__bar" x="32.5" y="20" width="2.4" height="10" fill="#406a92" /><rect class="flow-svg__bar" x="37" y="15" width="2.4" height="15" fill="#406a92" /></svg>',
-  device: '<svg class="flow-svg flow-svg--device" viewBox="0 0 48 38" fill="none"><defs><clipPath id="devScreenClip"><rect x="3" y="3" width="30" height="22" rx="1.5" /></clipPath></defs><rect x="29" y="8" width="17" height="28" rx="2.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><path d="M29 29H46" stroke="#406a92" stroke-width="1.2" /><circle cx="37.5" cy="32.5" r="1" fill="#406a92" /><rect class="flow-svg__screen" x="2" y="2" width="32" height="24" rx="2.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><g clip-path="url(#devScreenClip)"><polygon class="flow-svg__sheen" points="-18,25 -4,25 10,2 -4,2" fill="#ffffff" opacity="0.85" /></g><path d="M14 26V35M22 26V35M10 35H26" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" /></svg>',
-  gateway: '<svg class="flow-svg flow-svg--gateway" viewBox="0 0 52 38" fill="none"><path d="M14 26H42.5C46.6 26 50 22.6 50 18.5C50 14.6 47 11.4 43.2 11C42.1 5.8 37.5 2 32 2C25.8 2 20.8 6.8 20.4 12.8C16.7 13.4 14 16.5 14 20.2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><rect x="2" y="20" width="31" height="11" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="25.5" r="1.5" fill="#406a92" /><circle class="flow-svg__led" cx="12.5" cy="25.5" r="1.5" fill="#406a92" /><path d="M35 16L42.5 13L50 16V23.5C50 28.5 42.5 33 42.5 33C42.5 33 35 28.5 35 23.5V16Z" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><path d="M39 22.5L41.5 25L46 20.5" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>',
-  server: '<svg class="flow-svg flow-svg--server" viewBox="0 0 46 38" fill="none"><rect x="2" y="2" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><rect x="2" y="14" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><rect x="2" y="26" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="7" r="1.5" fill="#406a92" /><circle class="flow-svg__led" cx="7.5" cy="19" r="1.5" fill="#406a92" /><circle class="flow-svg__led" cx="7.5" cy="31" r="1.5" fill="#406a92" /><path d="M29 17L36.5 14L44 17V24C44 29.5 36.5 34 36.5 34C36.5 34 29 29.5 29 24V17Z" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><path d="M33.5 23.5L35.8 25.8L40 21.5" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>'
+  device: '<svg class="flow-svg flow-svg--device" viewBox="0 0 48 38" fill="none"><defs><clipPath id="devScreenClip"><rect x="3" y="3" width="30" height="22" rx="1.5" /></clipPath></defs><g class="flow-svg__phone"><rect x="29" y="8" width="17" height="28" rx="2.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><path d="M29 29H46" stroke="#406a92" stroke-width="1.2" /><circle cx="37.5" cy="32.5" r="1" fill="#406a92" /></g><rect class="flow-svg__screen" x="2" y="2" width="32" height="24" rx="2.5" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><g clip-path="url(#devScreenClip)"><polygon class="flow-svg__sheen" points="-18,25 -4,25 10,2 -4,2" fill="#ffffff" opacity="0.85" /></g><path d="M14 26V35M22 26V35M10 35H26" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" /></svg>',
+  gateway: '<svg class="flow-svg flow-svg--gateway" viewBox="0 0 52 38" fill="none"><path class="flow-svg__gw-cloud" d="M14 26H42.5C46.6 26 50 22.6 50 18.5C50 14.6 47 11.4 43.2 11C42.1 5.8 37.5 2 32 2C25.8 2 20.8 6.8 20.4 12.8C16.7 13.4 14 16.5 14 20.2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><g class="flow-svg__gw-router"><rect x="2" y="20" width="31" height="11" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="25.5" r="1.5" fill="#406a92" /><circle class="flow-svg__led" cx="12.5" cy="25.5" r="1.5" fill="#406a92" /></g><g class="flow-svg__shield"><path d="M35 16L42.5 13L50 16V23.5C50 28.5 42.5 33 42.5 33C42.5 33 35 28.5 35 23.5V16Z" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><path d="M39 22.5L41.5 25L46 20.5" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></g></svg>',
+  server: '<svg class="flow-svg flow-svg--server" viewBox="0 0 46 38" fill="none"><g class="flow-svg__rack flow-svg__rack--1"><rect x="2" y="2" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="7" r="1.5" fill="#406a92" /></g><g class="flow-svg__rack flow-svg__rack--2"><rect x="2" y="14" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="19" r="1.5" fill="#406a92" /></g><g class="flow-svg__rack flow-svg__rack--3"><rect x="2" y="26" width="32" height="10" rx="2" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" /><circle class="flow-svg__led" cx="7.5" cy="31" r="1.5" fill="#406a92" /></g><g class="flow-svg__shield"><path d="M29 17L36.5 14L44 17V24C44 29.5 36.5 34 36.5 34C36.5 34 29 29.5 29 24V17Z" fill="#e6e9f2" stroke="#406a92" stroke-width="1.35" stroke-linejoin="round" /><path d="M33.5 23.5L35.8 25.8L40 21.5" stroke="#406a92" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></g></svg>'
 };
 
 /** 비즈니스 영역 탭별 체크리스트 및 아키텍처 다이어그램 데이터 (Figma Frame 325 기준) */
@@ -185,8 +185,11 @@ function initBusinessFlowAnimation() {
   };
 
   const resetClasses = () => {
+    flowEl.classList.add("is-resetting");
     flowEl.classList.remove("is-step-1", "is-step-2", "is-step-3", "is-step-4", "is-step-5", "is-step-6", "is-flow-ready");
     flowEl.removeAttribute("data-icon-step");
+    void flowEl.offsetWidth;
+    flowEl.classList.remove("is-resetting");
   };
 
   const startIconLoop = () => {
@@ -194,44 +197,48 @@ function initBusinessFlowAnimation() {
     let iconIdx = 0;
     flowEl.setAttribute("data-icon-step", String(iconIdx));
     flowEl._iconTimer = window.setInterval(() => {
-      iconIdx = (iconIdx + 1) % 3;
+      iconIdx = (iconIdx + 1) % 6;
       flowEl.setAttribute("data-icon-step", String(iconIdx));
-    }, 950);
+    }, 760);
   };
 
   const playSequence = () => {
     clearAllTimers();
     resetClasses();
 
-    const stepDelays = [60, 260, 440, 640, 820, 1020];
+    const stepDelays = [140, 340, 540, 740, 940, 1160];
     flowEl._introTimers = stepDelays.map((delay, idx) =>
       window.setTimeout(() => {
         flowEl.classList.add(`is-step-${idx + 1}`);
       }, delay)
     );
 
-    // 등장 완료 후 정지 상태 고정 + 아이콘만 순차 루프 시작
+    // 등장 완료 후 정지 상태 고정 + 아이콘·화살표 순차 루프 시작
     flowEl._introTimers.push(
       window.setTimeout(() => {
         flowEl.classList.add("is-flow-ready");
         startIconLoop();
-      }, 1700)
+      }, 1840)
     );
   };
 
   flowEl._restartFlow = playSequence;
 
+  let isVisibleState = false;
   if (section && "IntersectionObserver" in window) {
     const obs = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        if (visible === isVisibleState) return;
+        isVisibleState = visible;
+        if (visible) {
           playSequence();
         } else {
           clearAllTimers();
           resetClasses();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.14 }
     );
     obs.observe(section);
   } else {
@@ -279,11 +286,12 @@ function prepareScrambleChars(el, targetText) {
     return { span, ch };
   });
 
-  // 각 글자의 실제 렌더링 폭을 고정해 스크램블 중 레이아웃 흔들림 원천 차단
+  // 현재 폰트 크기 대비 em 단위로 폭을 고정해 PC·모바일 리사이즈 및 호버 스케일에도 간격 유지
+  const fontSize = parseFloat(window.getComputedStyle(el).fontSize) || 16;
   spans.forEach(({ span }) => {
-    const w = span.getBoundingClientRect().width;
+    const w = span.offsetWidth;
     if (w > 0) {
-      span.style.width = `${w}px`;
+      span.style.width = `${(w / fontSize).toFixed(4)}em`;
     }
   });
 

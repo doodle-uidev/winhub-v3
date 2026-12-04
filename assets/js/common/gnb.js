@@ -166,6 +166,9 @@ export function initHeaderGnb() {
       if (p.includes("about")) {
         const mod = await import("../pages/about.js");
         mod.initAboutPage?.();
+      } else if (p.includes("works")) {
+        const mod = await import("../pages/works.js");
+        mod.initWorksPage?.();
       } else {
         const mod = await import("../pages/index.js");
         mod.initIndexPage?.();
