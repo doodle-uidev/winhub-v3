@@ -68,8 +68,7 @@
         <a href="/pages/works.html" class="gnb-curtain__link">Works</a>
       </li>
       <li class="gnb-curtain__item">
-        <!-- 임시 링크 비활성화: href="/pages/contact.html" -->
-        <a href="#none" data-disabled-link="/pages/contact.html" class="gnb-curtain__link" aria-disabled="true">Contact Us</a>
+        <a href="/pages/contact.html" class="gnb-curtain__link">Contact Us</a>
       </li>
     </ul>
   </nav>
@@ -79,6 +78,21 @@
     <main>
       <!-- 1. 히어로 섹션 -->
       <section class="about-hero">
+        <div class="about-hero__bg" aria-hidden="true">
+          <video
+            class="about-hero__bg-video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            poster="/assets/images/common/hero_image/winhub_hero_about.png"
+          >
+            <source src="/assets/mp4/about_hero_movie.mp4" type="video/mp4" />
+          </video>
+          <div class="about-hero__overlay"></div>
+          <canvas class="about-hero__bokeh" aria-hidden="true"></canvas>
+        </div>
+
         <div class="about-hero__inner">
           <span class="about-hero__badge">
             <svg class="about-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -181,6 +195,12 @@
                     <line x1="22" y1="13" x2="22" y2="37" />
                     <line x1="58" y1="13" x2="58" y2="37" />
                   </g>
+                  <g class="ic-trust__sprout" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path class="ic-trust__stem" d="M40 43V19" />
+                    <path class="ic-trust__leaf-left" d="M40 29C31 29 22 23 21 12C31 12 38 18 40 29Z" />
+                    <path class="ic-trust__leaf-right" d="M40 23C49 23 58 17 59 6C49 6 42 12 40 23Z" />
+                  </g>
                   <g class="ic-trust__hand" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M8 70L21 57C23.5 54.5 26.8 53 30.5 53H44C46.8 53 49 55.2 49 58C49 60.8 46.8 63 44 63H33" />
@@ -189,7 +209,9 @@
                   </g>
                 </svg>
               </div>
-              <h3 class="philosophy-card__label">TRUST</h3>
+              <h3 class="philosophy-card__label" aria-label="TRUST">
+                <span class="flip-char" aria-hidden="true">T</span><span class="flip-char" aria-hidden="true">R</span><span class="flip-char" aria-hidden="true">U</span><span class="flip-char" aria-hidden="true">S</span><span class="flip-char" aria-hidden="true">T</span>
+              </h3>
             </article>
 
             <article class="philosophy-card">
@@ -198,18 +220,18 @@
                 <svg class="philosophy-svg philosophy-svg--tech" viewBox="0 0 80 80" fill="none" aria-hidden="true">
                   <g class="ic-tech__traces" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                     stroke-linejoin="round">
-                    <path d="M33 25V12H21" />
-                    <path d="M40 25V10" />
-                    <path d="M51 25V15H60" />
-                    <path d="M55 31H69V21" />
-                    <path d="M55 40H71" />
-                    <path d="M55 49H64V59" />
-                    <path d="M48 55V69H60" />
-                    <path d="M40 55V70" />
-                    <path d="M31 55V64H20" />
-                    <path d="M25 49H11V60" />
-                    <path d="M25 40H9" />
-                    <path d="M25 31H16V20" />
+                    <path pathLength="100" d="M33 25V12H21" />
+                    <path pathLength="100" d="M40 25V10" />
+                    <path pathLength="100" d="M51 25V15H60" />
+                    <path pathLength="100" d="M55 31H69V21" />
+                    <path pathLength="100" d="M55 40H71" />
+                    <path pathLength="100" d="M55 49H64V59" />
+                    <path pathLength="100" d="M48 55V69H60" />
+                    <path pathLength="100" d="M40 55V70" />
+                    <path pathLength="100" d="M31 55V64H20" />
+                    <path pathLength="100" d="M25 49H11V60" />
+                    <path pathLength="100" d="M25 40H9" />
+                    <path pathLength="100" d="M25 31H16V20" />
                   </g>
                   <g class="ic-tech__nodes" fill="currentColor">
                     <circle cx="19" cy="12" r="2.5" />
@@ -226,13 +248,15 @@
                     <circle cx="16" cy="18" r="2.5" />
                   </g>
                   <g class="ic-tech__chip">
-                    <rect x="25" y="25" width="30" height="30" rx="5" fill="#ffffff" stroke="currentColor"
+                    <rect class="ic-tech__chip-frame" x="25" y="25" width="30" height="30" rx="5" fill="#ffffff" stroke="currentColor"
                       stroke-width="2" />
-                    <rect x="34" y="34" width="12" height="12" rx="1.5" fill="currentColor" />
+                    <rect class="ic-tech__chip-core" x="34" y="34" width="12" height="12" rx="1.5" fill="currentColor" />
                   </g>
                 </svg>
               </div>
-              <h3 class="philosophy-card__label">TECH</h3>
+              <h3 class="philosophy-card__label" aria-label="TECH">
+                <span class="flip-char" aria-hidden="true">T</span><span class="flip-char" aria-hidden="true">E</span><span class="flip-char" aria-hidden="true">C</span><span class="flip-char" aria-hidden="true">H</span>
+              </h3>
             </article>
 
             <article class="philosophy-card">
@@ -256,7 +280,9 @@
                   </g>
                 </svg>
               </div>
-              <h3 class="philosophy-card__label">SYNERGY</h3>
+              <h3 class="philosophy-card__label" aria-label="SYNERGY">
+                <span class="flip-char" aria-hidden="true">S</span><span class="flip-char" aria-hidden="true">Y</span><span class="flip-char" aria-hidden="true">N</span><span class="flip-char" aria-hidden="true">E</span><span class="flip-char" aria-hidden="true">R</span><span class="flip-char" aria-hidden="true">G</span><span class="flip-char" aria-hidden="true">Y</span>
+              </h3>
             </article>
 
             <article class="philosophy-card">
@@ -271,21 +297,36 @@
                     <line x1="19" y1="27" x2="23" y2="23" />
                     <line x1="23" y1="31" x2="28" y2="26" />
                     <path d="M39 57L52 70C53.5 71.5 56 71.5 57.5 70L70 57.5C71.5 56 71.5 53.5 70 52L57 39" />
-                    <line x1="47" y1="53" x2="52" y2="48" />
-                    <line x1="51" y1="57" x2="55" y2="53" />
-                    <line x1="55" y1="61" x2="60" y2="56" />
+                    <line x1="47" y1="55" x2="52" y2="50" />
+                    <line x1="51" y1="59" x2="55" y2="55" />
+                    <line x1="55" y1="63" x2="60" y2="58" />
+                    <g class="ic-precision__ruler-mid">
+                      <line x1="41" y1="23" x2="57" y2="39" />
+                      <line x1="23" y1="41" x2="39" y2="57" />
+                      <line x1="27" y1="35" x2="31" y2="31" />
+                      <line x1="31" y1="39" x2="36" y2="34" />
+                      <line x1="35" y1="43" x2="39" y2="39" />
+                      <line x1="39" y1="47" x2="44" y2="42" />
+                      <line x1="43" y1="51" x2="47" y2="47" />
+                    </g>
                   </g>
-                  <g class="ic-precision__pencil" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path
-                      d="M58.5 10.5L69.5 21.5C71 23 71 25.5 69.5 27L27 69.5L10 71L11.5 54L54 11.5C55.5 10 57 10 58.5 10.5Z" />
-                    <line x1="48" y1="17" x2="63" y2="32" />
-                    <line x1="17" y1="49" x2="31" y2="63" />
-                    <line x1="24" y1="56" x2="55.5" y2="24.5" />
+                  <line class="ic-precision__guide-line" x1="14" y1="42" x2="62" y2="42" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" />
+                  <g class="ic-precision__pencil-lift">
+                    <g class="ic-precision__pencil" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path
+                        d="M58.5 10.5L69.5 21.5C71 23 71 25.5 69.5 27L27 69.5L10 71L11.5 54L54 11.5C55.5 10 57 10 58.5 10.5Z" />
+                      <line x1="48" y1="17" x2="63" y2="32" />
+                      <line x1="17" y1="49" x2="31" y2="63" />
+                      <line x1="24" y1="56" x2="55.5" y2="24.5" />
+                    </g>
                   </g>
                 </svg>
               </div>
-              <h3 class="philosophy-card__label">PRECISION</h3>
+              <h3 class="philosophy-card__label" aria-label="PRECISION">
+                <span class="flip-char" aria-hidden="true">P</span><span class="flip-char" aria-hidden="true">R</span><span class="flip-char" aria-hidden="true">E</span><span class="flip-char" aria-hidden="true">C</span><span class="flip-char" aria-hidden="true">I</span><span class="flip-char" aria-hidden="true">S</span><span class="flip-char" aria-hidden="true">I</span><span class="flip-char" aria-hidden="true">O</span><span class="flip-char" aria-hidden="true">N</span>
+              </h3>
             </article>
           </div>
         </div>

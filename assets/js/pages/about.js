@@ -474,6 +474,201 @@ function initSectionReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function initHeroVideoLoop() {
+  const video = document.querySelector(".about-hero__bg-video");
+  if (!video) return;
+
+  const LOOP_START = 7;
+  video.loop = false;
+
+  const loopToSegment = () => {
+    if (!video.duration || video.duration <= LOOP_START) return;
+    video.currentTime = LOOP_START;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+  };
+
+  video.addEventListener("timeupdate", () => {
+    if (video.duration && video.currentTime >= video.duration - 0.04) {
+      loopToSegment();
+    }
+  });
+
+  video.addEventListener("ended", loopToSegment);
+}
+
+function initHeroBokeh() {
+  const hero = document.querySelector(".about-hero");
+  const canvas = hero?.querySelector(".about-hero__bokeh");
+  if (!hero || !canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const palette = [
+    [220, 162, 92],  // 웜 앰버 (도크/실내 조명 톤)
+    [232, 184, 118], // 소프트 골드
+    [164, 194, 222], // 쿨 슬레이트 블루 (빗물/유리 반사)
+    [198, 214, 230], // 은은한 미스트
+  ];
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = null;
+  let lastTime = 0;
+  let isHeroVisible = true;
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  const spawnOrb = (staggerStart = false) => {
+    const isLarge = Math.random() < 0.45;
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    const lifespan = rand(5000, 9000);
+    return {
+      x: rand(0.08, 0.92),
+      y: rand(0.1, 0.9),
+      r: isLarge ? rand(54, 96) : rand(26, 48),
+      vx: rand(-0.000032, 0.000032),
+      vy: rand(-0.000028, 0.000022),
+      swayAmp: rand(0.008, 0.02),
+      swayFreq: rand(0.0009, 0.0018),
+      swayPhase: rand(0, Math.PI * 2),
+      maxAlpha: isLarge ? rand(0.09, 0.15) : rand(0.11, 0.17),
+      tilt: rand(-0.45, 0.45),
+      squash: rand(0.84, 0.94),
+      parallax: isLarge ? rand(14, 22) : rand(6, 12),
+      blur: isLarge ? 6 : 3.5,
+      age: staggerStart ? rand(0, lifespan) : 0,
+      lifespan,
+      color,
+    };
+  };
+
+  // 한꺼번에 몰리지 않도록 소수(10개)의 보케가 각기 다른 주기로 개별 생성·소멸
+  const orbs = Array.from({ length: 10 }, () => spawnOrb(true));
+
+  const resize = () => {
+    const rect = hero.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const drawFrame = (dt) => {
+    ctx.clearRect(0, 0, width, height);
+    mouseX += (targetMouseX - mouseX) * 0.035;
+    mouseY += (targetMouseY - mouseY) * 0.035;
+
+    for (let i = 0; i < orbs.length; i += 1) {
+      let orb = orbs[i];
+      if (!reducedMotion) {
+        orb.age += dt;
+        if (orb.age >= orb.lifespan) {
+          orb = spawnOrb(false);
+          orbs[i] = orb;
+        }
+        orb.x += orb.vx * dt;
+        orb.y += orb.vy * dt;
+      }
+
+      const lifeProgress = reducedMotion ? 0.5 : Math.min(1, orb.age / orb.lifespan);
+      // 각 보케가 서서히 나타났다 서서히 사라지는 개별 수명 곡선
+      const envelope = Math.pow(Math.sin(Math.PI * lifeProgress), 1.35);
+      const a = orb.maxAlpha * envelope;
+      if (a <= 0.002) continue;
+
+      const swayX = reducedMotion ? 0 : Math.sin(orb.age * orb.swayFreq + orb.swayPhase) * orb.swayAmp;
+      const swayY = reducedMotion ? 0 : Math.cos(orb.age * orb.swayFreq * 0.8 + orb.swayPhase) * orb.swayAmp * 0.7;
+      const cx = (orb.x + swayX) * width + mouseX * orb.parallax;
+      const cy = (orb.y + swayY) * height + mouseY * orb.parallax;
+      const [r, g, b] = orb.color;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(orb.tilt);
+      ctx.scale(1, orb.squash);
+      if ("filter" in ctx) {
+        ctx.filter = `blur(${orb.blur}px)`;
+      }
+
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, orb.r);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(a * 0.52).toFixed(3)})`);
+      grad.addColorStop(0.58, `rgba(${r}, ${g}, ${b}, ${(a * 0.72).toFixed(3)})`);
+      grad.addColorStop(0.8, `rgba(${r}, ${g}, ${b}, ${(a * 0.85).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, orb.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  };
+
+  const loop = (now) => {
+    if (!isHeroVisible || document.hidden) {
+      rafId = null;
+      lastTime = 0;
+      return;
+    }
+    const dt = lastTime ? Math.min(50, now - lastTime) : 16;
+    lastTime = now;
+    drawFrame(dt);
+    rafId = window.requestAnimationFrame(loop);
+  };
+
+  const start = () => {
+    if (reducedMotion) {
+      drawFrame(0);
+      return;
+    }
+    if (!rafId && isHeroVisible && !document.hidden) {
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(loop);
+    }
+  };
+
+  resize();
+  start();
+
+  window.addEventListener("resize", resize, { passive: true });
+  hero.addEventListener(
+    "mousemove",
+    (e) => {
+      const rect = hero.getBoundingClientRect();
+      targetMouseX = (e.clientX - rect.left) / rect.width - 0.5;
+      targetMouseY = (e.clientY - rect.top) / rect.height - 0.5;
+    },
+    { passive: true }
+  );
+
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (isHeroVisible) start();
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(hero);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) start();
+  });
+}
+
 function initHeroScrollIndicator() {
   const scrollEl = document.querySelector(".about-hero__scroll");
   if (!scrollEl) return;
@@ -487,6 +682,8 @@ function initHeroScrollIndicator() {
 }
 
 export function initAboutPage() {
+  initHeroVideoLoop();
+  initHeroBokeh();
   initHeroScrollIndicator();
   initDomainTabs();
   initHistorySlider();

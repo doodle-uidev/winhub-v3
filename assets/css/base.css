@@ -176,19 +176,43 @@ svg {
   border-radius: 0.6rem;
   background-color: var(--color-white);
   color: var(--color-gray-700);
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .section-more svg {
-  width: 2rem;
-  height: 2rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  overflow: visible;
 }
 
-.section-more:hover {
+.section-more__h,
+.section-more__v-top,
+.section-more__v-bottom {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-more:hover,
+.section-more:focus-visible {
   border-color: var(--color-primary);
   color: var(--color-primary);
   background-color: #f8faff;
-  transform: translateY(-2px);
+}
+
+.section-more:hover .section-more__h,
+.section-more:focus-visible .section-more__h {
+  transform: translateX(-0.5px);
+}
+
+.section-more:hover .section-more__v-top,
+.section-more:focus-visible .section-more__v-top {
+  transform: translateX(7.5px) rotate(-45deg);
+}
+
+.section-more:hover .section-more__v-bottom,
+.section-more:focus-visible .section-more__v-bottom {
+  transform: translateX(7.5px) rotate(45deg);
 }
 
 @media (max-width: 768px) {
@@ -203,6 +227,11 @@ svg {
   .section-more {
     width: 3.8rem;
     height: 3.8rem;
+  }
+
+  .section-more svg {
+    width: 2.1rem;
+    height: 2.1rem;
   }
 }
 

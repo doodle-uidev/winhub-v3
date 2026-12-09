@@ -41,9 +41,17 @@
 .index-hero__overlay {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  /* 기존 그라디언트 톤 보정은 유지하되 스탠실 도트 마스크로 전체 면 덮임을 해소 */
   background:
-    linear-gradient(180deg, rgba(6, 11, 20, 0.56) 0%, rgba(6, 11, 20, 0.35) 48%, rgba(6, 11, 20, 0.8) 100%),
-    linear-gradient(90deg, rgba(6, 11, 20, 0.78) 0%, rgba(6, 11, 20, 0.32) 60%, rgba(6, 11, 20, 0.25) 100%);
+    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  -webkit-mask-size: 5px 5px;
+  -webkit-mask-position: center;
+  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  mask-size: 5px 5px;
+  mask-position: center;
 }
 
 .index-hero__container {
@@ -245,7 +253,7 @@
 .partner-marquee__track {
   display: flex;
   width: max-content;
-  animation: partnerMarquee 34s linear infinite;
+  animation: partnerMarquee 68s linear infinite;
 }
 
 .partner-marquee:hover .partner-marquee__track {
@@ -255,6 +263,7 @@
 .partner-marquee__group {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 5.6rem;
   padding-right: 5.6rem;
 }
@@ -893,24 +902,63 @@
 }
 
 @keyframes flowPhoneBounce {
-  0% { transform: translateY(-9px); opacity: 0; }
-  45% { transform: translateY(2px); opacity: 1; }
-  72% { transform: translateY(-2px); opacity: 1; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-9px);
+    opacity: 0;
+  }
+
+  45% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+
+  72% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes flowMonitorBounce {
-  0% { transform: translateY(0); }
-  35% { transform: translateY(-6px); }
-  70% { transform: translateY(1px); }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+  }
+
+  35% {
+    transform: translateY(-6px);
+  }
+
+  70% {
+    transform: translateY(1px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes flowScreenSheen {
-  0% { transform: translateX(0); opacity: 0; }
-  15% { opacity: 0.9; }
-  85% { opacity: 0.9; }
-  100% { transform: translateX(62px); opacity: 0; }
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  85% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateX(62px);
+    opacity: 0;
+  }
 }
 
 /* Step 1 & Step 3: 위치 고정 상태로 파란색 마스크가 좌→우로 부드럽게 지나감 */
@@ -920,10 +968,21 @@
 }
 
 @keyframes flowArrowMaskSweep {
-  0% { clip-path: inset(0 100% 0 0); }
-  45% { clip-path: inset(0 0 0 0); }
-  75% { clip-path: inset(0 0 0 0); }
-  100% { clip-path: inset(0 0 0 100%); }
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  45% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  75% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
 }
 
 /* Step 2: 구름(좌↔우 부드러운 연결) / API 허브 / 게이트웨이 */
@@ -952,32 +1011,75 @@
 }
 
 @keyframes flowFadeOnly {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes flowRouterSlide {
-  0% { transform: translateX(-8px); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
+  0% {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 @keyframes flowShieldBounce {
-  0% { transform: translateY(-10px); opacity: 0; }
-  45% { transform: translateY(2px); opacity: 1; }
-  72% { transform: translateY(-2px); opacity: 1; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  45% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+
+  72% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes flowCloudGlide {
-  0% { transform: translateX(0); }
-  28% { transform: translateX(-6px); }
-  68% { transform: translateX(6px); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(0);
+  }
+
+  28% {
+    transform: translateX(-6px);
+  }
+
+  68% {
+    transform: translateX(6px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes flowSyncSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Step 0 & Step 4: DB 원반 위에서 아래로 쌓이기 */
@@ -997,18 +1099,39 @@
 }
 
 @keyframes flowDbStackBottom {
-  0% { transform: translateY(-10px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes flowDbStackMid {
-  0% { transform: translateY(-12px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes flowDbStackTop {
-  0% { transform: translateY(-14px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* Step 4: 대시보드·관제서버 */
@@ -1036,8 +1159,15 @@
 }
 
 @keyframes flowRackStack {
-  0% { transform: translateY(-8px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* Step 5: 하단 피드백 화살표 파란색 전환 후 복귀 */
@@ -1051,14 +1181,29 @@
 }
 
 @keyframes flowBarGrow {
-  0% { transform: scaleY(0.45); }
-  60% { transform: scaleY(1.15); }
-  100% { transform: scaleY(1); }
+  0% {
+    transform: scaleY(0.45);
+  }
+
+  60% {
+    transform: scaleY(1.15);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes flowLedBlink {
-  0%, 100% { fill: #406a92; }
-  50% { fill: #2064e3; }
+
+  0%,
+  100% {
+    fill: #406a92;
+  }
+
+  50% {
+    fill: #2064e3;
+  }
 }
 
 @keyframes flowBridgeDraw {
@@ -1265,7 +1410,7 @@
   justify-content: center;
   gap: 0.6rem;
   /* min-width: 38.8rem; */
-  height: 8.6rem;
+  height: 7.6rem;
   padding: 0 4.2rem;
   border-radius: 1.6rem;
   background-color: #2064e3;
@@ -1345,20 +1490,49 @@
 }
 
 /* 섹션 진입 시 카드·요소별 순차 딜레이 */
-#achievements.is-visible .achievement-card:nth-child(1) { transition-delay: 0.06s; }
-#achievements.is-visible .achievement-card:nth-child(2) { transition-delay: 0.14s; }
-#achievements.is-visible .achievement-card:nth-child(3) { transition-delay: 0.22s; }
-#achievements.is-visible .achievement-card:nth-child(4) { transition-delay: 0.3s; }
+#achievements.is-visible .achievement-card:nth-child(1) {
+  transition-delay: 0.06s;
+}
 
-#business-area.is-visible .business-card { transition-delay: 0.1s; }
+#achievements.is-visible .achievement-card:nth-child(2) {
+  transition-delay: 0.14s;
+}
 
-#recent-works.is-visible .work-card:nth-child(1) { transition-delay: 0.08s; }
-#recent-works.is-visible .work-card:nth-child(2) { transition-delay: 0.16s; }
-#recent-works.is-visible .work-card:nth-child(3) { transition-delay: 0.24s; }
+#achievements.is-visible .achievement-card:nth-child(3) {
+  transition-delay: 0.22s;
+}
 
-#cta.is-visible .index-cta__eyebrow { transition-delay: 0.05s; }
-#cta.is-visible .index-cta__title { transition-delay: 0.14s; }
-#cta.is-visible .index-cta__btn { transition-delay: 0.24s; }
+#achievements.is-visible .achievement-card:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+#business-area.is-visible .business-card {
+  transition-delay: 0.1s;
+}
+
+#recent-works.is-visible .work-card:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+#recent-works.is-visible .work-card:nth-child(2) {
+  transition-delay: 0.16s;
+}
+
+#recent-works.is-visible .work-card:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+#cta.is-visible .index-cta__eyebrow {
+  transition-delay: 0.05s;
+}
+
+#cta.is-visible .index-cta__title {
+  transition-delay: 0.14s;
+}
+
+#cta.is-visible .index-cta__btn {
+  transition-delay: 0.24s;
+}
 
 /* 섹션을 벗어날 때는 딜레이 없이 자연스럽게 복귀 */
 section:not(.is-visible) .section-header,

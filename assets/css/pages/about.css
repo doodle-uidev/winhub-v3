@@ -11,21 +11,53 @@
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  background: #0d1016 url("/assets/images/common/hero_image/winhub_hero_about.png") center / cover no-repeat;
+  background-color: #0d1016;
   overflow: hidden;
 }
 
-.about-hero::before {
-  content: "";
+.about-hero__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 12, 18, 0.72) 0%, rgba(10, 12, 18, 0.56) 55%, rgba(10, 12, 18, 0.88) 100%);
   z-index: 0;
+}
+
+.about-hero__bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+.about-hero__bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* 인덱스 히어로와 동일한 스탠실 도트 오버레이 — 그라디언트 톤 보정 + 도트 마스크 */
+.about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  -webkit-mask-size: 5px 5px;
+  -webkit-mask-position: center;
+  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  mask-size: 5px 5px;
+  mask-position: center;
 }
 
 .about-hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
   margin-inline: auto;
@@ -415,6 +447,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
   justify-content: center;
   padding-bottom: 0.8rem;
   color: var(--color-dark);
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .philosophy-card__icon svg,
@@ -422,6 +455,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
   width: 7.6rem;
   height: 7.6rem;
   display: block;
+  overflow: visible;
 }
 
 .philosophy-card__label {
@@ -431,7 +465,323 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
   font-weight: 700;
   line-height: 1.1;
   color: var(--color-dark);
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.philosophy-card:hover .philosophy-card__icon,
+.philosophy-card:hover .philosophy-card__label {
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Core Values 카드 SVG Hover & Mouse-out 리버스 애니메이션
+   -------------------------------------------------------------------------- */
+.philosophy-svg * {
+  transform-box: view-box;
+}
+
+/* 01. TRUST: 손 위아래 움직임 + 상단 사각형이 새싹으로 변형 */
+.ic-trust__hand {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosophy-card:hover .ic-trust__hand {
+  animation: trustHandBob 1.6s ease-in-out infinite;
+}
+
+@keyframes trustHandBob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.ic-trust__box {
+  transform-origin: 40px 25px;
+  transition:
+    opacity 0.32s ease 0.08s,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.philosophy-card:hover .ic-trust__box {
+  opacity: 0;
+  transform: scale(0.35) rotate(12deg);
+  transition-delay: 0s;
+}
+
+.ic-trust__sprout {
+  opacity: 0;
+  transform-origin: 40px 42px;
+  transform: scale(0.3) translateY(6px);
+  transition:
+    opacity 0.28s ease 0s,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.ic-trust__leaf-left {
+  transform-origin: 40px 29px;
+  transform: rotate(24deg) scale(0.6);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.ic-trust__leaf-right {
+  transform-origin: 40px 23px;
+  transform: rotate(-24deg) scale(0.6);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.philosophy-card:hover .ic-trust__sprout {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 0.35s ease 0.1s,
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+
+.philosophy-card:hover .ic-trust__leaf-left {
+  transform: rotate(0deg) scale(1);
+  transition-delay: 0.18s;
+}
+
+.philosophy-card:hover .ic-trust__leaf-right {
+  transform: rotate(0deg) scale(1);
+  transition-delay: 0.24s;
+}
+
+/* 02. TECH: 중앙 사각형 → 외곽 보더 순차 회전 등장 + 도체 라인 중앙에서 랜덤 드로잉 */
+.ic-tech__chip-core {
+  transform-origin: 40px 40px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.ic-tech__chip-frame {
+  transform-origin: 40px 40px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+}
+
+.philosophy-card:hover .ic-tech__chip-core {
+  transform: rotate(90deg) scale(1.1);
+  transition-delay: 0s;
+}
+
+.philosophy-card:hover .ic-tech__chip-frame {
+  transform: rotate(90deg);
+  transition-delay: 0.12s;
+}
+
+.ic-tech__traces path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.ic-tech__nodes circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.philosophy-card:hover .ic-tech__traces path {
+  animation: techTraceDraw 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.philosophy-card:hover .ic-tech__nodes circle {
+  animation: techNodeAppear 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes techTraceDraw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes techNodeAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 도체 선·노드 랜덤 순서 딜레이 (선 드로잉 후 끝단 노드 순차 점등) */
+.ic-tech__traces path:nth-child(1) { animation-delay: 0.14s; }
+.ic-tech__nodes circle:nth-child(1) { animation-delay: 0.38s; }
+.ic-tech__traces path:nth-child(2) { animation-delay: 0.32s; }
+.ic-tech__nodes circle:nth-child(2) { animation-delay: 0.54s; }
+.ic-tech__traces path:nth-child(3) { animation-delay: 0.20s; }
+.ic-tech__nodes circle:nth-child(3) { animation-delay: 0.44s; }
+.ic-tech__traces path:nth-child(4) { animation-delay: 0.40s; }
+.ic-tech__nodes circle:nth-child(4) { animation-delay: 0.62s; }
+.ic-tech__traces path:nth-child(5) { animation-delay: 0.17s; }
+.ic-tech__nodes circle:nth-child(5) { animation-delay: 0.41s; }
+.ic-tech__traces path:nth-child(6) { animation-delay: 0.36s; }
+.ic-tech__nodes circle:nth-child(6) { animation-delay: 0.58s; }
+.ic-tech__traces path:nth-child(7) { animation-delay: 0.24s; }
+.ic-tech__nodes circle:nth-child(7) { animation-delay: 0.48s; }
+.ic-tech__traces path:nth-child(8) { animation-delay: 0.44s; }
+.ic-tech__nodes circle:nth-child(8) { animation-delay: 0.66s; }
+.ic-tech__traces path:nth-child(9) { animation-delay: 0.27s; }
+.ic-tech__nodes circle:nth-child(9) { animation-delay: 0.51s; }
+.ic-tech__traces path:nth-child(10) { animation-delay: 0.30s; }
+.ic-tech__nodes circle:nth-child(10) { animation-delay: 0.53s; }
+.ic-tech__traces path:nth-child(11) { animation-delay: 0.19s; }
+.ic-tech__nodes circle:nth-child(11) { animation-delay: 0.42s; }
+.ic-tech__traces path:nth-child(12) { animation-delay: 0.38s; }
+.ic-tech__nodes circle:nth-child(12) { animation-delay: 0.60s; }
+
+/* 03. SYNERGY: 위→좌→우 인물 순차 스케일 후 가운데 구·연결선 중심 회전 */
+.ic-synergy__people path:nth-child(1) { transform-origin: 40px 24px; }
+.ic-synergy__people path:nth-child(2) { transform-origin: 22px 58.5px; }
+.ic-synergy__people path:nth-child(3) { transform-origin: 58px 58.5px; }
+
+.ic-synergy__people path {
+  transition: transform 0.3s ease;
+}
+
+.philosophy-card:hover .ic-synergy__people path:nth-child(1) {
+  animation: synergyPersonPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+.philosophy-card:hover .ic-synergy__people path:nth-child(2) {
+  animation: synergyPersonPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.philosophy-card:hover .ic-synergy__people path:nth-child(3) {
+  animation: synergyPersonPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@keyframes synergyPersonPop {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.18);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ic-synergy__hub {
+  transform-origin: 40px 46px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.philosophy-card:hover .ic-synergy__hub {
+  transform: rotate(360deg);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+}
+
+/* 04. PRECISION: 자가 지면에 평행하게 회전 후 연필이 자를 가이드로 선 긋기 */
+.ic-precision__ruler {
+  transform-origin: 40px 40px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.ic-precision__ruler-mid {
+  opacity: 0;
+  transition: opacity 0.25s ease 0.08s;
+}
+
+.ic-precision__pencil-lift {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.ic-precision__pencil {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.ic-precision__guide-line {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    opacity 0.25s ease 0.12s;
+}
+
+.philosophy-card:hover .ic-precision__ruler {
+  transform: translateY(14px) rotate(-45deg);
+  transition-delay: 0s;
+}
+
+.philosophy-card:hover .ic-precision__ruler-mid {
+  opacity: 1;
+  transition-delay: 0.16s;
+}
+
+.philosophy-card:hover .ic-precision__pencil-lift {
+  transform: translate(4px, -29px);
+  transition-delay: 0.16s;
+}
+
+.philosophy-card:hover .ic-precision__pencil {
+  transform: translateX(48px);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
+}
+
+.philosophy-card:hover .ic-precision__guide-line {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+    opacity 0.12s ease 0.36s;
+}
+
+/* 카드 하단 타이틀 한 글자씩 상하 3D 플립 (호버 및 마우스아웃 리버스) */
+.philosophy-card__label {
+  perspective: 40rem;
+}
+
+.philosophy-card__label .flip-char {
+  display: inline-block;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.philosophy-card:hover .philosophy-card__label .flip-char {
+  transform: rotateX(360deg);
+}
+
+.philosophy-card__label .flip-char:nth-child(1) { transition-delay: 0s; }
+.philosophy-card__label .flip-char:nth-child(2) { transition-delay: 0.045s; }
+.philosophy-card__label .flip-char:nth-child(3) { transition-delay: 0.09s; }
+.philosophy-card__label .flip-char:nth-child(4) { transition-delay: 0.135s; }
+.philosophy-card__label .flip-char:nth-child(5) { transition-delay: 0.18s; }
+.philosophy-card__label .flip-char:nth-child(6) { transition-delay: 0.225s; }
+.philosophy-card__label .flip-char:nth-child(7) { transition-delay: 0.27s; }
+.philosophy-card__label .flip-char:nth-child(8) { transition-delay: 0.315s; }
+.philosophy-card__label .flip-char:nth-child(9) { transition-delay: 0.36s; }
 
 /* 4. 핵심 사업 영역 (브라우저 높이에 맞춰 100dvh 내 수용되도록 유동 스케일 적용) */
 .about-section--business {

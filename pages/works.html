@@ -5,23 +5,23 @@
   <!-- @component:head -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  
   <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
-
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  
   <!-- 파비콘 & 앱 아이콘 -->
   <link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/assets/icons/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/assets/icons/favicon/favicon-16x16.png" type="image/png" sizes="16x16" />
   <link rel="apple-touch-icon" href="/assets/icons/favicon/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/assets/icons/favicon/site.webmanifest" />
-
+  
   <!-- 공통 베이스 & 컴포넌트 스타일 -->
   <link rel="stylesheet" href="/assets/css/base.css" />
   <link rel="stylesheet" href="/assets/css/components/header.css" />
@@ -41,15 +41,20 @@
       <a href="/index.html" class="site-header__logo" aria-label="WINHUB 홈">
         <img src="/assets/images/common/winhub_v3_logo.svg" alt="WINHUB" class="site-header__logo-img" />
       </a>
-
-      <button type="button" class="site-header__menu-btn" aria-expanded="false" aria-controls="gnb-curtain"
-        aria-label="전체 메뉴 열기">
+  
+      <button
+        type="button"
+        class="site-header__menu-btn"
+        aria-expanded="false"
+        aria-controls="gnb-curtain"
+        aria-label="전체 메뉴 열기"
+      >
         <span class="site-header__menu-bar site-header__menu-bar--top" aria-hidden="true"></span>
         <span class="site-header__menu-bar site-header__menu-bar--bottom" aria-hidden="true"></span>
       </button>
     </div>
   </header>
-
+  
   <!-- v2 커튼 플로우 상단 GNB (페이지 래퍼가 아래로 내려가며 노출) -->
   <nav id="gnb-curtain" class="gnb-curtain" aria-label="주 메뉴" aria-hidden="true">
     <ul class="gnb-curtain__list">
@@ -63,9 +68,7 @@
         <a href="/pages/works.html" class="gnb-curtain__link">Works</a>
       </li>
       <li class="gnb-curtain__item">
-        <!-- 임시 링크 비활성화: href="/pages/contact.html" -->
-        <a href="#none" data-disabled-link="/pages/contact.html" class="gnb-curtain__link" aria-disabled="true">Contact
-          Us</a>
+        <a href="/pages/contact.html" class="gnb-curtain__link">Contact Us</a>
       </li>
     </ul>
   </nav>
@@ -75,6 +78,21 @@
     <main>
       <!-- 1. 히어로 섹션 -->
       <section class="works-hero" aria-label="Works 메인 비주얼">
+        <div class="works-hero__bg" aria-hidden="true">
+          <video
+            class="works-hero__bg-video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            poster="/assets/images/common/hero_image/winhub_hero_works.png"
+          >
+            <source src="/assets/mp4/works_hero_movie.mp4" type="video/mp4" />
+          </video>
+          <div class="works-hero__overlay"></div>
+          <canvas class="works-hero__bokeh" aria-hidden="true"></canvas>
+        </div>
+
         <div class="works-hero__inner">
           <span class="works-hero__badge">
             <svg class="works-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -450,14 +468,14 @@
           <!-- 4단계 프로세스 바 -->
           <div class="workflow-steps works-reveal">
             <svg class="workflow-steps__bg" viewBox="0 0 1200 131" fill="none" preserveAspectRatio="none" aria-hidden="true">
-              <!-- 1단계: 좌측 라운드 + 우측 화살표 -->
-              <path d="M12 1 H250 Q256 1 259 6 L287 60.5 Q290 65.5 287 70.5 L259 125 Q256 130 250 130 H12 Q1 130 1 119 V12 Q1 1 12 1 Z" fill="#1f7a1f" stroke="#111111" stroke-width="1.2" />
-              <!-- 2단계: 좌측 노치 + 우측 화살표 (전 구간 동일 간격) -->
-              <path d="M261 1 H538 Q544 1 547 6 L575 60.5 Q578 65.5 575 70.5 L547 125 Q544 130 538 130 H261 Q257 130 260 125 L294 70.5 Q297 65.5 294 60.5 L260 6 Q257 1 261 1 Z" fill="#196919" stroke="#111111" stroke-width="1.2" />
-              <!-- 3단계: 좌측 노치 + 우측 화살표 (전 구간 동일 간격) -->
-              <path d="M549 1 H820 Q826 1 829 6 L857 60.5 Q860 65.5 857 70.5 L829 125 Q826 130 820 130 H549 Q545 130 548 125 L582 70.5 Q585 65.5 582 60.5 L548 6 Q545 1 549 1 Z" fill="#145714" stroke="#111111" stroke-width="1.2" />
-              <!-- 4단계: 좌측 노치 + 우측 화살표 끝선 100% (전 구간 동일 간격) -->
-              <path d="M831 1 H1160 Q1166 1 1169 6 L1197 60.5 Q1200 65.5 1197 70.5 L1169 125 Q1166 130 1160 130 H831 Q827 130 830 125 L864 70.5 Q867 65.5 864 60.5 L830 6 Q827 1 831 1 Z" fill="#0e450e" stroke="#111111" stroke-width="1.2" />
+              <!-- 1단계: 좌측 12px 라운드 + 우측 화살표 (상하 코너·사선·꼭짓점 전 구간 5px 평행 간격) -->
+              <path d="M13 1 H242 Q250 1 254 7 L284 60 Q287 65.5 284 71 L254 124 Q250 130 242 130 H13 Q1 130 1 118 V13 Q1 1 13 1 Z" fill="#1f7a1f" stroke="#111111" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              <!-- 2단계: 좌측 라운드 노치 + 우측 화살표 -->
+              <path d="M263 1 H532 Q540 1 544 7 L574 60 Q577 65.5 574 71 L544 124 Q540 130 532 130 H263 Q255 130 259 124 L289 71 Q292 65.5 289 60 L259 7 Q255 1 263 1 Z" fill="#196919" stroke="#111111" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              <!-- 3단계: 좌측 라운드 노치 + 우측 화살표 -->
+              <path d="M553 1 H814 Q822 1 826 7 L856 60 Q859 65.5 856 71 L826 124 Q822 130 814 130 H553 Q545 130 549 124 L579 71 Q582 65.5 579 60 L549 7 Q545 1 553 1 Z" fill="#145714" stroke="#111111" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              <!-- 4단계: 좌측 라운드 노치 + 우측 화살표 끝선 100% -->
+              <path d="M835 1 H1154 Q1162 1 1166 7 L1196 60 Q1199 65.5 1196 71 L1166 124 Q1162 130 1154 130 H835 Q827 130 831 124 L861 71 Q864 65.5 861 60 L831 7 Q827 1 835 1 Z" fill="#0e450e" stroke="#111111" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
             </svg>
 
             <ol class="workflow-steps__list">
@@ -557,116 +575,109 @@
     </main>
 
     <!-- @component:footer -->
-    <!-- 공통 푸터 -->
-    <footer class="wh-footer" data-component="footer">
-      <!-- <div class="wh-footer__top-line"></div> -->
-
-      <div class="container wh-footer__inner">
-        <div class="wh-footer__top">
-          <div class="wh-footer__brand">
-            <!-- 임시 링크 비활성화: href="/index.html" -->
-            <a href="#none" data-disabled-link="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈"
-              aria-disabled="true">
-              <img src="/assets/images/common/winhub_v3_logo_black.svg" alt="WINHUB" class="wh-footer__logo-img" />
-            </a>
-          </div>
-
-          <div class="wh-footer__columns">
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">QUICK LINK</span>
-              </div>
-              <ul class="wh-footer__list">
-                <!-- 임시 링크 비활성화: /pages/about.html, /pages/works.html, /pages/contact.html -->
-                <li><a href="#none" data-disabled-link="/pages/about.html" class="wh-footer__link"
-                    aria-disabled="true">About Us</a></li>
-                <li><a href="#none" data-disabled-link="/pages/works.html" class="wh-footer__link"
-                    aria-disabled="true">Works</a></li>
-                <li><a href="#none" data-disabled-link="/pages/contact.html" class="wh-footer__link"
-                    aria-disabled="true">Contact Us</a></li>
-              </ul>
+      <!-- 공통 푸터 -->
+      <footer class="wh-footer" data-component="footer">
+        <!-- <div class="wh-footer__top-line"></div> -->
+      
+        <div class="container wh-footer__inner">
+          <div class="wh-footer__top">
+            <div class="wh-footer__brand">
+              <!-- 임시 링크 비활성화: href="/index.html" -->
+              <a href="#none" data-disabled-link="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈" aria-disabled="true">
+                <img src="/assets/images/common/winhub_v3_logo_black.svg" alt="WINHUB" class="wh-footer__logo-img" />
+              </a>
             </div>
-
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">LEGAL</span>
+      
+            <div class="wh-footer__columns">
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">QUICK LINK</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <!-- 임시 링크 비활성화: /pages/about.html, /pages/works.html, /pages/contact.html -->
+                  <li><a href="#none" data-disabled-link="/pages/about.html" class="wh-footer__link" aria-disabled="true">About Us</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/works.html" class="wh-footer__link" aria-disabled="true">Works</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/contact.html" class="wh-footer__link" aria-disabled="true">Contact Us</a></li>
+                </ul>
               </div>
-              <ul class="wh-footer__list">
-                <!-- 임시 링크 비활성화: /pages/policy-terms.html, /pages/policy-privacy.html, /pages/policy-email.html -->
-                <li><a href="#none" data-disabled-link="/pages/policy-terms.html" class="wh-footer__link"
-                    aria-disabled="true">이용약관</a></li>
-                <li><a href="#none" data-disabled-link="/pages/policy-privacy.html" class="wh-footer__link"
-                    aria-disabled="true">개인정보취급방침</a></li>
-                <li><a href="#none" data-disabled-link="/pages/policy-email.html" class="wh-footer__link"
-                    aria-disabled="true">이메일주소무단수집거부</a></li>
-              </ul>
-            </div>
-
-            <div class="wh-footer__col">
-              <div class="wh-footer__badge">
-                <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="#151515" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="#151515" />
-                </svg>
-                <span class="wh-footer__badge-text">CONTACT</span>
+      
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">LEGAL</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <!-- 임시 링크 비활성화: /pages/policy-terms.html, /pages/policy-privacy.html, /pages/policy-email.html -->
+                  <li><a href="#none" data-disabled-link="/pages/policy-terms.html" class="wh-footer__link" aria-disabled="true">이용약관</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/policy-privacy.html" class="wh-footer__link" aria-disabled="true">개인정보취급방침</a></li>
+                  <li><a href="#none" data-disabled-link="/pages/policy-email.html" class="wh-footer__link" aria-disabled="true">이메일주소무단수집거부</a></li>
+                </ul>
               </div>
-              <ul class="wh-footer__list">
-                <li><a href="mailto:sales@winhub.co.kr" class="wh-footer__link">sales@winhub.co.kr</a></li>
-                <li><a href="tel:031-998-1815" class="wh-footer__link">Tel. 031-998-1815</a></li>
-                <li><span class="wh-footer__link is-static">Fax. 031-998-1820</span></li>
-              </ul>
+      
+              <div class="wh-footer__col">
+                <div class="wh-footer__badge">
+                  <svg class="wh-footer__badge-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path
+                      d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
+                      fill="#151515" />
+                    <path
+                      d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
+                      fill="#151515" />
+                  </svg>
+                  <span class="wh-footer__badge-text">CONTACT</span>
+                </div>
+                <ul class="wh-footer__list">
+                  <li><a href="mailto:sales@winhub.co.kr" class="wh-footer__link">sales@winhub.co.kr</a></li>
+                  <li><a href="tel:031-998-1815" class="wh-footer__link">Tel. 031-998-1815</a></li>
+                  <li><span class="wh-footer__link is-static">Fax. 031-998-1820</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="wh-footer__bottom">
-        <p class="wh-footer__copyright">
-          © 2026 WINHUB Inc. All Rights Reserved. | (우:10594) 경기도 고양시 덕양구 동축로 60 309호(에이스하이엔드지축역)
-        </p>
-      </div>
-    </footer>
-
-    <!-- 공통 우측 하단 Top 플로팅 버튼 -->
-    <button type="button" class="wh-back-to-top" aria-label="맨 위로 이동">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" />
-      </svg>
-    </button>
-    <!-- @component:footer:end -->
+      
+        <div class="wh-footer__bottom">
+          <p class="wh-footer__copyright">
+            © 2026 WINHUB Inc. All Rights Reserved. | (우:10594) 경기도 고양시 덕양구 동축로 60 309호(에이스하이엔드지축역)
+          </p>
+        </div>
+      </footer>
+      
+      <!-- 공통 우측 하단 Top 플로팅 버튼 -->
+      <button type="button" class="wh-back-to-top" aria-label="맨 위로 이동">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <!-- @component:footer:end -->
   </div>
 
   <script type="module" src="/assets/js/pages/works.js"></script>

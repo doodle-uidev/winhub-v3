@@ -13,26 +13,59 @@
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  background: #0d1016 url("/assets/images/common/hero_image/winhub_hero_works.png") center / cover no-repeat;
+  background-color: #0d1016;
   overflow: hidden;
 }
 
-.works-hero::before {
-  content: "";
+.works-hero__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 12, 18, 0.72) 0%,
-    rgba(10, 12, 18, 0.56) 55%,
-    rgba(10, 12, 18, 0.88) 100%
-  );
   z-index: 0;
+}
+
+.works-hero__bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+/* 인덱스·About 히어로와 동일한 스탠실 도트 오버레이 */
+.works-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  -webkit-mask-size: 5px 5px;
+  -webkit-mask-position: center;
+  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  mask-size: 5px 5px;
+  mask-position: center;
+}
+
+.works-hero__bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.works-hero__bokeh.is-active {
+  opacity: 1;
 }
 
 .works-hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
   margin-inline: auto;
@@ -221,28 +254,28 @@
    2. WORKS SHOWCASE 섹션
    -------------------------------------------------------------------------- */
 .works-showcase {
-  padding-block: clamp(5rem, 7dvh, 9rem) clamp(6rem, 8dvh, 10rem);
+  padding-block: 10rem 11rem;
   background-color: var(--color-white);
 }
 
 .works-showcase__title {
-  margin-bottom: clamp(2.4rem, 3.5dvh, 4rem);
-  font-size: clamp(2.8rem, 2.8vw, 4.2rem);
+  margin-bottom: 6.8rem;
+  font-size: clamp(3rem, 2.9vw, 4.2rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--color-dark-surface);
 }
 
-/* 카테고리 필터 탭 (타이틀 제외, 카테고리 + 2행 카드가 100dvh에 맞도록 조정) */
+/* 카테고리 필터 탭 (Figma Frame 384 기준: 32px, 타이틀/그리드 간격 68px) */
 .works-tabs {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: clamp(1.2rem, 2.2vw, 3.6rem);
-  margin-bottom: clamp(1.8rem, 2.8dvh, 3.6rem);
-  scroll-margin-top: clamp(2rem, 3dvh, 3.6rem);
+  gap: clamp(1.2rem, 2.6vw, 4.4rem);
+  margin-bottom: 6.8rem;
+  scroll-margin-top: 3.6rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -271,10 +304,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: clamp(0.9rem, 1.2dvh, 1.3rem) 1.8rem;
+  padding: 1.4rem 1.8rem;
   border-radius: 0.6rem;
   font-family: var(--font-mono);
-  font-size: clamp(1.8rem, 1.8vw, 2.5rem);
+  font-size: clamp(1.8rem, 2vw, 2.8rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -334,6 +367,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 41.2rem;
   border-radius: 0;
   background-color: var(--color-white);
   border-right: 1px solid #d4d4d4;
@@ -346,9 +380,9 @@
   position: absolute;
   inset: 0;
   background-color: #f5f5f5;
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
   pointer-events: none;
   z-index: 0;
 }
@@ -358,7 +392,7 @@
 }
 
 .work-card:hover::before {
-  transform: scaleY(1);
+  clip-path: inset(0 0 0 0);
 }
 
 .work-card__link {
@@ -373,8 +407,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(17rem, 21dvh, 25rem);
-  padding: clamp(1rem, 1.5dvh, 2rem) 2rem 0;
+  height: 21rem;
+  padding: 1.8rem 2.4rem 0;
   background-color: transparent;
   overflow: hidden;
 }
@@ -394,14 +428,15 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(1.4rem, 1.8dvh, 2.2rem) 2.2rem clamp(1rem, 1.2dvh, 1.6rem);
+  justify-content: flex-end;
+  padding: 1.8rem 2.4rem 1.4rem;
 }
 
 .work-card__meta {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  margin-bottom: clamp(0.8rem, 1.1dvh, 1.4rem);
+  margin-bottom: 1.2rem;
 }
 
 .work-card__tag {
@@ -425,19 +460,19 @@
 }
 
 .work-card__title {
-  margin-bottom: clamp(0.6rem, 0.9dvh, 1.1rem);
-  font-size: clamp(2rem, 2.2dvh, 2.6rem);
+  margin-bottom: 1rem;
+  font-size: 2.8rem;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--color-dark-surface);
   word-break: keep-all;
 }
 
 .work-card__desc {
-  font-size: clamp(1.4rem, 1.55dvh, 1.6rem);
+  font-size: 1.6rem;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: -0.02em;
   color: #595959;
   word-break: keep-all;
@@ -447,7 +482,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2.2rem clamp(1.4rem, 1.8dvh, 2.2rem);
+  padding: 0 2.4rem 2rem;
   font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 700;
@@ -925,6 +960,7 @@
   }
 
   .work-card {
+    min-height: auto;
     border-right: 0;
   }
 
