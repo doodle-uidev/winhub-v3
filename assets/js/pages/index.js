@@ -500,14 +500,82 @@ function initScrollReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function escapeWorkHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normalizeWorkAsset(path) {
+  return String(path || "").replace(/^\.\.\//, "/");
+}
+
+/* Decap CMS works-manifest.json 기반 Recent Works 3개 동기화 */
+async function initRecentWorksCms() {
+  const grid = document.querySelector("#recent-works .works-grid");
+  if (!grid) return;
+
+  try {
+    const res = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    if (!res.ok) return;
+
+    const manifest = await res.json();
+    if (!Array.isArray(manifest) || !manifest.length) return;
+
+    const visibleItems = manifest.filter((item) => item.mainVisible !== false);
+    const items = (visibleItems.length ? visibleItems : manifest).slice(0, 3);
+
+    grid.innerHTML = items
+      .map((item) => {
+        const id = encodeURIComponent(item.id || "");
+        const tag = Array.isArray(item.categories) && item.categories.length
+          ? item.categories.slice(0, 2).map((c) => String(c).toUpperCase()).join(" / ")
+          : "PROJECT";
+        const thumb = normalizeWorkAsset(item.thumbnail);
+        const title = escapeWorkHtml(item.title || "");
+        const summary = escapeWorkHtml(item.summary || item.subtitle || "");
+        const date = escapeWorkHtml(item.date || "");
+
+        return `
+          <article class="work-card">
+            <a href="/pages/works-detail.html?id=${id}" class="work-card__link">
+              <div class="work-card__thumb">
+                <img src="${escapeWorkHtml(thumb)}" alt="${title}" loading="lazy" />
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta">
+                  <span class="work-card__tag">${escapeWorkHtml(tag)}</span>
+                  <span class="work-card__date">${date}</span>
+                </div>
+                <h3 class="work-card__title">${title}</h3>
+                <p class="work-card__desc">${summary}</p>
+              </div>
+              <div class="work-card__footer">
+                <span>VIEW CASE</span>
+                <svg class="work-card__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+          </article>`;
+      })
+      .join("");
+  } catch {
+    /* 폴백 정적 카드 유지 */
+  }
+}
+
 export function initIndexPage() {
   const heroVideo = document.querySelector(".index-hero__bg-video");
-  if (heroVideo && heroVideo.paused) {
+  if (heroVideo && heroVideo.paused && heroVideo.dataset.resumeAfterCurtain !== "1") {
     heroVideo.play().catch(() => {});
   }
   initHeroScroll();
   initAchievementCards();
   initBusinessTabs();
+  initRecentWorksCms();
   initScrollReveal();
 }
 

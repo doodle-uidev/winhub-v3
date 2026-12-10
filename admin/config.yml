@@ -46,7 +46,7 @@ collections:
       - { label: "메인용 설명문 (미입력시 서브타이틀 사용)", name: "homeDesc", widget: "string", required: false, hint: "메인화면 RECENT WORKS 리스트 우측에 표시될 설명문" }
       - { label: "프로젝트 타이틀", name: "title", widget: "string" }
       - { label: "서브 타이틀 (간략 설명)", name: "subtitle", widget: "string" }
-      - { label: "카테고리 태그", name: "categories", widget: "select", multiple: true, options: ["web", "app", "pos", "solution"] }
+      - { label: "카테고리 태그", name: "categories", widget: "select", multiple: true, options: ["web", "app", "erp", "pos", "solution"] }
       - { label: "완료 년월", name: "date", widget: "string", default: "2025.11" }
       - { label: "분야 태그 (상단 우측)", name: "typeTag", widget: "string", default: "POS SYSTEM ADVANCEMENT" }
       - { label: "목록 썸네일 이미지", name: "thumbnail", widget: "image" }

@@ -2,32 +2,26 @@
 <html lang="ko">
 
 <head>
-  <!-- 초기 DOM 하이드레이션 가드 -->
-  <script>
-    (function () {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var currentId = params.get('id');
-        if (currentId && typeof window !== 'undefined') {
-          window.__WORK_DETAIL_PROMISE = fetch('/content/works/' + encodeURIComponent(currentId) + '.json?t=' + Date.now(), { cache: 'no-cache' })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .catch(function () { return null; });
-        }
-      } catch (e) { }
-    })();
-  </script>
   <!-- @component:head -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter) -->
+  <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter — 비동기 논블로킹 로드) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+      media="print" onload="this.media='all'" />
   <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  </noscript>
   
   <!-- 파비콘 & 앱 아이콘 -->
   <link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
@@ -43,108 +37,67 @@
   <link rel="stylesheet" href="/assets/css/components/back-to-top.css" />
   <!-- @component:head:end -->
 
-  <title>ABC MART 차세대 POS/SCO · Works &amp; Technology · WINHUB</title>
-  <meta content="ABC MART 차세대 POS/SCO 구축 - 리테일 환경에 최적화된 고성능 스마트 결제 인프라 및 직관적인 POS/SCO 통합 시스템 구축 사례."
-    name="description" />
-  <meta content="ABC MART 차세대 POS/SCO · Works &amp; Technology · WINHUB" property="og:title" />
-  <link href="../assets/css/pages/works-detail.css" rel="stylesheet" type="text/css" />
+  <title>ABC MART 차세대 POS/SCO · Works · WINHUB</title>
+  <meta name="description" content="ABC MART 차세대 POS/SCO 구축 - 리테일 환경에 최적화된 고성능 스마트 결제 인프라 및 POS/SCO 통합 시스템 구축 사례." />
+  <link rel="stylesheet" href="/assets/css/pages/works-detail.css" />
 </head>
 
-<body data-barba="wrapper">
-  <!-- 모바일 가로모드 안내 오버레이 -->
-  <div class="m-overlay"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 72 101" fill="none"
-      class="rotate-icon">
-      <rect x="16" y="16" width="40" height="70" rx="5" stroke="white" stroke-width="2"></rect>
-      <rect x="71" y="31" width="40" height="70" rx="5" transform="rotate(90 71 31)" stroke="white" stroke-opacity="0.2"
-        stroke-width="2" stroke-dasharray="4 4"></rect>
-      <path
-        d="M48.8706 95.6103C48.6039 95.6818 48.4456 95.9559 48.517 96.2227L49.6817 100.569C49.7532 100.836 50.0274 100.994 50.2941 100.923C50.5608 100.851 50.7191 100.577 50.6476 100.311L49.6124 96.4468L53.4761 95.4115C53.7428 95.3401 53.9011 95.0659 53.8296 94.7992C53.7582 94.5324 53.484 94.3741 53.2173 94.4456L48.8706 95.6103ZM64.75 87H64.25C64.25 88.7554 63.7879 90.4798 62.9103 92L63.3433 92.25L63.7763 92.5C64.7417 90.8278 65.25 88.9309 65.25 87H64.75ZM63.3433 92.25L62.9103 92C62.0326 93.5202 60.7702 94.7826 59.25 95.6603L59.5 96.0933L59.75 96.5263C61.4222 95.5608 62.8108 94.1722 63.7763 92.5L63.3433 92.25ZM59.5 96.0933L59.25 95.6603C57.7298 96.5379 56.0054 97 54.25 97V97.5V98C56.1809 98 58.0778 97.4917 59.75 96.5263L59.5 96.0933ZM54.25 97.5V97C52.4946 97 50.7702 96.5379 49.25 95.6603L49 96.0933L48.75 96.5263C50.4222 97.4917 52.3191 98 54.25 98V97.5Z"
-        fill="currentColor" class="is-path-white"></path>
-    </svg>
-    <p class="body-m is-white">Turn your phone for <br />a better experience</p>
-  </div>
-
-  <!-- 초기 로더 -->
-  <div class="loader">
-    <div class="loader_inner">
-      <div class="loader_mask"></div>
-      <div class="loader-logo_wrap">
-        <div class="logo-inner">
-          <div class="is-logo-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 25.1 25.1"
-              fill="none" class="logo-icon">
-              <!-- WINHUB 브랜드 심볼 -->
-              <path
-                d="M9.93459 20.915H7.84308L7.65466 20.9104C5.72078 20.8124 4.18295 19.2131 4.18295 17.2549V13.0719H6.79733V17.2549C6.79733 17.8325 7.26553 18.3007 7.84308 18.3007H9.93459V20.915ZM15.6862 20.915H17.7777C19.7992 20.915 21.4379 19.2763 21.4379 17.2549V13.0719H18.8235V17.2549C18.8235 17.8325 18.3553 18.3007 17.7777 18.3007H15.6862V20.915Z"
-                fill-rule="evenodd" clip-rule="evenodd" fill="#000000" />
-              <path d="M4.18295 13.0718L4.18295 4.70581L6.79733 4.70581L6.79733 13.0718L4.18295 13.0718Z"
-                fill="#000000" />
-              <path d="M18.8235 13.0718L18.8235 4.70581L21.4379 4.70581L21.4379 13.0718L18.8235 13.0718Z"
-                fill="#000000" />
-              <path d="M11.5034 20.9151L11.5034 11.5034L14.1178 11.5034L14.1178 20.9151L11.5034 20.9151Z"
-                fill="#000000" />
-            </svg>
-            <div class="logo-square w-variant-b540e45f-e554-cd4a-24e2-58da324cc9cf"></div>
-          </div>
-          <div class="is-logo-text w-variant-b540e45f-e554-cd4a-24e2-58da324cc9cf"><svg
-              xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 98 18" fill="none" class="logo-text">
-              <path
-                d="M 2 1.5 L 6.5 16.5 L 10 16.5 L 13.5 6 L 17 16.5 L 20.5 16.5 L 25 1.5 L 21.5 1.5 L 18.8 11.5 L 15.2 1.5 L 11.8 1.5 L 8.2 11.5 L 5.5 1.5 Z"
-                fill="var(--white)" />
-              <path d="M 28 1.5 L 32 1.5 L 32 16.5 L 28 16.5 Z" fill="var(--white)" />
-              <path
-                d="M 35 1.5 L 39 1.5 L 46 11.5 L 46 1.5 L 49.5 1.5 L 49.5 16.5 L 45.5 16.5 L 38.5 6.5 L 38.5 16.5 L 35 16.5 Z"
-                fill="var(--white)" />
-              <path
-                d="M 53 1.5 L 56.5 1.5 L 56.5 7.5 L 63.5 7.5 L 63.5 1.5 L 67 1.5 L 67 16.5 L 63.5 16.5 L 63.5 10.5 L 56.5 10.5 L 56.5 16.5 L 53 16.5 Z"
-                fill="var(--white)" />
-              <path
-                d="M 70.5 1.5 L 74 1.5 L 74 12 C 74 13.8 75.2 14.2 77 14.2 C 78.8 14.2 80 13.8 80 12 L 80 1.5 L 83.5 1.5 L 83.5 12 C 83.5 15.8 81 16.8 77 16.8 C 73 16.8 70.5 15.8 70.5 12 Z"
-                fill="var(--white)" />
-              <path
-                d="M 87 1.5 L 94 1.5 C 96.5 1.5 98 2.8 98 5 C 98 6.5 97 7.7 95.5 8.2 C 97.2 8.7 98.2 10.1 98.2 12 C 98.2 14.6 96.5 16.5 93.8 16.5 L 87 16.5 Z M 90.5 4.5 L 90.5 7.5 L 93.5 7.5 C 94.5 7.5 95 6.8 95 6 C 95 5.2 94.5 4.5 93.5 4.5 Z M 90.5 10.5 L 90.5 13.5 L 94 13.5 C 95 13.5 95.5 12.8 95.5 12 C 95.5 11.2 95 10.5 94 10.5 Z"
-                fill="var(--white)" />
-            </svg></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 그리드 오버레이 -->
-  <div class="site-grid">
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-  </div>
-  <div class="site-grid is-tablet">
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-    <div class="grid-column"></div>
-  </div>
-  <div class="global"></div>
-
-
+<body class="page-works-detail">
   <!-- @component:header -->
   <!-- 공통 상단 헤더 -->
   <header class="site-header" data-component="header">
     <div class="site-header__inner">
       <a href="/index.html" class="site-header__logo" aria-label="WINHUB 홈">
-        <img src="/assets/images/common/winhub_v3_logo.svg" alt="WINHUB" class="site-header__logo-img" />
+        <svg
+          class="site-header__logo-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 150.47 31.89"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <defs>
+            <!-- Step 1: W 대각선(Slash) 드로잉 마스크 (좌측 하단 -> 우측 상단) -->
+            <mask id="wh-mask-slash">
+              <line class="slash-draw-line" x1="0" y1="31.89" x2="31.99" y2="0" stroke="white" stroke-width="10" />
+            </mask>
+  
+            <!-- Step 2: W 나머지 부분 드로잉 마스크 -->
+            <mask id="wh-mask-w">
+              <path class="w-draw-left" d="M2.37 11.9 V31.89" stroke="white" stroke-width="10" fill="none" />
+              <path class="w-draw-right" d="M15.12 17.5 L27.3 31.89 L27.3 11.9" stroke="white" stroke-width="10" stroke-linejoin="miter" fill="none" />
+            </mask>
+          </defs>
+  
+          <!-- 기본 W 베이스 레이어 -->
+          <polygon class="logo-w-base" points=".32 30.26 26.2 0 31.99 0 4.74 31.89 .32 30.26" />
+          <g class="logo-w-base">
+            <rect x="0" y="11.9" width="4.74" height="19.99" />
+            <polygon points="24.93 24.54 18.09 16.27 15.12 19.74 24.92 31.88 24.93 31.88 24.93 31.89 29.67 31.89 29.67 11.9 24.93 11.9 24.93 24.54" />
+          </g>
+  
+          <!-- 호버 시 마스크로 #e0a400 색이 채워지는 W 전경 레이어 -->
+          <polygon class="logo-part logo-part--slash logo-draw-overlay" mask="url(#wh-mask-slash)" points=".32 30.26 26.2 0 31.99 0 4.74 31.89 .32 30.26" />
+          <g class="logo-part logo-part--w logo-draw-overlay" mask="url(#wh-mask-w)">
+            <rect x="0" y="11.9" width="4.74" height="19.99" />
+            <polygon points="24.93 24.54 18.09 16.27 15.12 19.74 24.92 31.88 24.93 31.88 24.93 31.89 29.67 31.89 29.67 11.9 24.93 11.9 24.93 24.54" />
+          </g>
+  
+          <!-- Step 3: 순차적으로 위아래 플립되는 나머지 글자 (I, NH, U, B) -->
+          <rect class="logo-part logo-part--i" x="33.82" y="11.9" width="4.74" height="19.99" />
+          <g class="logo-part logo-part--nh">
+            <polygon points="89.31 24.48 89.31 19.31 75.22 19.31 75.22 19.31 75.22 11.9 70.47 11.9 70.47 27.14 64.77 27.14 62.28 24.47 66.55 24.48 66.55 11.9 61.81 11.9 61.81 23.97 50.57 11.9 42.69 11.9 42.69 31.89 47.44 31.89 47.44 15.25 62.5 31.89 75.21 31.89 75.22 24.48 89.31 24.48" />
+            <polygon points="94.06 19.3 89.31 24.48 89.31 11.9 94.06 11.9 94.06 19.3" />
+            <polygon points="89.31 31.89 89.31 28.08 94.06 22.76 94.06 31.89 89.31 31.89" />
+          </g>
+          <path
+            class="logo-part logo-part--u"
+            d="M104.37,31.89c-3.41,0-6.18-2.77-6.18-6.18v-13.81h4.75v15.25h14.09v-15.25h4.75v19.99H104.37Z"
+          />
+          <path
+            class="logo-part logo-part--b"
+            d="M148.21,22.11l-.34-.25.33-.25c1.33-1.03,2.09-2.56,2.09-4.19,0-3.1-2.64-5.52-6-5.52h-18.38v19.99h18.38c3.4,0,6.18-2.47,6.18-5.51C150.47,24.73,149.64,23.18,148.21,22.11ZM134.15,24.27h10.51c.42,0,1.07.64,1.07,1.44s-.65,1.44-1.44,1.44h-13.63v-10.5h13.63c.79,0,1.44.64,1.44,1.44s-.65,1.43-1.44,1.43h-13.63L134.15,24.27Z"
+          />
+        </svg>
       </a>
   
       <button
@@ -179,228 +132,154 @@
   </nav>
   <!-- @component:header:end -->
 
-
-
-  <div class="page-info">
-    <div class="page-info_wrap">
-      <div class="page-info_inner">
-        <div class="page-info__inner_row"><span id="page-from" class="body-xl">Works</span></div>
-        <div class="page-info__inner_row"><span id="page-to" class="body-xl">Works</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barba 컨테이너: Works Detail -->
-  <div data-barba-namespace="works" data-barba="container" class="page-wrap wh-works-detail">
-    <main class="main content-wrap">
-
-      <!-- Hero 섹션 -->
-      <section bg="hero" class="wh-works-detail-hero">
-        <div class="wh-works-detail-hero__inner">
-          <div class="wh-works-detail-hero__title-row">
-            <a pt-inner="" href="/pages/works.html#showcase" class="wh-detail-back-btn pt-inner"
-              aria-label="Back to Works List">
-              <span class="wh-detail-back-btn__circle"></span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
+  <div class="page-wrap">
+    <main>
+      <!-- 1. 프로젝트 히어로 & 상단 메타 바 -->
+      <section class="works-detail-hero" aria-label="프로젝트 상세 헤더">
+        <div class="container works-detail-hero__main">
+          <div class="works-detail-hero__title-row">
+            <a href="/pages/works.html" class="works-detail-hero__back" aria-label="Works 목록으로 돌아가기">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </a>
-            <h1 class="wh-detail-hero-title">ABC MART 차세대 POS/SCO/모바일 시스템 구축</h1>
+            <h1 class="works-detail-hero__title" id="wd-title">ABC MART 차세대 POS/SCO</h1>
           </div>
+        </div>
 
-          <div class="wh-detail-hero-meta">
-            <div class="wh-detail-hero-meta__left">POS Design &amp; Development</div>
-            <div class="wh-detail-hero-meta__center">2025.11</div>
-            <div class="wh-detail-hero-meta__right">POS SYSTEM ADVANCEMENT</div>
-          </div>
-
-          <!-- Hero 목업 프레임 -->
-          <div class="wh-detail-hero-visual">
-            <img src="../assets/images/works/works_detail_bg.png" alt="ABC MART 차세대 POS/SCO Hero Monitor"
-              class="wh-detail-hero-visual__img" />
+        <div class="works-detail-hero__bar">
+          <div class="container works-detail-hero__bar-inner">
+            <span class="works-detail-hero__bar-left" id="wd-date">2025.11</span>
+            <span class="works-detail-hero__bar-center" id="wd-subtitle">POS Design &amp; Development</span>
+            <span class="works-detail-hero__bar-right" id="wd-type-tag">POS SYSTEM ADVANCEMENT</span>
           </div>
         </div>
       </section>
 
-      <!-- S.01: 프로젝트 개요 & 기술 스택 -->
-      <section class="wh-detail-s01">
-        <div class="wh-detail-s01__inner">
-          <!-- Eyebrow 구분선 -->
-          <div class="wh-detail-divider-bar">
-            <div class="wh-eyebrow-tag is-light-bg">
-              <div class="wh-eyebrow-tag__badge">
-                <svg class="wh-eyebrow-tag__icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="currentColor" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="currentColor" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="currentColor" />
-                </svg>
-                <span>S.01</span>
+      <!-- 2. Project Overview & Technical Stack + 4열 메타 -->
+      <section class="works-detail-overview" aria-label="프로젝트 개요 및 기술 스택">
+        <div class="container">
+          <div class="works-detail-overview__grid works-detail-reveal">
+            <div>
+              <h2 class="works-detail-overview__heading">Project Overview</h2>
+              <div class="works-detail-overview__desc" id="wd-overview">
+                <p>
+                  ABC마트 차세대 POS/SCO 구축은 급변하는 리테일 환경에 대응하기 위해
+                  매장 핵심 시스템의 안정성과 확장성을 확보한 고성능 결제 인프라 프로젝트입니다.
+                  현장 피드백을 적극 반영한 UI 디자인과 유연한 프론트엔드 퍼블리싱 구조를 적용하여
+                  결제 속도를 개선하고 시스템 오류 리스크를 최소화했습니다.
+                  점주와 매장 운영자의 업무 피로도를 낮추는 동시에, 매끄러운 오프라인-온라인 연계
+                  경험의 기반을 다지는 데 주력했습니다.
+                </p>
               </div>
-              <div class="wh-eyebrow-tag__title">PROJECT OVERVIEW</div>
-            </div>
-          </div>
-
-          <!-- 2단 개요 레이아웃 -->
-          <div class="wh-detail-overview-grid">
-            <!-- 좌측: 프로젝트 설명 -->
-            <div class="wh-detail-overview-col">
-              <h2 class="wh-detail-col-title">Project Overview</h2>
-              <p class="wh-detail-desc-text">
-                ABC마트 차세대 POS/SCO 구축은 급변하는 리테일 환경에 대응하기 위해 매장 핵심 시스템의 안정성과 확장성을 확보한 고성능 결제 인프라 프로젝트입니다.
-              </p>
-              <p class="wh-detail-desc-text">
-                현장 피드백을 적극 반영한 UI 디자인과 유연한 프론트엔드 퍼블리싱 구조를 적용하여 결제 속도를 개선하고 시스템 오류 리스크를 최소화했습니다.
-              </p>
-              <p class="wh-detail-desc-text">
-                다수의 매장 운영자의 업무 피로도를 낮추는 동시에, 매끄러운 오프라인-온라인 연계 경험의 기반을 다지는 데 주력했습니다.
-              </p>
             </div>
 
-            <!-- 우측: 기술 스택 -->
-            <div class="wh-detail-overview-col">
-              <h2 class="wh-detail-col-title">Technical Stack</h2>
-              <div class="wh-tech-stack-list">
-                <div class="wh-tech-stack-row">
-                  <div class="wh-tech-label">UI / UX</div>
-                  <div class="wh-tech-value">XAML / WPF / MVVM</div>
-                </div>
-                <div class="wh-tech-stack-row">
-                  <div class="wh-tech-label">Development</div>
-                  <div class="wh-tech-value">C# / .NET</div>
-                </div>
-                <div class="wh-tech-stack-row">
-                  <div class="wh-tech-label">Devices (POS)</div>
-                  <div class="wh-tech-value">POS for .NET / Serial &amp; USB (Printer, Scanner, SignPad)</div>
-                </div>
-                <div class="wh-tech-stack-row">
-                  <div class="wh-tech-label">Integration</div>
-                  <div class="wh-tech-value">REST API / Socket / VAN &amp; PG</div>
-                </div>
-                <div class="wh-tech-stack-row">
-                  <div class="wh-tech-label">Database</div>
-                  <div class="wh-tech-value">MS-SQL / SQLite</div>
-                </div>
+            <div>
+              <h2 class="works-detail-overview__heading">Technical Stack</h2>
+              <div class="works-detail-stack" id="wd-stack">
+                <p class="works-detail-stack__row"><span class="works-detail-stack__key">UI / UX</span> : XAML / WPF / MVVM</p>
+                <p class="works-detail-stack__row"><span class="works-detail-stack__key">Development</span> : C# / .NET</p>
+                <p class="works-detail-stack__row"><span class="works-detail-stack__key">Devices (POS)</span> : POS for .NET / Serial &amp; USB (Printer, Scanner, Customer Dual Monitor, CAT/MSR)</p>
+                <p class="works-detail-stack__row"><span class="works-detail-stack__key">Integration</span> : REST API / Socket / VAN &amp; PG</p>
+                <p class="works-detail-stack__row"><span class="works-detail-stack__key">Database</span> : MS-SQL / SQLite</p>
               </div>
 
-              <!-- 미니멀 기술 스택 아이콘 칩 컨테이너 (CMS 자동 연동) -->
-              <div class="wh-tech-chips-wrapper" aria-label="Used Technologies">
-                <div class="wh-tech-chips-list"></div>
+              <div class="works-detail-badges" id="wd-tech-badges" aria-label="적용 기술 아이콘">
+                <span class="works-detail-badge" title="Architecture">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="works-detail-badge" title=".NET / Runtime">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <span class="works-detail-badge" title="UI / XAML">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <span class="works-detail-badge" title="POS Grid">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <span class="works-detail-badge" title="API / Integration">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M10 8l-4 4 4 4M14 8l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="works-detail-badge" title="Database">
+                  <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6" stroke="currentColor" stroke-width="1.6"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <span class="works-detail-badge" title="Security">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </span>
               </div>
             </div>
           </div>
 
-          <!-- 4열 메타데이터 그리드 -->
-          <div class="wh-detail-meta-grid">
-            <div class="wh-meta-item">
-              <div class="wh-meta-label">Client</div>
-              <div class="wh-meta-value">ABC MART</div>
+          <!-- 4열 메타 정보 -->
+          <div class="works-detail-meta works-detail-reveal">
+            <div class="works-detail-meta__item">
+              <h3 class="works-detail-meta__label">Client</h3>
+              <p class="works-detail-meta__value" id="wd-client">ABC MART</p>
             </div>
-            <div class="wh-meta-item">
-              <div class="wh-meta-label">Platform</div>
-              <div class="wh-meta-value">Windows POS</div>
+            <div class="works-detail-meta__item">
+              <h3 class="works-detail-meta__label">Platform</h3>
+              <p class="works-detail-meta__value" id="wd-platform">Windows POS</p>
             </div>
-            <div class="wh-meta-item">
-              <div class="wh-meta-label">Role</div>
-              <div class="wh-meta-value">
+            <div class="works-detail-meta__item">
+              <h3 class="works-detail-meta__label">Role</h3>
+              <p class="works-detail-meta__value" id="wd-role">
+                시스템 아키텍처 설계<br />
                 SI 구축<br />
                 UI/UX 기획 및 디자인<br />
                 XAML
-              </div>
+              </p>
             </div>
-            <div class="wh-meta-item">
-              <div class="wh-meta-label">Period</div>
-              <div class="wh-meta-value">2025.04 – 2025.12</div>
+            <div class="works-detail-meta__item">
+              <h3 class="works-detail-meta__label">Period</h3>
+              <p class="works-detail-meta__value" id="wd-period">2025.04 ~ 2025.12</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- S.02: 스크린샷 & 결과 -->
-      <section class="wh-detail-s02">
-        <div class="wh-detail-s02__inner">
-          <!-- Eyebrow 구분선 -->
-          <div class="wh-detail-divider-bar">
-            <div class="wh-eyebrow-tag is-light-bg">
-              <div class="wh-eyebrow-tag__badge">
-                <svg class="wh-eyebrow-tag__icon" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path
-                    d="M0.738281 11.6309C0.738233 11.8347 0.573031 12 0.369141 12C0.165291 12 4.85027e-05 11.8347 0 11.6309L4.92266e-07 0.369141C4.9206e-05 0.165292 0.165292 4.86959e-05 0.369141 0C0.573032 8.91234e-09 0.738233 0.165262 0.738282 0.369141L0.738281 11.6309Z"
-                    fill="currentColor" />
-                  <path
-                    d="M11.6309 11.2617C11.8347 11.2618 12 11.427 12 11.6309C12 11.8347 11.8347 12 11.6309 12H0.369141C0.165291 12 4.85027e-05 11.8347 0 11.6309C0 11.427 0.165262 11.2618 0.369141 11.2617H11.6309Z"
-                    fill="currentColor" />
-                  <path
-                    d="M7.64538 11.2169C7.78957 11.3611 7.78957 11.5947 7.64538 11.7389C7.50118 11.8831 7.26751 11.8831 7.12333 11.7389L0.260914 4.87651C0.116805 4.73234 0.116805 4.49865 0.260914 4.35447C0.405086 4.2103 0.638759 4.21034 0.782957 4.35447L7.64538 11.2169Z"
-                    fill="currentColor" />
-                </svg>
-                <span>S.02</span>
-              </div>
-              <div class="wh-eyebrow-tag__title">SCREENSHOTS</div>
-            </div>
-          </div>
-
-          <!-- 목업 프레임 -->
-          <div class="wh-detail-showcase-box">
-            <img src="../assets/images/works/abc-mart-pos-showcase.png" alt="ABC MART 차세대 POS/SCO 화면 인터페이스 및 단말기 목업"
-              class="wh-detail-showcase-img" loading="lazy" />
-          </div>
-
-          <!-- 하단 설명 텍스트 -->
-          <div class="wh-detail-showcase-desc">
-            <div class="wh-detail-showcase-tag">ABC MART / POS EXPERIENCE</div>
-            <h3 class="wh-detail-showcase-title">매장 판매의 흐름을 하나의 화면으로</h3>
-            <p class="wh-detail-showcase-p">
-              사원 로그인부터 상품 판매와 결제내역 확인까지, 매장 업무의 주요 화면을 구성했습니다. 판매 화면은 상품 목록과 주문 금액, 숫자 키패드와 합계/할인을 구분해
-              배치하고, 구매상품과 할인 내역 및 최종 결제 금액은 우측 화면에서 확인할 수 있도록 정리했습니다.
-            </p>
+      <!-- 3. 하단 쇼케이스 이미지 (단일 에셋) -->
+      <section class="works-detail-showcase" aria-label="프로젝트 화면 쇼케이스">
+        <div class="container">
+          <div class="works-detail-showcase__frame works-detail-reveal">
+            <img
+              id="wd-showcase-img"
+              src="/assets/images/works/abc-mart-pos-showcase.webp"
+              alt="ABC MART 차세대 POS/SCO 화면 인터페이스 및 단말기 목업"
+              class="works-detail-showcase__img"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
 
-      <!-- 하단 프로젝트 네비게이션 (이전/목록/다음) -->
-      <nav class="wh-detail-bottom-nav" aria-label="Works navigation">
-        <div class="wh-detail-bottom-nav__inner">
-          <a pt-inner="" href="/pages/works-detail.html?id=ai-agent-platform" class="wh-detail-nav-btn is-prev"
-            aria-label="Previous project">
-            <svg class="wh-detail-nav-btn__arrow" width="12" height="24" viewBox="0 0 12 24" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path d="M11 1L1 12L11 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      <!-- 4. 하단 프로젝트 네비게이션 -->
+      <nav class="works-detail-nav" aria-label="프로젝트 이동">
+        <div class="container works-detail-nav__inner">
+          <a href="/pages/works-detail.html?id=lx-hausys" class="works-detail-nav__btn works-detail-nav__btn--prev" id="wd-prev">
+            <svg viewBox="0 0 14 24" fill="none" aria-hidden="true">
+              <path d="M12 2L2 12L12 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
             <span>PREV</span>
           </a>
 
-          <a pt-inner="" href="/pages/works.html#showcase" class="wh-detail-nav-grid pt-inner"
-            aria-label="View all works">
-            <span class="wh-detail-nav-grid__sq"></span>
-            <span class="wh-detail-nav-grid__sq"></span>
-            <span class="wh-detail-nav-grid__sq"></span>
-            <span class="wh-detail-nav-grid__sq"></span>
+          <a href="/pages/works.html" class="works-detail-nav__grid" aria-label="Works 목록 전체 보기">
+            <span></span><span></span><span></span><span></span>
           </a>
 
-          <a pt-inner="" href="/pages/works-detail.html?id=shinsegae-simon" class="wh-detail-nav-btn is-next"
-            aria-label="Next project">
+          <a href="/pages/works-detail.html?id=ak-pos" class="works-detail-nav__btn works-detail-nav__btn--next" id="wd-next">
             <span>NEXT</span>
-            <svg class="wh-detail-nav-btn__arrow" width="12" height="24" viewBox="0 0 12 24" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path d="M1 1L11 12L1 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            <svg viewBox="0 0 14 24" fill="none" aria-hidden="true">
+              <path d="M2 2L12 12L2 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
           </a>
         </div>
       </nav>
+    </main>
 
-      <!-- 공통 Footer -->
-      <!-- @component:footer -->
+    <!-- @component:footer -->
       <!-- 공통 푸터 -->
       <footer class="wh-footer" data-component="footer">
         <!-- <div class="wh-footer__top-line"></div> -->
@@ -504,30 +383,9 @@
         </svg>
       </button>
       <!-- @component:footer:end -->
-
-    </main>
   </div>
 
-  <!-- [Backup] Original External CDN Scripts
-  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6899a2f3f7995d5e3e31b7c6"
-    type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/js/webflow.schunk.380a9cc3d7b92fe0.js"
-    type="text/javascript" integrity="sha384-LAbw0DwQ1GWUYJDKPcWp96zl4D7Fj1FsnPerwjP4KJPzlkWIwZw/YKnQzA5usJmh"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/js/webflow.45db7ba0.6a7654b6d67a8b28.js"
-    type="text/javascript" integrity="sha384-7Cl4tu4b7zP2BpThpGde+2q7Gdzyn2dipVnzn8DRNKvygYZNts4moKVaosrn3G21"
-    crossorigin="anonymous"></script>
-  -->
-  <script src="/assets/vendor/jquery-3.5.1.min.js" type="text/javascript"></script>
-  <script src="/assets/vendor/webflow/webflow.schunk.380a9cc3d7b92fe0.js" type="text/javascript"></script>
-  <script src="/assets/vendor/webflow/webflow.45db7ba0.6a7654b6d67a8b28.js" type="text/javascript"></script>
-  <script src="/dist/js/runtime.bundle.js"></script>
-  <script src="/dist/js/vendors.bundle.js"></script>
-  <script src="/dist/js/main.bundle.js"></script>
-  <script src="/dist/js/works-detail.bundle.js"></script>
-  <script src="/dist/js/layout.bundle.js" data-wh-module="assets/js/common/layout.js"></script>
-  <script src="/dist/js/custom.bundle.js"></script>
+  <script type="module" src="/assets/js/pages/works-detail.js"></script>
 </body>
 
 </html>

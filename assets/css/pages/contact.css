@@ -13,24 +13,72 @@
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  background: #0d1016 url("/assets/images/common/hero_image/winhub_hero_contact.png") center / cover no-repeat;
+  background-color: #0d1016;
   overflow: hidden;
 }
 
-.contact-hero::before {
+.contact-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contact-hero__bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+/* 도트 오버레이 아래 좌측 텍스트 가독성 보강용 부드러운 그라디언트 스크림 */
+.contact-hero__bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-      rgba(10, 12, 18, 0.72) 0%,
-      rgba(10, 12, 18, 0.54) 55%,
-      rgba(10, 12, 18, 0.88) 100%);
-  z-index: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64% 72% at 28% 48%, rgba(6, 11, 20, 0.48) 0%, rgba(6, 11, 20, 0.18) 60%, transparent 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 42%, rgba(6, 11, 20, 0.16) 74%, transparent 100%);
+}
+
+/* 인덱스·About·Works 히어로와 동일한 스탠실 도트 오버레이 */
+.contact-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  -webkit-mask-size: 5px 5px;
+  -webkit-mask-position: center;
+  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
+  mask-size: 5px 5px;
+  mask-position: center;
+}
+
+.contact-hero__bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.contact-hero__bokeh.is-active {
+  opacity: 1;
 }
 
 .contact-hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
   margin-inline: auto;
@@ -1266,7 +1314,7 @@
 .contact-process-col .process-step-card {
   opacity: 0;
   transform: translateY(1.8rem);
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.36s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card {
@@ -1274,15 +1322,15 @@
   transform: translateY(0);
 }
 
-.contact-process-col.is-visible .process-step-card--1 { transition-delay: 0.15s; }
-.contact-process-col.is-visible .process-step-card--2 { transition-delay: 1.25s; }
-.contact-process-col.is-visible .process-step-card--3 { transition-delay: 2.35s; }
+.contact-process-col.is-visible .process-step-card--1 { transition-delay: 0.12s; }
+.contact-process-col.is-visible .process-step-card--2 { transition-delay: 1s; }
+.contact-process-col.is-visible .process-step-card--3 { transition-delay: 1.88s; }
 
 /* 2) STEP 번호 */
 .contact-process-col .process-step-card__num {
   opacity: 0;
   transform: translateY(0.9rem);
-  transition: opacity 0.42s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.34s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card__num {
@@ -1290,24 +1338,24 @@
   transform: translateY(0);
 }
 
-.contact-process-col.is-visible .process-step-card--1 .process-step-card__num { transition-delay: 0.31s; }
-.contact-process-col.is-visible .process-step-card--2 .process-step-card__num { transition-delay: 1.41s; }
-.contact-process-col.is-visible .process-step-card--3 .process-step-card__num { transition-delay: 2.51s; }
+.contact-process-col.is-visible .process-step-card--1 .process-step-card__num { transition-delay: 0.25s; }
+.contact-process-col.is-visible .process-step-card--2 .process-step-card__num { transition-delay: 1.13s; }
+.contact-process-col.is-visible .process-step-card--3 .process-step-card__num { transition-delay: 2.01s; }
 
 /* 3) 라인 */
 .contact-process-col .process-step-card__line {
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card__line {
   transform: scaleX(1);
 }
 
-.contact-process-col.is-visible .process-step-card--1 .process-step-card__line { transition-delay: 0.43s; }
-.contact-process-col.is-visible .process-step-card--2 .process-step-card__line { transition-delay: 1.53s; }
-.contact-process-col.is-visible .process-step-card--3 .process-step-card__line { transition-delay: 2.63s; }
+.contact-process-col.is-visible .process-step-card--1 .process-step-card__line { transition-delay: 0.34s; }
+.contact-process-col.is-visible .process-step-card--2 .process-step-card__line { transition-delay: 1.22s; }
+.contact-process-col.is-visible .process-step-card--3 .process-step-card__line { transition-delay: 2.1s; }
 
 /* 4) 아이콘 (특성별 부드러운 ease-in-out 키프레임 모션) */
 .contact-process-col .process-step-card__icon {
@@ -1317,15 +1365,15 @@
 }
 
 .contact-process-col.is-visible .process-step-card--1 .process-step-card__icon {
-  animation: step01PlaneFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.57s both;
+  animation: step01PlaneFly 0.76s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both;
 }
 
 .contact-process-col.is-visible .process-step-card--2 .process-step-card__icon {
-  animation: step02LoupeScan 1.35s ease-in-out 1.67s both;
+  animation: step02LoupeScan 1.08s ease-in-out 1.34s both;
 }
 
 .contact-process-col.is-visible .process-step-card--3 .process-step-card__icon {
-  animation: step03Handshake 1.2s ease-in-out 2.77s both;
+  animation: step03Handshake 0.96s ease-in-out 2.22s both;
 }
 
 @keyframes step01PlaneFly {
@@ -1413,7 +1461,7 @@
 .contact-process-col .process-step-card__shadow {
   opacity: 0;
   transform: scaleX(0.25);
-  transition: opacity 0.48s ease, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card__shadow {
@@ -1421,15 +1469,15 @@
   transform: scaleX(1);
 }
 
-.contact-process-col.is-visible .process-step-card--1 .process-step-card__shadow { transition-delay: 0.83s; }
-.contact-process-col.is-visible .process-step-card--2 .process-step-card__shadow { transition-delay: 1.93s; }
-.contact-process-col.is-visible .process-step-card--3 .process-step-card__shadow { transition-delay: 3.03s; }
+.contact-process-col.is-visible .process-step-card--1 .process-step-card__shadow { transition-delay: 0.66s; }
+.contact-process-col.is-visible .process-step-card--2 .process-step-card__shadow { transition-delay: 1.54s; }
+.contact-process-col.is-visible .process-step-card--3 .process-step-card__shadow { transition-delay: 2.42s; }
 
 /* 6) 타이틀 (opacity 반투명 흐림 없이 선명하게 마스크 슬라이드 등장) */
 .contact-process-col .process-step-card__title {
   clip-path: inset(0 0 100% 0);
   transform: translateY(0.8rem);
-  transition: clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card__title {
@@ -1437,15 +1485,15 @@
   transform: translateY(0);
 }
 
-.contact-process-col.is-visible .process-step-card--1 .process-step-card__title { transition-delay: 0.95s; }
-.contact-process-col.is-visible .process-step-card--2 .process-step-card__title { transition-delay: 2.05s; }
-.contact-process-col.is-visible .process-step-card--3 .process-step-card__title { transition-delay: 3.15s; }
+.contact-process-col.is-visible .process-step-card--1 .process-step-card__title { transition-delay: 0.76s; }
+.contact-process-col.is-visible .process-step-card--2 .process-step-card__title { transition-delay: 1.64s; }
+.contact-process-col.is-visible .process-step-card--3 .process-step-card__title { transition-delay: 2.52s; }
 
 /* 7) 하단 설명 (마찬가지로 반투명 흐림 없이 선명하게 등장) */
 .contact-process-col .process-step-card__desc {
   clip-path: inset(0 0 100% 0);
   transform: translateY(0.8rem);
-  transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-process-col.is-visible .process-step-card__desc {
@@ -1453,9 +1501,9 @@
   transform: translateY(0);
 }
 
-.contact-process-col.is-visible .process-step-card--1 .process-step-card__desc { transition-delay: 1.09s; }
-.contact-process-col.is-visible .process-step-card--2 .process-step-card__desc { transition-delay: 2.19s; }
-.contact-process-col.is-visible .process-step-card--3 .process-step-card__desc { transition-delay: 3.29s; }
+.contact-process-col.is-visible .process-step-card--1 .process-step-card__desc { transition-delay: 0.87s; }
+.contact-process-col.is-visible .process-step-card--2 .process-step-card__desc { transition-delay: 1.75s; }
+.contact-process-col.is-visible .process-step-card--3 .process-step-card__desc { transition-delay: 2.63s; }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-reveal,

@@ -5,14 +5,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter) -->
+  <!-- 웹폰트 (Pretendard, JetBrains Mono, Inter — 비동기 논블로킹 로드) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+      media="print" onload="this.media='all'" />
   <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  </noscript>
   
   <!-- 파비콘 & 앱 아이콘 -->
   <link rel="icon" href="/assets/icons/favicon/favicon.ico" sizes="48x48" />
@@ -41,7 +49,56 @@
   <header class="site-header" data-component="header">
     <div class="site-header__inner">
       <a href="/index.html" class="site-header__logo" aria-label="WINHUB 홈">
-        <img src="/assets/images/common/winhub_v3_logo.svg" alt="WINHUB" class="site-header__logo-img" />
+        <svg
+          class="site-header__logo-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 150.47 31.89"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <defs>
+            <!-- Step 1: W 대각선(Slash) 드로잉 마스크 (좌측 하단 -> 우측 상단) -->
+            <mask id="wh-mask-slash">
+              <line class="slash-draw-line" x1="0" y1="31.89" x2="31.99" y2="0" stroke="white" stroke-width="10" />
+            </mask>
+  
+            <!-- Step 2: W 나머지 부분 드로잉 마스크 -->
+            <mask id="wh-mask-w">
+              <path class="w-draw-left" d="M2.37 11.9 V31.89" stroke="white" stroke-width="10" fill="none" />
+              <path class="w-draw-right" d="M15.12 17.5 L27.3 31.89 L27.3 11.9" stroke="white" stroke-width="10" stroke-linejoin="miter" fill="none" />
+            </mask>
+          </defs>
+  
+          <!-- 기본 W 베이스 레이어 -->
+          <polygon class="logo-w-base" points=".32 30.26 26.2 0 31.99 0 4.74 31.89 .32 30.26" />
+          <g class="logo-w-base">
+            <rect x="0" y="11.9" width="4.74" height="19.99" />
+            <polygon points="24.93 24.54 18.09 16.27 15.12 19.74 24.92 31.88 24.93 31.88 24.93 31.89 29.67 31.89 29.67 11.9 24.93 11.9 24.93 24.54" />
+          </g>
+  
+          <!-- 호버 시 마스크로 #e0a400 색이 채워지는 W 전경 레이어 -->
+          <polygon class="logo-part logo-part--slash logo-draw-overlay" mask="url(#wh-mask-slash)" points=".32 30.26 26.2 0 31.99 0 4.74 31.89 .32 30.26" />
+          <g class="logo-part logo-part--w logo-draw-overlay" mask="url(#wh-mask-w)">
+            <rect x="0" y="11.9" width="4.74" height="19.99" />
+            <polygon points="24.93 24.54 18.09 16.27 15.12 19.74 24.92 31.88 24.93 31.88 24.93 31.89 29.67 31.89 29.67 11.9 24.93 11.9 24.93 24.54" />
+          </g>
+  
+          <!-- Step 3: 순차적으로 위아래 플립되는 나머지 글자 (I, NH, U, B) -->
+          <rect class="logo-part logo-part--i" x="33.82" y="11.9" width="4.74" height="19.99" />
+          <g class="logo-part logo-part--nh">
+            <polygon points="89.31 24.48 89.31 19.31 75.22 19.31 75.22 19.31 75.22 11.9 70.47 11.9 70.47 27.14 64.77 27.14 62.28 24.47 66.55 24.48 66.55 11.9 61.81 11.9 61.81 23.97 50.57 11.9 42.69 11.9 42.69 31.89 47.44 31.89 47.44 15.25 62.5 31.89 75.21 31.89 75.22 24.48 89.31 24.48" />
+            <polygon points="94.06 19.3 89.31 24.48 89.31 11.9 94.06 11.9 94.06 19.3" />
+            <polygon points="89.31 31.89 89.31 28.08 94.06 22.76 94.06 31.89 89.31 31.89" />
+          </g>
+          <path
+            class="logo-part logo-part--u"
+            d="M104.37,31.89c-3.41,0-6.18-2.77-6.18-6.18v-13.81h4.75v15.25h14.09v-15.25h4.75v19.99H104.37Z"
+          />
+          <path
+            class="logo-part logo-part--b"
+            d="M148.21,22.11l-.34-.25.33-.25c1.33-1.03,2.09-2.56,2.09-4.19,0-3.1-2.64-5.52-6-5.52h-18.38v19.99h18.38c3.4,0,6.18-2.47,6.18-5.51C150.47,24.73,149.64,23.18,148.21,22.11ZM134.15,24.27h10.51c.42,0,1.07.64,1.07,1.44s-.65,1.44-1.44,1.44h-13.63v-10.5h13.63c.79,0,1.44.64,1.44,1.44s-.65,1.43-1.44,1.43h-13.63L134.15,24.27Z"
+          />
+        </svg>
       </a>
   
       <button
@@ -87,8 +144,8 @@
               muted
               loop
               playsinline
-              preload="auto"
-              poster="/assets/images/index/hero-bg.png"
+              preload="metadata"
+              poster="/assets/images/index/hero-bg.webp"
             >
               <source src="/assets/mp4/index_hero_movie.mp4" type="video/mp4" />
             </video>
@@ -134,7 +191,7 @@
             </div>
           </div>
 
-          <button type="button" class="index-hero__scroll" id="hero-scroll-btn" aria-label="아래 섹션으로 이동">
+          <button type="button" class="index-hero__scroll" id="hero-scroll-btn" aria-label="scroll down - 아래 섹션으로 이동">
             <span class="index-hero__scroll-text">scroll down</span>
             <svg class="index-hero__scroll-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
@@ -504,7 +561,7 @@
           <div class="container">
             <div class="section-header section-header--with-action">
               <h2 class="section-title">RECENT WORKS</h2>
-              <a href="#none" data-disabled-link="/pages/works.html" class="section-more" aria-label="프로젝트 전체 보기" aria-disabled="true">
+              <a href="/pages/works.html" class="section-more" aria-label="프로젝트 전체 보기">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path class="section-more__h" d="M4 12H19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                   <path class="section-more__v-top" d="M12 4V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -515,9 +572,9 @@
 
             <div class="works-grid">
               <article class="work-card">
-                <a href="#none" data-disabled-link="/pages/works-detail.html" class="work-card__link" aria-disabled="true">
+                <a href="/pages/works-detail.html?id=ak-pos" class="work-card__link">
                   <div class="work-card__thumb">
-                    <img src="/assets/images/index/work-abc-mart.png" alt="ABC MART POS/SCO 통합 시스템" loading="lazy" />
+                    <img src="/assets/images/index/work-abc-mart.webp" alt="ABC MART POS/SCO 통합 시스템" loading="lazy" />
                   </div>
                   <div class="work-card__body">
                     <div class="work-card__meta">
@@ -537,9 +594,9 @@
               </article>
 
               <article class="work-card">
-                <a href="#none" data-disabled-link="/pages/works-detail.html" class="work-card__link" aria-disabled="true">
+                <a href="/pages/works-detail.html?id=abc-mart-pos" class="work-card__link">
                   <div class="work-card__thumb">
-                    <img src="/assets/images/index/work-ak-pos.png" alt="AK POS/SCO 셀프 계산대 통합 시스템" loading="lazy" />
+                    <img src="/assets/images/index/work-ak-pos.webp" alt="AK POS/SCO 셀프 계산대 통합 시스템" loading="lazy" />
                   </div>
                   <div class="work-card__body">
                     <div class="work-card__meta">
@@ -559,7 +616,7 @@
               </article>
 
               <article class="work-card">
-                <a href="#none" data-disabled-link="/pages/works-detail.html" class="work-card__link" aria-disabled="true">
+                <a href="/pages/works-detail.html?id=shinsegae-inc" class="work-card__link">
                   <div class="work-card__thumb">
                     <img src="/assets/images/index/work-shinsegae.png" alt="SHINSEGAE I&amp;C POS/SCO 통합 시스템" loading="lazy" />
                   </div>
@@ -586,7 +643,7 @@
         <!-- 6. 하단 CTA 섹션 -->
         <section class="index-cta" id="cta">
           <div class="index-cta__bg" aria-hidden="true">
-            <img src="/assets/images/index/cta-bg.png" alt="" loading="lazy" />
+            <img src="/assets/images/index/cta-bg.webp" alt="" loading="lazy" />
             <div class="index-cta__overlay"></div>
           </div>
 

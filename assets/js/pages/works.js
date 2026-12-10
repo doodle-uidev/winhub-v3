@@ -4,11 +4,109 @@
 import { initHeaderGnb } from "../common/gnb.js";
 
 /* 카테고리 탭 필터링 및 슬라이드 인디케이터 */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normalizeWorkAsset(path) {
+  return path ? path.replace(/^\.\.\//, "/") : "";
+}
+
+function applyWorksFilter(filter) {
+  const cards = document.querySelectorAll(".work-card");
+  cards.forEach((card) => {
+    const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
+    const matches =
+      filter === "all" ||
+      categories.includes(filter) ||
+      (filter === "erp" && categories.includes("pos"));
+    card.classList.toggle("is-hidden", !matches);
+  });
+}
+
+function updateWorksTabCounts(items) {
+  const tabs = document.querySelectorAll(".works-tab");
+  tabs.forEach((tab) => {
+    const filter = tab.dataset.filter || "all";
+    const labelEl = tab.querySelector("span");
+    if (!labelEl) return;
+    const baseName = labelEl.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
+    const count =
+      filter === "all"
+        ? items.length
+        : items.filter((item) => {
+            const cats = Array.isArray(item.categories) ? item.categories : [];
+            return cats.includes(filter) || (filter === "erp" && cats.includes("pos"));
+          }).length;
+    labelEl.textContent = `${baseName} (${count})`;
+  });
+}
+
+function renderWorksGrid(items) {
+  const gridEl = document.querySelector(".works-grid");
+  if (!gridEl || !Array.isArray(items) || !items.length) return;
+
+  gridEl.innerHTML = items
+    .map((item) => {
+      const cats = Array.isArray(item.categories) ? item.categories : [];
+      const catAttr = cats.join(" ");
+      const tagLabel = cats.length ? cats.slice(0, 2).map((c) => c.toUpperCase()).join(" / ") : "PROJECT";
+      const thumbSrc = normalizeWorkAsset(item.thumbnail);
+      const detailUrl = `/pages/works-detail.html?id=${encodeURIComponent(item.id)}`;
+      return `
+        <article class="work-card works-reveal" data-category="${escapeHtml(catAttr)}">
+          <a href="${detailUrl}" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="work-card__tag">${escapeHtml(tagLabel)}</span>
+                <span class="work-card__date">${escapeHtml(item.date || "")}</span>
+              </div>
+              <h3 class="work-card__title">${escapeHtml(item.title || "")}</h3>
+              <p class="work-card__desc">${escapeHtml(item.subtitle || item.homeDesc || "")}</p>
+            </div>
+            <div class="work-card__footer">
+              <span>VIEW CASE</span>
+              <svg class="work-card__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </a>
+        </article>
+      `;
+    })
+    .join("");
+
+  updateWorksTabCounts(items);
+  const activeTab = document.querySelector(".works-tab.is-active");
+  applyWorksFilter(activeTab?.dataset.filter || "all");
+  initScrollReveal();
+}
+
+async function initWorksCms() {
+  try {
+    const res = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    if (!res.ok) return;
+    const items = await res.json();
+    if (Array.isArray(items) && items.length) {
+      renderWorksGrid(items);
+    }
+  } catch (err) {
+    console.warn("Works manifest load skipped:", err);
+  }
+}
+
 function initWorksFilter() {
   const tabsWrap = document.querySelector(".works-tabs");
   const tabs = document.querySelectorAll(".works-tab");
-  const cards = document.querySelectorAll(".work-card");
-  if (!tabsWrap || !tabs.length || !cards.length) return;
+  if (!tabsWrap || !tabs.length) return;
 
   let indicator = tabsWrap.querySelector(".works-tabs__indicator");
   if (!indicator) {
@@ -60,12 +158,7 @@ function initWorksFilter() {
 
       // 아이콘 너비 변화 반영 후 클릭한 탭 위치로 슬라이드 트랜지션
       requestAnimationFrame(() => moveIndicator(tab, true));
-
-      cards.forEach((card) => {
-        const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
-        const matches = filter === "all" || categories.includes(filter);
-        card.classList.toggle("is-hidden", !matches);
-      });
+      applyWorksFilter(filter);
     });
   });
 }
@@ -303,6 +396,7 @@ export function initWorksPage() {
   initScrollDown();
   initWorksFilter();
   initScrollReveal();
+  initWorksCms();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

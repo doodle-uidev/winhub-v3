@@ -11,6 +11,7 @@ export function initHeaderGnb() {
 
   const normalizePath = (p) => (p === "/" ? "/index.html" : p);
   let activePath = normalizePath(window.location.pathname);
+  let activeSearch = window.location.search;
 
   // 전환 시 상단 다크 영역에 노출되는 페이지명 롤링 배너
   const pageInfo = document.createElement("div");
@@ -41,6 +42,7 @@ export function initHeaderGnb() {
   let lastScrollY = window.scrollY;
   let savedScrollY = 0;
   let closeTimer = null;
+  let videoResumeTimer = null;
   let isTransitioning = false;
 
   // 스크롤 방향에 따라 헤더 숨김/노출 처리 (미세 떨림 방지용 델타 임계값 적용)
@@ -73,11 +75,41 @@ export function initHeaderGnb() {
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  const pausePageVideos = () => {
+    pageWrap.querySelectorAll("video").forEach((video) => {
+      if (!video.paused && !video.ended) {
+        video.dataset.pausedByMenu = "1";
+        video.pause();
+      }
+    });
+  };
+
+  const resumePageVideos = (includeCurtain = false) => {
+    if (document.body.classList.contains("is-nav-open") || isTransitioning) return;
+    pageWrap.querySelectorAll("video").forEach((video) => {
+      const isMenuPaused = video.dataset.pausedByMenu === "1";
+      const isCurtainPending = includeCurtain && video.dataset.resumeAfterCurtain === "1";
+      if (isMenuPaused || isCurtainPending) {
+        delete video.dataset.pausedByMenu;
+        delete video.dataset.resumeAfterCurtain;
+        if (!video.ended) {
+          video.play().catch(() => {});
+        }
+      }
+    });
+  };
+
   const openMenu = () => {
     if (closeTimer) {
       clearTimeout(closeTimer);
       closeTimer = null;
     }
+    if (videoResumeTimer) {
+      clearTimeout(videoResumeTimer);
+      videoResumeTimer = null;
+    }
+
+    pausePageVideos();
 
     // 현재 스크롤 위치를 보존한 채 page-wrap을 뷰포트에 고정 후 커튼 다운
     if (!document.body.classList.contains("is-nav-locked")) {
@@ -107,6 +139,7 @@ export function initHeaderGnb() {
       window.scrollTo({ top: savedScrollY, behavior: "instant" });
       lastScrollY = savedScrollY;
       closeTimer = null;
+      resumePageVideos();
     }, 560);
   };
 
@@ -166,6 +199,9 @@ export function initHeaderGnb() {
       if (p.includes("about")) {
         const mod = await import("../pages/about.js");
         mod.initAboutPage?.();
+      } else if (p.includes("works-detail")) {
+        const mod = await import("../pages/works-detail.js");
+        mod.initWorksDetailPage?.();
       } else if (p.includes("works")) {
         const mod = await import("../pages/works.js");
         mod.initWorksPage?.();
@@ -190,7 +226,7 @@ export function initHeaderGnb() {
     const currentNorm = activePath;
     const targetNorm = normalizePath(targetUrl.pathname);
 
-    if (targetNorm === currentNorm) {
+    if (targetNorm === currentNorm && targetUrl.search === activeSearch) {
       if (!targetUrl.hash) {
         if (e) e.preventDefault();
       }
@@ -240,6 +276,15 @@ export function initHeaderGnb() {
       const isForward = getPageOrder(targetNorm) >= getPageOrder(currentNorm);
 
       // 2단계: 좌우 슬라이드 스테이지 구성 및 실행
+      const liveVideos = Array.from(pageWrap.querySelectorAll("video"));
+      nextWrap.querySelectorAll("video").forEach((video) => {
+        video.removeAttribute("autoplay");
+        video.removeAttribute("poster");
+        video.autoplay = false;
+        video.preload = "auto";
+        video.dataset.resumeAfterCurtain = "1";
+      });
+
       const stage = document.createElement("div");
       stage.className = "wh-slide-stage";
       const track = document.createElement("div");
@@ -248,10 +293,36 @@ export function initHeaderGnb() {
       const currentPane = document.createElement("div");
       currentPane.className = "wh-slide-pane";
       currentPane.innerHTML = pageWrap.innerHTML;
+      currentPane.querySelectorAll("video").forEach((clonedVideo, idx) => {
+        const liveVideo = liveVideos[idx];
+        if (liveVideo && liveVideo.readyState >= 2 && liveVideo.videoWidth > 0) {
+          try {
+            const snap = document.createElement("canvas");
+            snap.width = liveVideo.videoWidth;
+            snap.height = liveVideo.videoHeight;
+            snap.className = clonedVideo.className;
+            snap.style.cssText = clonedVideo.style.cssText;
+            const ctx = snap.getContext("2d");
+            if (ctx) {
+              ctx.drawImage(liveVideo, 0, 0, snap.width, snap.height);
+              clonedVideo.replaceWith(snap);
+              return;
+            }
+          } catch {
+            /* 캔버스 캡처 실패 시 아래 폴백 */
+          }
+        }
+        clonedVideo.removeAttribute("autoplay");
+        clonedVideo.autoplay = false;
+        clonedVideo.pause();
+      });
 
       const nextPane = document.createElement("div");
-      nextPane.className = "wh-slide-pane";
+      nextPane.className = "wh-slide-pane wh-hero-pending";
       nextPane.innerHTML = nextWrap.innerHTML;
+      nextPane.querySelectorAll("video").forEach((video) => {
+        video.pause();
+      });
 
       if (isForward) {
         track.appendChild(currentPane);
@@ -281,14 +352,24 @@ export function initHeaderGnb() {
       // 3단계: 새 페이지 반영 후 잠깐 정착한 뒤 커튼 위로 복귀
       document.title = doc.title;
       document.body.className = `${doc.body.className} is-nav-locked is-nav-open${showPageInfo ? " is-page-sliding" : ""}`.trim();
+      pageWrap.classList.add("wh-hero-pending");
       pageWrap.innerHTML = nextWrap.innerHTML;
+      pageWrap.querySelectorAll("video").forEach((video) => {
+        if (video.dataset.resumeAfterCurtain === "1") {
+          video.pause();
+        }
+      });
       pageWrap.scrollTop = 0;
       savedScrollY = 0;
+      lastScrollY = 0;
+      header.classList.remove("is-hidden");
+      document.body.classList.remove("is-header-hidden");
       pageWrap.style.visibility = "";
       stage.remove();
       cleanupOldStyles();
 
       activePath = targetNorm;
+      activeSearch = targetUrl.search;
       if (pushHistory) {
         history.pushState({ href: targetUrl.href }, "", targetUrl.href);
       }
@@ -301,6 +382,12 @@ export function initHeaderGnb() {
       await wait(560);
       document.body.classList.remove("is-page-sliding");
       isTransitioning = false;
+      pageWrap.classList.remove("wh-hero-pending");
+      // 메뉴 이동 완료 후 1초 대기 뒤 새 페이지 히어로 영상 재생
+      videoResumeTimer = setTimeout(() => {
+        videoResumeTimer = null;
+        resumePageVideos(true);
+      }, 1000);
     } catch {
       window.location.href = targetUrl.href;
     }
@@ -333,6 +420,32 @@ export function initHeaderGnb() {
     if (href && window.location.pathname.endsWith(href)) {
       link.classList.add("is-active");
     }
+
+    // GNB 메뉴 hover 시 한 글자씩 세로 플립되도록 문자별 트랙 구성
+    if (!link.querySelector(".gnb-flip")) {
+      const label = link.textContent.trim();
+      link.setAttribute("aria-label", label);
+      link.textContent = "";
+
+      const flipWrap = document.createElement("span");
+      flipWrap.className = "gnb-flip";
+      flipWrap.setAttribute("aria-hidden", "true");
+
+      [...label].forEach((ch, idx) => {
+        const charEl = document.createElement("span");
+        charEl.className = ch === " " ? "gnb-flip__char is-space" : "gnb-flip__char";
+        charEl.style.setProperty("--char-idx", String(idx));
+
+        if (ch === " ") {
+          charEl.innerHTML = "&nbsp;";
+        } else {
+          charEl.innerHTML = `<span class="gnb-flip__track"><span>${ch}</span><span>${ch}</span></span>`;
+        }
+        flipWrap.appendChild(charEl);
+      });
+
+      link.appendChild(flipWrap);
+    }
   });
 
   document.addEventListener("keydown", (e) => {
@@ -340,6 +453,93 @@ export function initHeaderGnb() {
       closeMenu();
     }
   });
+
+  // 상단 로고 SVG 호버 3단계 애니메이션 (대각선 드로잉 -> W 드로잉 -> I·NH·U·B 순차 플립, 아웃 시 역방향 리버스)
+  const initLogoHoverAnimation = () => {
+    const trigger = header.querySelector(".site-header__logo");
+    if (!trigger || trigger.dataset.logoAnimInit === "1") return;
+
+    const slashLine = trigger.querySelector(".slash-draw-line");
+    const wLeft = trigger.querySelector(".w-draw-left");
+    const wRight = trigger.querySelector(".w-draw-right");
+    const flipTargets = [".logo-part--i", ".logo-part--nh", ".logo-part--u", ".logo-part--b"]
+      .map((sel) => trigger.querySelector(sel))
+      .filter(Boolean);
+
+    if (!slashLine || !wLeft || !wRight || !flipTargets.length) return;
+    trigger.dataset.logoAnimInit = "1";
+
+    const strokes = [slashLine, wLeft, wRight].map((el) => {
+      const len = typeof el.getTotalLength === "function" ? el.getTotalLength() : 40;
+      el.style.strokeDasharray = `${len}`;
+      el.style.strokeDashoffset = `${len}`;
+      return { el, len };
+    });
+
+    const TOTAL_MS = 805;
+    const easeOut = (t) => 1 - (1 - t) * (1 - t);
+    const easeIn = (t) => t * t;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    let currentMs = 0;
+    let direction = 0;
+    let lastTs = 0;
+    let rafId = 0;
+
+    const renderAt = (ms) => {
+      // Step 1: 0 ~ 220ms 대각선 드로잉
+      const p1 = easeOut(clamp01(ms / 220));
+      strokes[0].el.style.strokeDashoffset = `${strokes[0].len * (1 - p1)}`;
+
+      // Step 2: 170 ~ 390ms W 나머지 드로잉
+      const p2 = easeOut(clamp01((ms - 170) / 220));
+      strokes[1].el.style.strokeDashoffset = `${strokes[1].len * (1 - p2)}`;
+      strokes[2].el.style.strokeDashoffset = `${strokes[2].len * (1 - p2)}`;
+
+      // Step 3: 350ms부터 65ms 간격으로 I -> NH -> U -> B 순차 플립
+      flipTargets.forEach((el, idx) => {
+        const local = ms - (350 + idx * 65);
+        if (local <= 0 || local >= 260) {
+          el.style.transform = "";
+        } else if (local < 120) {
+          const sy = 1 - 2 * easeIn(local / 120);
+          el.style.transform = `scaleY(${sy.toFixed(4)})`;
+        } else {
+          const sy = -1 + 2 * easeOut((local - 120) / 140);
+          el.style.transform = `scaleY(${sy.toFixed(4)})`;
+        }
+      });
+    };
+
+    const tick = (ts) => {
+      if (!lastTs) lastTs = ts;
+      const dt = ts - lastTs;
+      lastTs = ts;
+
+      currentMs = Math.max(0, Math.min(TOTAL_MS, currentMs + dt * direction));
+      renderAt(currentMs);
+
+      if ((direction > 0 && currentMs < TOTAL_MS) || (direction < 0 && currentMs > 0)) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        lastTs = 0;
+      }
+    };
+
+    const playTo = (dir) => {
+      direction = dir;
+      lastTs = 0;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    trigger.addEventListener("mouseenter", () => playTo(1));
+    trigger.addEventListener("mouseleave", () => playTo(-1));
+    trigger.addEventListener("focus", () => playTo(1));
+    trigger.addEventListener("blur", () => playTo(-1));
+  };
+
+  initLogoHoverAnimation();
 
   initBackToTop();
   initDisabledLinks();

@@ -7,6 +7,7 @@ module.exports = {
     index: "./assets/js/pages/index.js",
     about: "./assets/js/pages/about.js",
     works: "./assets/js/pages/works.js",
+    "works-detail": "./assets/js/pages/works-detail.js",
     contact: "./assets/js/pages/contact.js",
     base: "./assets/css/base.css",
     header: "./assets/css/components/header.css",
@@ -14,6 +15,7 @@ module.exports = {
     "index-css": "./assets/css/pages/index.css",
     "about-css": "./assets/css/pages/about.css",
     "works-css": "./assets/css/pages/works.css",
+    "works-detail-css": "./assets/css/pages/works-detail.css",
     "contact-css": "./assets/css/pages/contact.css",
   },
   output: {

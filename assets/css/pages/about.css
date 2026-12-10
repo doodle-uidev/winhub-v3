@@ -1178,7 +1178,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
   justify-content: center;
   padding-block: clamp(3.6rem, 6dvh, 8.8rem);
   scroll-margin-top: 10rem;
-  background: #070a10 url("/assets/images/about/competency-bg.png") center / cover no-repeat;
+  background: #070a10 url("/assets/images/about/competency-bg.webp") center / cover no-repeat;
   color: var(--color-white);
   overflow: hidden;
 }

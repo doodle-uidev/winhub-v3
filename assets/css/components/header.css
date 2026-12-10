@@ -39,6 +39,21 @@ body.is-nav-open .page-wrap {
   cursor: pointer;
 }
 
+/* 페이지 전환 완료 전까지 진입 히어로 텍스트·버튼·스크롤 안내 숨김 및 애니메이션 대기 */
+.wh-hero-pending [data-hero-anim],
+.wh-hero-pending .about-hero__inner > *,
+.wh-hero-pending .about-hero__line,
+.wh-hero-pending .about-hero__scroll,
+.wh-hero-pending .works-hero__inner > *,
+.wh-hero-pending .works-hero__line,
+.wh-hero-pending .works-hero__scroll,
+.wh-hero-pending .contact-hero__inner > *,
+.wh-hero-pending .contact-hero__line,
+.wh-hero-pending .contact-hero__scroll {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
 /* 상단 고정 헤더 — 배경색 없이 투명 + difference 블렌드로 배경 명도에 따라 자동 반전 */
 .site-header {
   position: fixed;
@@ -61,10 +76,11 @@ body.is-nav-open .page-wrap {
   opacity: 0;
 }
 
-/* 커튼 메뉴가 열려 있을 때는 헤더 항상 노출 */
+/* 커튼 메뉴가 열려 있을 때는 헤더 항상 노출 및 옐로 포인트 컬러 유지 */
 body.is-nav-open .site-header {
   transform: translateY(0);
   opacity: 1;
+  mix-blend-mode: normal;
 }
 
 .site-header__inner {
@@ -77,13 +93,36 @@ body.is-nav-open .site-header {
 .site-header__logo {
   display: inline-flex;
   align-items: center;
+  color: var(--color-white);
   pointer-events: auto;
 }
 
-.site-header__logo-img {
+.site-header__logo-img,
+.site-header__logo-svg {
   width: 16.9rem;
   height: auto;
   display: block;
+  overflow: visible;
+}
+
+/* 로고 SVG 마스크 드로잉 & 순차 플립 애니메이션 레이어 */
+.site-header__logo-svg .logo-w-base {
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.site-header__logo-svg .logo-draw-overlay {
+  fill: var(--color-accent-hover, #e0a400);
+  pointer-events: none;
+}
+
+.site-header__logo-svg .logo-part--i,
+.site-header__logo-svg .logo-part--nh,
+.site-header__logo-svg .logo-part--u,
+.site-header__logo-svg .logo-part--b {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
 }
 
 /* 우측 메뉴 토글 버튼 (difference 블렌드 유지를 위해 backdrop-filter 미사용) */
@@ -123,10 +162,21 @@ body.is-nav-open .site-header {
   width: 1.1rem;
 }
 
-/* 메뉴 오픈 시 버튼 X 전환 */
+/* 메뉴 오픈 시 버튼 X 전환 (공통 액센트 옐로 적용) */
 body.is-nav-open .site-header__menu-btn {
   align-items: center;
   gap: 0;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+body.is-nav-open .site-header__menu-btn:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+body.is-nav-open .site-header__menu-bar {
+  background-color: var(--color-dark-surface);
 }
 
 body.is-nav-open .site-header__menu-bar--top {
@@ -185,7 +235,44 @@ body.is-nav-open .gnb-curtain__link {
 
 .gnb-curtain__link:hover,
 .gnb-curtain__link.is-active {
-  color: var(--color-white);
+  color: var(--color-accent);
+}
+
+/* GNB 메뉴 hover 시 한 글자씩 빠르게 vertical-flip, 마우스 아웃 시 리버스 복귀 */
+.gnb-flip {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.gnb-flip__char {
+  display: inline-block;
+  height: 1.15em;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.gnb-flip__char.is-space {
+  width: 0.28em;
+}
+
+.gnb-flip__track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-idx, 0) * 22ms);
+  will-change: transform;
+}
+
+.gnb-flip__track span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15;
+}
+
+.gnb-curtain__link:hover .gnb-flip__track,
+.gnb-curtain__link:focus-visible .gnb-flip__track {
+  transform: translate3d(0, -50%, 0);
 }
 
 @media (max-width: 1024px) {
@@ -207,7 +294,8 @@ body.is-nav-open .gnb-curtain__link {
     padding: 1.8rem var(--gutter-mobile);
   }
 
-  .site-header__logo-img {
+  .site-header__logo-img,
+  .site-header__logo-svg {
     width: 12.6rem;
   }
 
