@@ -143,7 +143,7 @@ function hydrateWorkDetail(data) {
   }
 
   if (showcaseEl && data.screenshotImg) {
-    showcaseEl.src = data.screenshotImg.replace(/^\.\.\//, "/");
+    showcaseEl.src = data.screenshotImg.replace(/^\/?(?:\.\.\/)?/, "../");
     showcaseEl.alt = `${data.title || "WINHUB 프로젝트"} 쇼케이스 이미지`;
   }
 }
@@ -157,8 +157,8 @@ function updatePrevNextLinks(currentId, orderList) {
   const prevId = list[(safeIdx - 1 + list.length) % list.length];
   const nextId = list[(safeIdx + 1) % list.length];
 
-  if (prevBtn) prevBtn.href = `/pages/works-detail.html?id=${encodeURIComponent(prevId)}`;
-  if (nextBtn) nextBtn.href = `/pages/works-detail.html?id=${encodeURIComponent(nextId)}`;
+  if (prevBtn) prevBtn.href = `./works-detail.html?id=${encodeURIComponent(prevId)}`;
+  if (nextBtn) nextBtn.href = `./works-detail.html?id=${encodeURIComponent(nextId)}`;
 }
 
 function initScrollReveal() {
@@ -204,7 +204,7 @@ export async function initWorksDetailPage() {
   let orderList = DEFAULT_PROJECT_ORDER;
 
   try {
-    const manifestRes = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    const manifestRes = await fetch(`../content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
     if (manifestRes.ok) {
       const manifest = await manifestRes.json();
       if (Array.isArray(manifest) && manifest.length) {
@@ -219,7 +219,7 @@ export async function initWorksDetailPage() {
   updatePrevNextLinks(currentId, orderList);
 
   try {
-    const res = await fetch(`/content/works/${encodeURIComponent(currentId)}.json?t=${Date.now()}`, {
+    const res = await fetch(`../content/works/${encodeURIComponent(currentId)}.json?t=${Date.now()}`, {
       cache: "no-cache",
     });
     if (res.ok) {

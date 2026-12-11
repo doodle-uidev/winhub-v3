@@ -509,7 +509,7 @@ function escapeWorkHtml(str) {
 }
 
 function normalizeWorkAsset(path) {
-  return String(path || "").replace(/^\.\.\//, "/");
+  return String(path || "").replace(/^\/?(?:\.\.\/)?/, "./");
 }
 
 /* Decap CMS works-manifest.json 기반 Recent Works 3개 동기화 */
@@ -518,7 +518,7 @@ async function initRecentWorksCms() {
   if (!grid) return;
 
   try {
-    const res = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    const res = await fetch(`./content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
     if (!res.ok) return;
 
     const manifest = await res.json();
@@ -540,7 +540,7 @@ async function initRecentWorksCms() {
 
         return `
           <article class="work-card">
-            <a href="/pages/works-detail.html?id=${id}" class="work-card__link">
+            <a href="./pages/works-detail.html?id=${id}" class="work-card__link">
               <div class="work-card__thumb">
                 <img src="${escapeWorkHtml(thumb)}" alt="${title}" loading="lazy" />
               </div>

@@ -11,18 +11,18 @@ local_backend:
 # Production Git Backend (GitHub + Cloudflare Pages Functions)
 backend:
   name: github
-  repo: doodleb75/winhub-v2
+  repo: doodle-uidev/winhub-v3
   branch: main
   base_url: https://winhub-v2.pages.dev
   auth_endpoint: api/auth
 
 # Media Upload Storage
 media_folder: "assets/images/works"
-public_folder: "/assets/images/works"
+public_folder: "../assets/images/works"
 
 # Editor UI
-site_url: "https://winhub-v2.pages.dev"
-display_url: "https://winhub-v2.pages.dev"
+site_url: "https://doodle-uidev.github.io/winhub-v3"
+display_url: "https://doodle-uidev.github.io/winhub-v3"
 locale: "ko"
 
 collections:

@@ -13,7 +13,7 @@ function escapeHtml(str) {
 }
 
 function normalizeWorkAsset(path) {
-  return path ? path.replace(/^\.\.\//, "/") : "";
+  return path ? path.replace(/^\/?(?:\.\.\/)?/, "../") : "";
 }
 
 function applyWorksFilter(filter) {
@@ -56,7 +56,7 @@ function renderWorksGrid(items) {
       const catAttr = cats.join(" ");
       const tagLabel = cats.length ? cats.slice(0, 2).map((c) => c.toUpperCase()).join(" / ") : "PROJECT";
       const thumbSrc = normalizeWorkAsset(item.thumbnail);
-      const detailUrl = `/pages/works-detail.html?id=${encodeURIComponent(item.id)}`;
+      const detailUrl = `./works-detail.html?id=${encodeURIComponent(item.id)}`;
       return `
         <article class="work-card works-reveal" data-category="${escapeHtml(catAttr)}">
           <a href="${detailUrl}" class="work-card__link">
@@ -92,7 +92,7 @@ function renderWorksGrid(items) {
 
 async function initWorksCms() {
   try {
-    const res = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    const res = await fetch(`../content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
     if (!res.ok) return;
     const items = await res.json();
     if (Array.isArray(items) && items.length) {

@@ -409,7 +409,7 @@ export function initHeaderGnb() {
       return;
     }
 
-    const url = new URL(rawHref, window.location.origin);
+    const url = new URL(rawHref, window.location.href);
     if (url.origin !== window.location.origin) return;
 
     navigateWithCurtain(e, url.href);
