@@ -5,8 +5,8 @@ import { initHeaderGnb } from "../common/gnb.js";
 
 const KAKAO_APP_KEY = "23c46de86bb70cdce2502d7d213bd765";
 const EMAILJS_PUBLIC_KEY = "KP61W9VFSlI9aXaqE";
-const EMAILJS_SERVICE_ID = "service_winhub";
-const EMAILJS_TEMPLATE_ID = "template_contact";
+const EMAILJS_SERVICE_ID = "service_9s8v415";
+const EMAILJS_TEMPLATE_ID = "template_xwc8u4g";
 
 /* 지축역 에이스하이엔드타워 정확한 기본 좌표 (지오코딩 폴백) */
 const OFFICE_ADDRESS = "경기도 고양시 덕양구 동축로 60";
