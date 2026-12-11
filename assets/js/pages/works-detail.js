@@ -72,8 +72,8 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderTechBadges(techStack) {
-  const badgesEl = document.getElementById("wd-tech-badges");
+function renderTechBadges(techStack, root = document) {
+  const badgesEl = root.querySelector("#wd-tech-badges");
   if (!badgesEl || !Array.isArray(techStack)) return;
 
   const combined = techStack.map((t) => `${t.key || ""} ${t.value || ""}`).join(" ");
@@ -91,24 +91,24 @@ function renderTechBadges(techStack) {
     .join("");
 }
 
-function hydrateWorkDetail(data) {
+function hydrateWorkDetail(data, root = document, docRef = document) {
   if (!data) return;
 
-  const titleEl = document.getElementById("wd-title");
-  const subtitleEl = document.getElementById("wd-subtitle");
-  const dateEl = document.getElementById("wd-date");
-  const typeTagEl = document.getElementById("wd-type-tag");
-  const overviewEl = document.getElementById("wd-overview");
-  const stackEl = document.getElementById("wd-stack");
-  const clientEl = document.getElementById("wd-client");
-  const platformEl = document.getElementById("wd-platform");
-  const roleEl = document.getElementById("wd-role");
-  const periodEl = document.getElementById("wd-period");
-  const showcaseEl = document.getElementById("wd-showcase-img");
+  const titleEl = root.querySelector("#wd-title");
+  const subtitleEl = root.querySelector("#wd-subtitle");
+  const dateEl = root.querySelector("#wd-date");
+  const typeTagEl = root.querySelector("#wd-type-tag");
+  const overviewEl = root.querySelector("#wd-overview");
+  const stackEl = root.querySelector("#wd-stack");
+  const clientEl = root.querySelector("#wd-client");
+  const platformEl = root.querySelector("#wd-platform");
+  const roleEl = root.querySelector("#wd-role");
+  const periodEl = root.querySelector("#wd-period");
+  const showcaseEl = root.querySelector("#wd-showcase-img");
 
   if (titleEl && data.title) {
     titleEl.textContent = data.title;
-    document.title = `${data.title} · Works · WINHUB`;
+    if (docRef) docRef.title = `${data.title} · Works · WINHUB`;
   }
   if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
   if (dateEl && data.date) dateEl.textContent = data.date;
@@ -128,7 +128,7 @@ function hydrateWorkDetail(data) {
           `<p class="works-detail-stack__row"><span class="works-detail-stack__key">${escapeHtml(item.key)}</span> : ${escapeHtml(item.value)}</p>`
       )
       .join("");
-    renderTechBadges(data.techStack);
+    renderTechBadges(data.techStack, root);
   }
 
   if (data.metadata) {
@@ -143,15 +143,16 @@ function hydrateWorkDetail(data) {
   }
 
   if (showcaseEl && data.screenshotImg) {
-    showcaseEl.src = data.screenshotImg.replace(/^\/?(?:\.\.\/)?/, "../");
+    const imgSrc = data.screenshotImg.replace(/^\/?(?:\.\.\/)?/, "../");
+    showcaseEl.src = imgSrc;
     showcaseEl.alt = `${data.title || "WINHUB 프로젝트"} 쇼케이스 이미지`;
   }
 }
 
-function updatePrevNextLinks(currentId, orderList) {
+function updatePrevNextLinks(currentId, orderList, root = document) {
   const list = Array.isArray(orderList) && orderList.length ? orderList : DEFAULT_PROJECT_ORDER;
-  const prevBtn = document.getElementById("wd-prev");
-  const nextBtn = document.getElementById("wd-next");
+  const prevBtn = root.querySelector("#wd-prev");
+  const nextBtn = root.querySelector("#wd-next");
   const idx = list.indexOf(currentId);
   const safeIdx = idx === -1 ? 0 : idx;
   const prevId = list[(safeIdx - 1 + list.length) % list.length];
@@ -191,16 +192,9 @@ function initScrollReveal() {
   }
 }
 
-export async function initWorksDetailPage() {
-  const hero = document.querySelector(".works-detail-hero");
-  if (hero) {
-    if (hero.dataset.detailInit === "1") return;
-    hero.dataset.detailInit = "1";
-  }
-
-  initScrollReveal();
-
-  const params = new URLSearchParams(window.location.search);
+async function loadAndHydrateDetail(root, targetHref, docRef) {
+  const url = new URL(targetHref, window.location.href);
+  const params = url.searchParams;
   let orderList = DEFAULT_PROJECT_ORDER;
 
   try {
@@ -216,7 +210,7 @@ export async function initWorksDetailPage() {
   }
 
   const currentId = params.get("id") || orderList[0] || "abc-mart-pos";
-  updatePrevNextLinks(currentId, orderList);
+  updatePrevNextLinks(currentId, orderList, root);
 
   try {
     const res = await fetch(`../content/works/${encodeURIComponent(currentId)}.json?t=${Date.now()}`, {
@@ -224,11 +218,45 @@ export async function initWorksDetailPage() {
     });
     if (res.ok) {
       const data = await res.json();
-      hydrateWorkDetail(data);
+      hydrateWorkDetail(data, root, docRef);
     }
   } catch {
     /* 정적 폴백 유지 */
   }
+
+  return currentId;
+}
+
+/* 커튼 슬라이드 진입 전 nextWrap을 미리 하이드레이션해 제목 깜빡임 및 덜컹거림 방지 */
+export async function prehydrateWorksDetail(rootEl, targetHref, docRef) {
+  if (!rootEl) return;
+  const currentId = await loadAndHydrateDetail(rootEl, targetHref, docRef);
+  const hero = rootEl.querySelector(".works-detail-hero");
+  if (hero) {
+    hero.dataset.prehydrated = currentId;
+  }
+}
+
+export async function initWorksDetailPage() {
+  const hero = document.querySelector(".works-detail-hero");
+  if (hero) {
+    if (hero.dataset.detailInit === "1") return;
+    hero.dataset.detailInit = "1";
+  }
+
+  const pageWrap = document.querySelector(".page-wrap");
+  if (pageWrap?.classList.contains("wh-hero-pending")) {
+    window.addEventListener("wh:page-entered", initScrollReveal, { once: true });
+  } else {
+    initScrollReveal();
+  }
+
+  if (hero?.dataset.prehydrated) {
+    delete hero.dataset.prehydrated;
+    return;
+  }
+
+  await loadAndHydrateDetail(document, window.location.href, document);
 }
 
 const bootWorksDetail = () => {

@@ -49,7 +49,9 @@ body.is-nav-open .page-wrap {
 .wh-hero-pending .works-hero__scroll,
 .wh-hero-pending .contact-hero__inner > *,
 .wh-hero-pending .contact-hero__line,
-.wh-hero-pending .contact-hero__scroll {
+.wh-hero-pending .contact-hero__scroll,
+.wh-hero-pending .works-detail-hero__title-row,
+.wh-hero-pending .works-detail-hero__bar {
   opacity: 0 !important;
   animation: none !important;
 }

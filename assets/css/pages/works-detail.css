@@ -19,6 +19,7 @@
   display: flex;
   align-items: center;
   gap: 2.4rem;
+  animation: worksDetailFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
 .works-detail-hero__back {
@@ -62,6 +63,18 @@
 .works-detail-hero__bar {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-block: 2.2rem;
+  animation: worksDetailFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@keyframes worksDetailFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .works-detail-hero__bar-inner {
@@ -361,6 +374,14 @@
 .works-detail-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.works-detail-overview__grid.works-detail-reveal.is-visible {
+  transition-delay: 0.22s;
+}
+
+.works-detail-meta.works-detail-reveal.is-visible {
+  transition-delay: 0.36s;
 }
 
 /* --------------------------------------------------------------------------

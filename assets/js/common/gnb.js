@@ -248,6 +248,16 @@ export function initHeaderGnb() {
 
       const cleanupOldStyles = await loadPageStylesheets(doc);
 
+      // works-detail 진입 시 슬라이드 전에 JSON 데이터를 미리 반영해 정적 폴백 깜빡임 방지
+      if (targetNorm.toLowerCase().includes("works-detail")) {
+        try {
+          const detailMod = await import("../pages/works-detail.js");
+          await detailMod.prehydrateWorksDetail?.(nextWrap, targetUrl.href, doc);
+        } catch {
+          /* 사전 로드 실패 시 runPageModule 폴백 */
+        }
+      }
+
       const wasMenuOpen = document.body.classList.contains("is-nav-open");
       const showPageInfo = !wasMenuOpen;
       const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -383,6 +393,7 @@ export function initHeaderGnb() {
       document.body.classList.remove("is-page-sliding");
       isTransitioning = false;
       pageWrap.classList.remove("wh-hero-pending");
+      window.dispatchEvent(new Event("wh:page-entered"));
       // 메뉴 이동 완료 후 1초 대기 뒤 새 페이지 히어로 영상 재생
       videoResumeTimer = setTimeout(() => {
         videoResumeTimer = null;
