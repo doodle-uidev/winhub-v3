@@ -250,33 +250,119 @@ function initInquiryForm() {
 
   if (!form) return;
 
+  const nameInput = document.getElementById("contact-name");
+  const companyInput = document.getElementById("contact-company");
+  const phoneInput = document.getElementById("contact-phone");
+  const emailInput = document.getElementById("contact-email");
+  const messageInput = document.getElementById("contact-message");
+  const dropdownTrigger = form.querySelector(".contact-dropdown__trigger");
+
+  const clearInvalid = (el) => {
+    if (el) el.classList.remove("is-invalid");
+  };
+
+  [nameInput, companyInput, phoneInput, emailInput, messageInput].forEach((input) => {
+    input?.addEventListener("input", () => {
+      clearInvalid(input);
+      if (statusEl?.classList.contains("is-error")) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+      }
+    });
+  });
+
+  typeSelect?.addEventListener("change", () => {
+    clearInvalid(dropdownTrigger);
+    if (statusEl?.classList.contains("is-error")) {
+      statusEl.textContent = "";
+      statusEl.classList.remove("is-error");
+    }
+  });
+
+  const validateForm = () => {
+    const fields = [nameInput, companyInput, phoneInput, emailInput, dropdownTrigger, messageInput];
+    fields.forEach(clearInvalid);
+
+    const nameVal = nameInput?.value.trim() || "";
+    const companyVal = companyInput?.value.trim() || "";
+    const phoneVal = phoneInput?.value.trim() || "";
+    const emailVal = emailInput?.value.trim() || "";
+    const typeVal = typeSelect?.value.trim() || "";
+    const messageVal = messageInput?.value.trim() || "";
+
+    const digitsCount = phoneVal.replace(/\D/g, "").length;
+    const phonePattern = /^[0-9+\-\s()]{8,20}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let invalidTarget = null;
+    let errorMsg = "";
+
+    if (!nameVal) {
+      invalidTarget = nameInput;
+      errorMsg = "성함을 입력해 주세요.";
+    } else if (!companyVal) {
+      invalidTarget = companyInput;
+      errorMsg = "회사명을 입력해 주세요.";
+    } else if (!phoneVal || !phonePattern.test(phoneVal) || digitsCount < 8) {
+      invalidTarget = phoneInput;
+      errorMsg = "올바른 연락처를 입력해 주세요. (숫자 8자리 이상)";
+    } else if (!emailVal || !emailPattern.test(emailVal)) {
+      invalidTarget = emailInput;
+      errorMsg = "올바른 이메일 주소를 입력해 주세요.";
+    } else if (!typeVal) {
+      invalidTarget = dropdownTrigger || typeSelect;
+      errorMsg = "문의 목적을 선택해 주세요.";
+    } else if (messageVal.length < 5) {
+      invalidTarget = messageInput;
+      errorMsg = "문의 내용을 5자 이상 입력해 주세요.";
+    }
+
+    if (invalidTarget) {
+      invalidTarget.classList.add("is-invalid");
+      invalidTarget.focus?.();
+      if (statusEl) {
+        statusEl.classList.add("is-error");
+        statusEl.textContent = errorMsg;
+      }
+      return false;
+    }
+
+    return true;
+  };
+
   if (window.emailjs && typeof window.emailjs.init === "function") {
-    window.emailjs.init(EMAILJS_PUBLIC_KEY);
+    window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!statusEl || !submitBtn) return;
 
+    if (!validateForm()) return;
+
     statusEl.classList.remove("is-error");
     statusEl.textContent = "문의 내용을 전송하고 있습니다...";
     submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
 
     try {
       if (window.emailjs && typeof window.emailjs.sendForm === "function") {
-        await window.emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
-        statusEl.textContent = "문의가 정상적으로 접수되었습니다. 담당자가 확인 후 빠르게 연락드리겠습니다.";
+        await window.emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        });
+        statusEl.textContent = "문의가 정상적으로 접수되었습니다. 담당자(torouso@winhub.co.kr)가 확인 후 빠르게 연락드리겠습니다.";
         form.reset();
         if (resetDropdown) resetDropdown();
       } else {
-        statusEl.textContent = "문의가 접수되었습니다. 빠른 상담이 필요하시면 sales@winhub.co.kr 로 연락해 주세요.";
+        statusEl.textContent = "문의가 접수되었습니다. 빠른 상담이 필요하시면 torouso@winhub.co.kr 로 연락해 주세요.";
       }
     } catch (err) {
-      console.error("EmailJS send error:", err);
+      console.error("EmailJS send error:", err?.status, err?.text || err);
       statusEl.classList.add("is-error");
-      statusEl.textContent = "전송 중 문제가 발생했습니다. Tel. 031-998-1815 또는 sales@winhub.co.kr 로 문의해 주세요.";
+      statusEl.textContent = "전송 중 문제가 발생했습니다. Tel. 031-998-1815 또는 torouso@winhub.co.kr 로 문의해 주세요.";
     } finally {
       submitBtn.disabled = false;
+      submitBtn.classList.remove("is-loading");
     }
   });
 }

@@ -44,20 +44,9 @@
 }
 
 /* 인덱스·About·Works 히어로와 동일한 스탠실 도트 오버레이 */
+/* 공통 오버레이 스타일은 base.css에서 통합 관리 */
 .contact-hero__overlay {
-  position: absolute;
-  inset: 0;
   z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
-    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
-  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
-  -webkit-mask-size: 5px 5px;
-  -webkit-mask-position: center;
-  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
-  mask-size: 5px 5px;
-  mask-position: center;
 }
 
 .contact-hero__bokeh {
@@ -630,6 +619,7 @@
 
 .contact-submit {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
@@ -641,7 +631,7 @@
   font-size: clamp(2.2rem, 2.2vw, 3.2rem);
   font-weight: 600;
   color: var(--color-white);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease, gap 0.3s ease;
 }
 
 .contact-submit:hover {
@@ -650,17 +640,99 @@
 }
 
 .contact-submit:disabled {
-  opacity: 0.7;
+  opacity: 0.92;
   cursor: wait;
+  transform: none;
+}
+
+.contact-submit__label {
+  line-height: 1;
+  transition: font-size 0.25s ease;
+}
+
+.contact-submit__dots {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: clamp(1.4rem, 1.8dvh, 2.2rem);
+  gap: 0;
+  transition: margin 0.3s cubic-bezier(0.22, 1, 0.36, 1), gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-submit__dot {
-  align-self: flex-start;
-  margin-top: clamp(1.4rem, 1.8dvh, 2.2rem);
+  display: block;
   width: 0.85rem;
   height: 0.85rem;
   border: 1.8px solid var(--color-white);
   border-radius: 50%;
+  flex-shrink: 0;
+  transition: width 0.28s ease, opacity 0.28s ease, transform 0.28s ease, border-width 0.28s ease;
+}
+
+.contact-submit__dot--2,
+.contact-submit__dot--3 {
+  width: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* 전송 중(로딩) 상태: 텍스트 아래로 3개 동그라미(100% / 70% / 40%) 정렬 */
+.contact-submit.is-loading {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-submit.is-loading .contact-submit__label {
+  font-size: clamp(1.8rem, 1.7vw, 2.3rem);
+}
+
+.contact-submit.is-loading .contact-submit__dots {
+  align-self: center;
+  margin-top: 0;
+  gap: 0.7rem;
+}
+
+.contact-submit.is-loading .contact-submit__dot--1 {
+  opacity: 1;
+  animation: contactDotLoading1 1.05s ease-in-out infinite;
+}
+
+.contact-submit.is-loading .contact-submit__dot--2 {
+  width: 0.85rem;
+  border-width: 1.8px;
+  opacity: 0.7;
+  animation: contactDotLoading2 1.05s ease-in-out 0.16s infinite;
+}
+
+.contact-submit.is-loading .contact-submit__dot--3 {
+  width: 0.85rem;
+  border-width: 1.8px;
+  opacity: 0.4;
+  animation: contactDotLoading3 1.05s ease-in-out 0.32s infinite;
+}
+
+@keyframes contactDotLoading1 {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+@keyframes contactDotLoading2 {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.84); }
+}
+
+@keyframes contactDotLoading3 {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.18; transform: scale(0.84); }
+}
+
+/* 폼 유효성 검증 오류 강조 */
+.contact-input.is-invalid,
+.contact-textarea.is-invalid,
+.contact-dropdown__trigger.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
 .contact-form__status {
@@ -1629,10 +1701,18 @@
     font-size: 2.4rem;
   }
 
-  .contact-submit__dot {
+  .contact-submit__dots {
     margin-top: 1.8rem;
+  }
+
+  .contact-submit__dot {
     width: 0.8rem;
     height: 0.8rem;
+  }
+
+  .contact-submit.is-loading .contact-submit__dot--2,
+  .contact-submit.is-loading .contact-submit__dot--3 {
+    width: 0.8rem;
   }
 
   .contact-process__head {

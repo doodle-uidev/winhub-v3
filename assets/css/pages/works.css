@@ -32,20 +32,7 @@
 }
 
 /* 인덱스·About 히어로와 동일한 스탠실 도트 오버레이 */
-.works-hero__overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
-    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
-  -webkit-mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
-  -webkit-mask-size: 5px 5px;
-  -webkit-mask-position: center;
-  mask-image: radial-gradient(circle, transparent 1.15px, #000 1.35px);
-  mask-size: 5px 5px;
-  mask-position: center;
-}
+/* 공통 오버레이 스타일은 base.css에서 통합 관리 */
 
 .works-hero__bokeh {
   position: absolute;

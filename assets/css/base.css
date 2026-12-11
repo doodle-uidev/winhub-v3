@@ -45,6 +45,30 @@
   --z-sticky: 20;
   --z-header: 100;
   --z-curtain: 200;
+
+  /* 전 페이지 공통 히어로 도트 오버레이 설정 */
+  --hero-overlay-bg:
+    linear-gradient(180deg, rgba(6, 11, 20, 0.72) 0%, rgba(6, 11, 20, 0.52) 48%, rgba(6, 11, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0.5) 60%, rgba(6, 11, 20, 0.42) 100%);
+  --hero-dot-mask: radial-gradient(circle, rgba(0, 0, 0, 0.7) 1.15px, #000 1.35px);
+  --hero-dot-size: 5px 5px;
+}
+
+/* 전 페이지 공통 히어로 스탠실 도트 오버레이 */
+.index-hero__overlay,
+.about-hero__overlay,
+.works-hero__overlay,
+.contact-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--hero-overlay-bg);
+  -webkit-mask-image: var(--hero-dot-mask);
+  -webkit-mask-size: var(--hero-dot-size);
+  -webkit-mask-position: center;
+  mask-image: var(--hero-dot-mask);
+  mask-size: var(--hero-dot-size);
+  mask-position: center;
 }
 
 /* 루트 폰트 기준 고정 (1rem = 10px) */

@@ -224,8 +224,9 @@
               </div>
               </div>
 
-              <form class="contact-form" id="contact-inquiry-form">
+              <form class="contact-form" id="contact-inquiry-form" novalidate>
                 <input type="hidden" id="contact-category" name="category" value="WEB/APP" />
+                <input type="hidden" name="to_email" value="torouso@winhub.co.kr" />
 
                 <div class="contact-form__row">
                   <div class="contact-field">
@@ -271,8 +272,12 @@
                 </div>
 
                 <button type="submit" class="contact-submit">
-                  <span>SEND</span>
-                  <span class="contact-submit__dot" aria-hidden="true"></span>
+                  <span class="contact-submit__label">SEND</span>
+                  <span class="contact-submit__dots" aria-hidden="true">
+                    <span class="contact-submit__dot contact-submit__dot--1"></span>
+                    <span class="contact-submit__dot contact-submit__dot--2"></span>
+                    <span class="contact-submit__dot contact-submit__dot--3"></span>
+                  </span>
                 </button>
 
                 <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
