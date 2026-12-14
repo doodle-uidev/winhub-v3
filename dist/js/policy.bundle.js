@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkwinhub_renewal=self.webpackChunkwinhub_renewal||[]).push([[477],{768(e,n,t){var a=t(396);const d=()=>{(0,a.$)()};"loading"===document.readyState?document.addEventListener("DOMContentLoaded",d):d()}},e=>{e.O(0,[96],()=>e(768)),e.O()}]);

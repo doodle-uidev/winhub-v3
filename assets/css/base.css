@@ -6,7 +6,7 @@
   --color-primary-hover: #1545b5;
   --color-accent: #FFAF01;
   /* --color-accent: #f5b400; */
-  --color-accent-hover: #e0a400;
+  --color-accent-hover: #e89c00;
   --color-mint: #a7d8de;
 
   /* 뉴트럴 컬러 */
@@ -69,6 +69,130 @@
   mask-image: var(--hero-dot-mask);
   mask-size: var(--hero-dot-size);
   mask-position: center;
+  opacity: 0.7;
+}
+
+/* 전 페이지 공통 히어로 & CTA 버튼: 배경색·부드러운 Y축 리프트·그림자 트랜지션 + 글자 순차 세로 플립 + 아이콘/도트 탄성 점프 */
+.btn,
+.about-hero__btn,
+.works-hero__btn,
+.contact-hero__btn,
+.index-cta__btn,
+.works-cta__btn {
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    background-color 0.36s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover,
+.btn:focus-visible,
+.about-hero__btn:hover,
+.about-hero__btn:focus-visible,
+.works-hero__btn:hover,
+.works-hero__btn:focus-visible,
+.contact-hero__btn:hover,
+.contact-hero__btn:focus-visible,
+.index-cta__btn:hover,
+.index-cta__btn:focus-visible,
+.works-cta__btn:hover,
+.works-cta__btn:focus-visible {
+  transform: translateY(-0.55rem);
+  box-shadow: 0 0.8rem 1.4rem rgba(0, 0, 0, 0.16);
+}
+
+.wh-btn-flip {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.wh-btn-flip__char {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.wh-btn-flip__char.is-space {
+  width: 0.28em;
+}
+
+.wh-btn-flip__track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--btn-char-idx, 0) * 28ms);
+  will-change: transform;
+}
+
+.wh-btn-flip__track span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2;
+}
+
+.btn:hover .wh-btn-flip__track,
+.btn:focus-visible .wh-btn-flip__track,
+.about-hero__btn:hover .wh-btn-flip__track,
+.about-hero__btn:focus-visible .wh-btn-flip__track,
+.works-hero__btn:hover .wh-btn-flip__track,
+.works-hero__btn:focus-visible .wh-btn-flip__track,
+.contact-hero__btn:hover .wh-btn-flip__track,
+.contact-hero__btn:focus-visible .wh-btn-flip__track,
+.index-cta__btn:hover .wh-btn-flip__track,
+.index-cta__btn:focus-visible .wh-btn-flip__track,
+.works-cta__btn:hover .wh-btn-flip__track,
+.works-cta__btn:focus-visible .wh-btn-flip__track {
+  transform: translate3d(0, -50%, 0);
+}
+
+.btn img,
+.about-hero__btn img,
+.works-hero__btn img,
+.contact-hero__btn img,
+.index-cta__btn-dot,
+.works-cta__btn-dot {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.btn:hover img,
+.btn:focus-visible img,
+.about-hero__btn:hover img,
+.about-hero__btn:focus-visible img,
+.works-hero__btn:hover img,
+.works-hero__btn:focus-visible img,
+.contact-hero__btn:hover img,
+.contact-hero__btn:focus-visible img,
+.index-cta__btn:hover .index-cta__btn-dot,
+.index-cta__btn:focus-visible .index-cta__btn-dot,
+.works-cta__btn:hover .works-cta__btn-dot,
+.works-cta__btn:focus-visible .works-cta__btn-dot {
+  animation: whBtnIconElasticJump 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--btn-icon-delay, 160ms) both;
+}
+
+@keyframes whBtnIconElasticJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  28% {
+    transform: translateY(-0.55rem) scale(1.06, 0.96);
+  }
+  52% {
+    transform: translateY(0.18rem) scale(0.96, 1.04);
+  }
+  72% {
+    transform: translateY(-0.14rem) scale(1.02, 0.99);
+  }
+  88% {
+    transform: translateY(0.04rem) scale(1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* 루트 폰트 기준 고정 (1rem = 10px) */

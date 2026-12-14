@@ -28,8 +28,8 @@ function applyWorksFilter(filter) {
   });
 }
 
-function updateWorksTabCounts(items) {
-  const tabs = document.querySelectorAll(".works-tab");
+function updateWorksTabCounts(items, root = document) {
+  const tabs = root.querySelectorAll(".works-tab");
   tabs.forEach((tab) => {
     const filter = tab.dataset.filter || "all";
     const labelEl = tab.querySelector("span");
@@ -46,8 +46,8 @@ function updateWorksTabCounts(items) {
   });
 }
 
-function renderWorksGrid(items) {
-  const gridEl = document.querySelector(".works-grid");
+function renderWorksGrid(items, root = document) {
+  const gridEl = root.querySelector(".works-grid");
   if (!gridEl || !Array.isArray(items) || !items.length) return;
 
   gridEl.innerHTML = items
@@ -84,22 +84,56 @@ function renderWorksGrid(items) {
     })
     .join("");
 
-  updateWorksTabCounts(items);
-  const activeTab = document.querySelector(".works-tab.is-active");
-  applyWorksFilter(activeTab?.dataset.filter || "all");
-  initScrollReveal();
+  updateWorksTabCounts(items, root);
+  if (root === document) {
+    const activeTab = document.querySelector(".works-tab.is-active");
+    applyWorksFilter(activeTab?.dataset.filter || "all");
+    initScrollReveal();
+  }
+}
+
+async function fetchWorksManifest(manifestPath = "/content/works-manifest.json") {
+  const res = await fetch(`${manifestPath}?t=${Date.now()}`, { cache: "no-cache" });
+  if (!res.ok) return null;
+  const items = await res.json();
+  return Array.isArray(items) && items.length ? items : null;
+}
+
+/* 커튼 슬라이드 진입 전 nextWrap에 Works 목록을 미리 렌더링해 전환 후 2차 로딩 방지 */
+export async function prehydrateWorks(rootEl) {
+  if (!rootEl) return;
+  try {
+    const items = await fetchWorksManifest("/content/works-manifest.json");
+    if (items) {
+      renderWorksGrid(items, rootEl);
+      const showcase = rootEl.querySelector(".works-showcase");
+      if (showcase) showcase.dataset.prehydrated = "1";
+    }
+  } catch (err) {
+    console.warn("Works prehydrate skipped:", err);
+  }
 }
 
 async function initWorksCms() {
-  try {
-    const res = await fetch(`../content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
-    if (!res.ok) return;
-    const items = await res.json();
-    if (Array.isArray(items) && items.length) {
-      renderWorksGrid(items);
+  const showcase = document.querySelector(".works-showcase");
+  if (showcase?.dataset.prehydrated === "1") {
+    delete showcase.dataset.prehydrated;
+    return;
+  }
+
+  const run = async () => {
+    try {
+      const items = await fetchWorksManifest("/content/works-manifest.json");
+      if (items) renderWorksGrid(items, document);
+    } catch (err) {
+      console.warn("Works manifest load skipped:", err);
     }
-  } catch (err) {
-    console.warn("Works manifest load skipped:", err);
+  };
+
+  if (window.whLoader?.track) {
+    await window.whLoader.track(run, 200);
+  } else {
+    await run();
   }
 }
 

@@ -34,6 +34,78 @@
   <link rel="stylesheet" href="/assets/css/components/header.css" />
   <link rel="stylesheet" href="/assets/css/components/footer.css" />
   <link rel="stylesheet" href="/assets/css/components/back-to-top.css" />
+  
+  <!-- 전 페이지 공통 초기·지연 로딩 시스템 (200ms 이상 소요 시에만 노출) -->
+  <style>
+    .wh-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(11,15,23,.56);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+    .wh-loader.is-active{opacity:1;visibility:visible;pointer-events:auto}
+    .wh-loader__bar{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#1a56db 0%,#FFAF01 55%,#1a56db 100%);background-size:200% 100%;animation:whLoaderBarSlide 1.1s linear infinite}
+    .wh-loader__pill{position:relative;transform:scale(.94);display:inline-flex;flex-direction:column;align-items:center;gap:12px;padding:22px 34px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(21,21,21,.94);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+    .wh-loader.is-active .wh-loader__pill{transform:scale(1)}
+    .wh-loader__dots{display:inline-flex;align-items:center;gap:8px}
+    .wh-loader__dot{width:10px;height:10px;border-radius:50%;background:#FFAF01}
+    .wh-loader__dot--1{animation:whLoaderDot1 1s ease-in-out infinite}
+    .wh-loader__dot--2{opacity:.7;animation:whLoaderDot2 1s ease-in-out .15s infinite}
+    .wh-loader__dot--3{opacity:.4;animation:whLoaderDot3 1s ease-in-out .3s infinite}
+    .wh-loader__text{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.94)}
+    @keyframes whLoaderBarSlide{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    @keyframes whLoaderDot1{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+    @keyframes whLoaderDot2{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:.25;transform:scale(.8)}}
+    @keyframes whLoaderDot3{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.15;transform:scale(.8)}}
+  </style>
+  <script>
+    (function () {
+      if (window.whLoader) return;
+      var el = null, pending = 0, showTimer = null, hideTimer = null, shownAt = 0;
+      function ensureEl() {
+        if (el) return el;
+        el = document.querySelector(".wh-loader");
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "wh-loader";
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          el.setAttribute("aria-label", "페이지 로딩 중");
+          el.innerHTML = '<div class="wh-loader__bar" aria-hidden="true"></div><div class="wh-loader__pill" aria-hidden="true"><span class="wh-loader__dots"><span class="wh-loader__dot wh-loader__dot--1"></span><span class="wh-loader__dot wh-loader__dot--2"></span><span class="wh-loader__dot wh-loader__dot--3"></span></span><span class="wh-loader__text">LOADING</span></div>';
+          (document.body || document.documentElement).appendChild(el);
+        }
+        return el;
+      }
+      function show(delayMs) {
+        var d = typeof delayMs === "number" ? delayMs : 200;
+        pending += 1;
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        if ((el && el.classList.contains("is-active")) || showTimer) return;
+        showTimer = setTimeout(function () {
+          showTimer = null;
+          if (pending > 0) {
+            shownAt = performance.now();
+            ensureEl().classList.add("is-active");
+          }
+        }, d);
+      }
+      function hide() {
+        pending = Math.max(0, pending - 1);
+        if (pending > 0) return;
+        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+        if (!el || !el.classList.contains("is-active")) return;
+        var rem = Math.max(0, 220 - (performance.now() - shownAt));
+        hideTimer = setTimeout(function () {
+          hideTimer = null;
+          if (pending === 0 && el) el.classList.remove("is-active");
+        }, rem);
+      }
+      function track(p, delayMs) {
+        show(delayMs);
+        return Promise.resolve(typeof p === "function" ? p() : p).finally(hide);
+      }
+      window.whLoader = { show: show, hide: hide, track: track };
+      if (document.readyState !== "complete") {
+        show(200);
+        window.addEventListener("load", hide, { once: true });
+      }
+    })();
+  </script>
   <!-- @component:head:end -->
     <title>WINHUB | Enterprise Digital Architecture</title>
     <meta
@@ -182,7 +254,7 @@
               </p>
 
               <div class="index-hero__actions" data-hero-anim="4">
-                <a href="#none" data-disabled-link="/pages/contact.html" class="btn btn--white" aria-disabled="true">문의</a>
+                <a href="/pages/contact.html" class="btn btn--white"><span>문의</span></a>
                 <a href="#none" data-disabled-link="#none" class="btn btn--accent" aria-disabled="true">
                   <span>회사 소개서</span>
                   <img src="/assets/icons/common/ic-download.svg" alt="" class="btn__icon" />
@@ -653,7 +725,7 @@
               단순한 시스템 구축을 넘어,<br />
               <span class="text-accent">성공적인 디지털 전환</span>을 지금 시작하십시오.
             </h2>
-            <a href="#none" data-disabled-link="/pages/contact.html" class="index-cta__btn" aria-disabled="true">
+            <a href="/pages/contact.html" class="index-cta__btn">
               <span>프로젝트 문의하기</span>
               <span class="index-cta__btn-dot" aria-hidden="true"></span>
             </a>
@@ -669,8 +741,7 @@
         <div class="container wh-footer__inner">
           <div class="wh-footer__top">
             <div class="wh-footer__brand">
-              <!-- 임시 링크 비활성화: href="/index.html" -->
-              <a href="#none" data-disabled-link="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈" aria-disabled="true">
+              <a href="/index.html" class="wh-footer__logo" aria-label="WINHUB 홈">
                 <img src="/assets/images/common/winhub_v3_logo_black.svg" alt="WINHUB" class="wh-footer__logo-img" />
               </a>
             </div>
@@ -693,10 +764,9 @@
                   <span class="wh-footer__badge-text">QUICK LINK</span>
                 </div>
                 <ul class="wh-footer__list">
-                  <!-- 임시 링크 비활성화: /pages/about.html, /pages/works.html, /pages/contact.html -->
-                  <li><a href="#none" data-disabled-link="/pages/about.html" class="wh-footer__link" aria-disabled="true">About Us</a></li>
-                  <li><a href="#none" data-disabled-link="/pages/works.html" class="wh-footer__link" aria-disabled="true">Works</a></li>
-                  <li><a href="#none" data-disabled-link="/pages/contact.html" class="wh-footer__link" aria-disabled="true">Contact Us</a></li>
+                  <li><a href="/pages/about.html" class="wh-footer__link">About Us</a></li>
+                  <li><a href="/pages/works.html" class="wh-footer__link">Works</a></li>
+                  <li><a href="/pages/contact.html" class="wh-footer__link">Contact Us</a></li>
                 </ul>
               </div>
       
@@ -717,10 +787,9 @@
                   <span class="wh-footer__badge-text">LEGAL</span>
                 </div>
                 <ul class="wh-footer__list">
-                  <!-- 임시 링크 비활성화: /pages/policy-terms.html, /pages/policy-privacy.html, /pages/policy-email.html -->
-                  <li><a href="#none" data-disabled-link="/pages/policy-terms.html" class="wh-footer__link" aria-disabled="true">이용약관</a></li>
-                  <li><a href="#none" data-disabled-link="/pages/policy-privacy.html" class="wh-footer__link" aria-disabled="true">개인정보취급방침</a></li>
-                  <li><a href="#none" data-disabled-link="/pages/policy-email.html" class="wh-footer__link" aria-disabled="true">이메일주소무단수집거부</a></li>
+                  <li><a href="/pages/policy-terms.html" class="wh-footer__link">이용약관</a></li>
+                  <li><a href="/pages/policy-privacy.html" class="wh-footer__link">개인정보취급방침</a></li>
+                  <li><a href="/pages/policy-email.html" class="wh-footer__link">이메일주소무단수집거부</a></li>
                 </ul>
               </div>
       

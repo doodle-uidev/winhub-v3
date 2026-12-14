@@ -122,7 +122,6 @@
   border-radius: var(--radius-sm);
   font-size: 2.2rem;
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .about-hero__btn-icon {
@@ -133,17 +132,15 @@
   transition: transform 0.2s ease;
 }
 
-.about-hero__btn--accent:hover .about-hero__btn-icon {
-  transform: translateY(2px);
-}
-
-.about-hero__btn:hover {
-  transform: translateY(-2px);
-}
+/* hover 효과는 base.css에서 통합 관리 */
 
 .about-hero__btn--white {
   background-color: var(--color-white);
   color: var(--color-dark);
+}
+
+.about-hero__btn--white:hover {
+  background-color: #ebebeb;
 }
 
 .about-hero__btn--accent {

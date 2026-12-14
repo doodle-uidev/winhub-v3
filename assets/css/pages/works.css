@@ -135,12 +135,9 @@
   border-radius: var(--radius-sm);
   font-size: 2.2rem;
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.works-hero__btn:hover {
-  transform: translateY(-0.2rem);
-}
+/* hover 효과는 base.css에서 통합 관리 */
 
 .works-hero__btn--white {
   background-color: var(--color-white);
@@ -148,7 +145,7 @@
 }
 
 .works-hero__btn--white:hover {
-  background-color: #f3f4f6;
+  background-color: #ebebeb;
 }
 
 .works-hero__btn--accent {
@@ -165,11 +162,6 @@
   height: 2.2rem;
   display: block;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-.works-hero__btn--accent:hover .works-hero__btn-icon {
-  transform: translateY(0.2rem);
 }
 
 .works-hero__scroll {
@@ -211,6 +203,7 @@
     opacity: 0;
     transform: translate3d(-50%, 1.2rem, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(-50%, 0, 0);
@@ -222,6 +215,7 @@
     opacity: 0;
     transform: translateY(2.4rem);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -229,9 +223,12 @@
 }
 
 @keyframes worksScrollBounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(0.5rem);
   }
@@ -294,7 +291,7 @@
   padding: 1.4rem 1.8rem;
   border-radius: 0.6rem;
   font-family: var(--font-mono);
-  font-size: clamp(1.8rem, 2vw, 2.8rem);
+  font-size: clamp(1.8rem, 2vw, 2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -354,7 +351,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 41.2rem;
+  min-height: 45rem;
   border-radius: 0;
   background-color: var(--color-white);
   border-right: 1px solid #d4d4d4;
@@ -394,8 +391,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 21rem;
-  padding: 1.8rem 2.4rem 0;
+  height: 26rem;
+  padding: 3rem 2.4rem;
   background-color: transparent;
   overflow: hidden;
 }
@@ -415,8 +412,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.8rem 2.4rem 1.4rem;
+  justify-content: flex-start;
+  padding: 0 2.4rem 1.8rem;
 }
 
 .work-card__meta {
@@ -454,6 +451,12 @@
   letter-spacing: -0.02em;
   color: var(--color-dark-surface);
   word-break: keep-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: calc(1.2em * 2);
 }
 
 .work-card__desc {
@@ -463,6 +466,12 @@
   letter-spacing: -0.02em;
   color: #595959;
   word-break: keep-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: calc(1.6em * 2);
 }
 
 .work-card__footer {
@@ -762,12 +771,10 @@
 .works-cta__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 11, 20, 0.72) 0%,
-    rgba(6, 11, 20, 0.56) 50%,
-    rgba(6, 11, 20, 0.84) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(6, 11, 20, 0.72) 0%,
+      rgba(6, 11, 20, 0.56) 50%,
+      rgba(6, 11, 20, 0.84) 100%);
 }
 
 .works-cta__inner {
@@ -815,12 +822,13 @@
   font-weight: 600;
   color: var(--color-white);
   box-shadow: 0 1.4rem 3.2rem rgba(0, 0, 0, 0.28);
-  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  transition: opacity 0.55s ease, background-color 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .works-cta__btn:hover {
-  transform: translateY(-0.3rem);
+  transform: translateY(-0.55rem);
   background-color: var(--color-primary);
+  box-shadow: 0 0.8rem 1.4rem rgba(0, 0, 0, 0.16);
 }
 
 .works-cta__btn-dot {
@@ -844,6 +852,17 @@
 .works-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.works-cta__btn.works-reveal {
+  transition: opacity 0.55s ease, background-color 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.works-cta__btn.works-reveal.is-visible:hover {
+  transform: translateY(-0.55rem);
+  background-color: var(--color-primary);
+  box-shadow: 0 0.8rem 1.4rem rgba(0, 0, 0, 0.16);
+  transition-delay: 0s;
 }
 
 /* --------------------------------------------------------------------------
@@ -875,10 +894,21 @@
     border-radius: var(--radius-md);
   }
 
-  .workflow-step--1 { background-color: #1f7a1f; }
-  .workflow-step--2 { background-color: #196919; }
-  .workflow-step--3 { background-color: #145714; }
-  .workflow-step--4 { background-color: #0e450e; }
+  .workflow-step--1 {
+    background-color: #1f7a1f;
+  }
+
+  .workflow-step--2 {
+    background-color: #196919;
+  }
+
+  .workflow-step--3 {
+    background-color: #145714;
+  }
+
+  .workflow-step--4 {
+    background-color: #0e450e;
+  }
 
   .workflow-capabilities {
     grid-template-columns: 1fr;

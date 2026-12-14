@@ -198,7 +198,7 @@ async function loadAndHydrateDetail(root, targetHref, docRef) {
   let orderList = DEFAULT_PROJECT_ORDER;
 
   try {
-    const manifestRes = await fetch(`../content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
+    const manifestRes = await fetch(`/content/works-manifest.json?t=${Date.now()}`, { cache: "no-cache" });
     if (manifestRes.ok) {
       const manifest = await manifestRes.json();
       if (Array.isArray(manifest) && manifest.length) {
@@ -256,7 +256,11 @@ export async function initWorksDetailPage() {
     return;
   }
 
-  await loadAndHydrateDetail(document, window.location.href, document);
+  if (window.whLoader?.track) {
+    await window.whLoader.track(() => loadAndHydrateDetail(document, window.location.href, document), 200);
+  } else {
+    await loadAndHydrateDetail(document, window.location.href, document);
+  }
 }
 
 const bootWorksDetail = () => {
