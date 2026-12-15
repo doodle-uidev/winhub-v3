@@ -4,7 +4,8 @@
   "description": "WINHUB Enterprise Digital Architecture & Modern Portfolio Showcase",
   "scripts": {
     "dev": "webpack --mode development --watch",
-    "build": "webpack --mode production",
+    "manifest": "node scripts/build-works-manifest.js",
+    "build": "node scripts/build-works-manifest.js && webpack --mode production",
     "cms": "npx decap-server",
     "sync": "node scripts/sync-components.js",
     "sync:watch": "node scripts/sync-components.js --watch"

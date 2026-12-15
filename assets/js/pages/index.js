@@ -522,8 +522,11 @@ async function renderRecentWorks(root = document) {
   const manifest = await res.json();
   if (!Array.isArray(manifest) || !manifest.length) return false;
 
-  const visibleItems = manifest.filter((item) => item.mainVisible !== false);
-  const items = (visibleItems.length ? visibleItems : manifest).slice(0, 3);
+  const featuredItems = manifest
+    .filter((item) => item.featuredOnHome === true)
+    .sort((a, b) => (a.homeOrder ?? 999) - (b.homeOrder ?? 999));
+  const fallbackItems = manifest.filter((item) => item.mainVisible !== false);
+  const items = (featuredItems.length ? featuredItems : fallbackItems).slice(0, 3);
 
   grid.innerHTML = items
     .map((item) => {

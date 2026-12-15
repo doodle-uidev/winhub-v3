@@ -1,0 +1,35 @@
+name: Sync works manifest
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "content/works/*.json"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate works-manifest.json
+        run: node scripts/build-works-manifest.js
+
+      - name: Commit updated manifest if changed
+        run: |
+          if [ -n "$(git status --porcelain content/works-manifest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/works-manifest.json
+            git commit -m "chore: sync works-manifest.json"
+            git push
+          fi

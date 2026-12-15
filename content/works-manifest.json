@@ -53,8 +53,8 @@
     ],
     "date": "2024.05",
     "thumbnail": "../assets/images/works/lx-hausys-thumb.webp",
-    "featuredOnHome": true,
-    "homeOrder": 4,
+    "featuredOnHome": false,
+    "homeOrder": null,
     "homeDesc": "API Gateway 및 Kafka 기반 실시간 데이터 파이프라인 엔터프라이즈 현대화"
   }
 ]

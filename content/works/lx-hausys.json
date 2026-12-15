@@ -1,7 +1,7 @@
 {
   "id": "lx-hausys",
   "featuredOnHome": false,
-  "homeOrder": 3,
+  "homeOrder": null,
   "homeDesc": "API Gateway 및 Kafka 기반 실시간 데이터 파이프라인 엔터프라이즈 현대화",
   "title": "LX하우시스 인테리어 IT 개선 프로젝트",
   "subtitle": "API Gateway 기반 RESTful 아키텍처 및 Kafka 실시간 데이터 파이프라인 현대화",
