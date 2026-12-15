@@ -76,14 +76,68 @@ function initInquiryForm() {
       }
     };
 
+    const navWrap = document.querySelector(".contact-chips-nav");
+    const navTrack = navWrap?.querySelector(".contact-chips-nav__track");
+    const navThumb = navWrap?.querySelector(".contact-chips-nav__thumb");
+
+    const syncChipsNav = () => {
+      if (!navWrap || !navTrack || !navThumb) return;
+      const maxScroll = chipsWrap.scrollWidth - chipsWrap.clientWidth;
+      if (maxScroll <= 2) {
+        navWrap.classList.add("is-hidden");
+        return;
+      }
+      navWrap.classList.remove("is-hidden");
+      const trackW = navTrack.clientWidth;
+      const ratio = chipsWrap.clientWidth / chipsWrap.scrollWidth;
+      const thumbW = Math.max(14, Math.min(Math.round(trackW * 0.55), Math.round(trackW * ratio)));
+      const maxTravel = Math.max(0, trackW - thumbW);
+      const progress = Math.max(0, Math.min(1, chipsWrap.scrollLeft / maxScroll));
+      navThumb.style.width = `${thumbW}px`;
+      navThumb.style.transform = `translate3d(${(maxTravel * progress).toFixed(2)}px, 0, 0)`;
+    };
+
     const initialActive = chipsWrap.querySelector(".contact-chip.is-active") || chips[0];
     moveIndicator(initialActive, false);
+    syncChipsNav();
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         const current = chipsWrap.querySelector(".contact-chip.is-active");
         if (current) moveIndicator(current, false);
+        syncChipsNav();
       });
+    }
+
+    chipsWrap.addEventListener("scroll", syncChipsNav, { passive: true });
+
+    if (navTrack && navThumb) {
+      const scrollToTrackClientX = (clientX) => {
+        const maxScroll = chipsWrap.scrollWidth - chipsWrap.clientWidth;
+        if (maxScroll <= 0) return;
+        const rect = navTrack.getBoundingClientRect();
+        const thumbW = navThumb.offsetWidth || 20;
+        const maxTravel = Math.max(1, rect.width - thumbW);
+        const rawX = clientX - rect.left - thumbW / 2;
+        const ratio = Math.max(0, Math.min(1, rawX / maxTravel));
+        chipsWrap.scrollLeft = ratio * maxScroll;
+      };
+
+      let draggingNav = false;
+      navTrack.addEventListener("pointerdown", (e) => {
+        draggingNav = true;
+        navTrack.setPointerCapture?.(e.pointerId);
+        scrollToTrackClientX(e.clientX);
+      });
+      navTrack.addEventListener("pointermove", (e) => {
+        if (!draggingNav) return;
+        scrollToTrackClientX(e.clientX);
+      });
+      const stopDrag = () => {
+        draggingNav = false;
+      };
+      navTrack.addEventListener("pointerup", stopDrag);
+      navTrack.addEventListener("pointercancel", stopDrag);
     }
 
     window.addEventListener(
@@ -91,6 +145,7 @@ function initInquiryForm() {
       () => {
         const current = chipsWrap.querySelector(".contact-chip.is-active");
         if (current) moveIndicator(current, false);
+        syncChipsNav();
       },
       { passive: true }
     );
@@ -101,6 +156,9 @@ function initInquiryForm() {
         chip.classList.add("is-active");
         if (categoryInput) {
           categoryInput.value = chip.dataset.category || "";
+        }
+        if (chipsWrap.scrollWidth > chipsWrap.clientWidth) {
+          chip.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
         }
         window.requestAnimationFrame(() => moveIndicator(chip, true));
       });

@@ -726,19 +726,158 @@
 .cap-card--api .cap-card__art {
   position: absolute;
   right: 1.8rem;
-  bottom: 1.2rem;
-  width: clamp(15rem, 21dvh, 21rem);
+  bottom: 0;
+  width: clamp(19rem, 26dvh, 28rem);
   height: auto;
   pointer-events: none;
 }
 
 .cap-card--monitor .cap-card__art {
   position: absolute;
-  right: 1.2rem;
+  right: 0;
   bottom: 0;
-  width: clamp(12.5rem, 17.5dvh, 17rem);
+  width: min(100%, clamp(28rem, 38dvh, 42rem));
   height: auto;
   pointer-events: none;
+}
+
+/* 기술 역량 카드 섹션 진입 시 루프 SVG 애니메이션 */
+.cap-card.is-visible .cap-anim-gear-lg {
+  animation: capSpinCw 14s linear infinite;
+}
+
+.cap-card.is-visible .cap-anim-gear-sm {
+  animation: capSpinCcw 9s linear infinite;
+}
+
+.cap-card.is-visible .cap-anim-gear-api {
+  animation: capSpinCw 16s linear infinite;
+}
+
+.cap-card.is-visible .cap-anim-flow {
+  animation: capFlowDash 2s linear infinite;
+}
+
+.cap-card.is-visible .cap-anim-flow-loop {
+  animation: capFlowDash 2.2s linear infinite;
+}
+
+.cap-card.is-visible .cap-anim-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: capNodePulse 2.4s ease-in-out infinite;
+}
+
+.cap-card.is-visible .cap-anim-ring {
+  animation: capFloatGentle 5.5s ease-in-out infinite;
+}
+
+.cap-card.is-visible .cap-anim-circle {
+  animation: capFloatGentle 6.5s ease-in-out 0.6s infinite reverse;
+}
+
+.cap-card.is-visible .cap-anim-float-slow {
+  animation: capFloatGentle 4.8s ease-in-out infinite;
+}
+
+.cap-card.is-visible .cap-anim-float-folder {
+  animation: capFloatGentle 4.2s ease-in-out 0.4s infinite;
+}
+
+.cap-card.is-visible .cap-anim-key {
+  animation: capKeyNudge 3.2s ease-in-out infinite;
+}
+
+.cap-card.is-visible .cap-anim-ecg {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: capEcgPulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes capSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes capSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes capFlowDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes capNodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes capFloatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes capKeyNudge {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  45% {
+    transform: translateX(5px) rotate(-4deg);
+  }
+  70% {
+    transform: translateX(2px) rotate(2deg);
+  }
+}
+
+@keyframes capEcgPulse {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-card.is-visible [class*="cap-anim-"] {
+    animation: none !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1049,11 +1188,12 @@
   }
 
   .cap-card--api .cap-card__art {
-    width: 16rem;
+    width: 21rem;
   }
 
   .cap-card--monitor .cap-card__art {
-    width: 13.5rem;
+    width: 100%;
+    max-width: 36rem;
   }
 
   .works-cta {
