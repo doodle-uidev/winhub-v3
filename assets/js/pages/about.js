@@ -474,29 +474,15 @@ function initSectionReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+/* 히어로 영상 1회 재생 후 마지막 프레임에서 정지 */
 function initHeroVideoLoop() {
   const video = document.querySelector(".about-hero__bg-video");
   if (!video) return;
 
-  const LOOP_START = 7;
   video.loop = false;
-
-  const loopToSegment = () => {
-    if (!video.duration || video.duration <= LOOP_START) return;
-    video.currentTime = LOOP_START;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {});
-    }
-  };
-
-  video.addEventListener("timeupdate", () => {
-    if (video.duration && video.currentTime >= video.duration - 0.04) {
-      loopToSegment();
-    }
+  video.addEventListener("ended", () => {
+    video.pause();
   });
-
-  video.addEventListener("ended", loopToSegment);
 }
 
 function initHeroBokeh() {

@@ -82,6 +82,9 @@ function getGlobalLoader() {
 }
 
 export function initHeaderGnb() {
+  if (document.body.dataset.whGnbInit === "1") return;
+  document.body.dataset.whGnbInit = "1";
+
   const header = document.querySelector(".site-header");
   const menuBtn = document.querySelector(".site-header__menu-btn");
   const curtain = document.getElementById("gnb-curtain");
@@ -128,7 +131,7 @@ export function initHeaderGnb() {
 
   const getPageLabel = (pathname) => {
     const p = pathname.toLowerCase();
-    if (p.includes("about")) return "About us";
+    if (p.includes("about")) return "About Us";
     if (p.includes("works")) return "Works";
     if (p.includes("contact")) return "Contact Us";
     return "Home";

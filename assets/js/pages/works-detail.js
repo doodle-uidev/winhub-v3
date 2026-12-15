@@ -213,7 +213,7 @@ async function loadAndHydrateDetail(root, targetHref, docRef) {
   updatePrevNextLinks(currentId, orderList, root);
 
   try {
-    const res = await fetch(`../content/works/${encodeURIComponent(currentId)}.json?t=${Date.now()}`, {
+    const res = await fetch(`/content/works/${encodeURIComponent(currentId)}.json?t=${Date.now()}`, {
       cache: "no-cache",
     });
     if (res.ok) {

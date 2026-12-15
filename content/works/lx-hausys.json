@@ -1,6 +1,6 @@
 {
   "typeTag": "ENTERPRISE INTEGRATION & CLOUD",
-  "thumbnail": "../assets/images/works/04.lxhausys_thumb.png",
+  "thumbnail": "../assets/images/works/lx-hausys-thumb.webp",
   "featuredOnHome": true,
   "experienceTitle": "API Gateway 기반 엔터프라이즈 통합 및 현대화",
   "date": "2024.05",
@@ -40,5 +40,5 @@
     "web",
     "solution"
   ],
-  "screenshotImg": "../assets/images/works/04.lxhausys.png"
+  "screenshotImg": "../assets/images/works/lx-hausys-showcase.webp"
 }

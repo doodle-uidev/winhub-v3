@@ -1,6 +1,6 @@
 {
   "typeTag": "POS SYSTEM ADVANCEMENT",
-  "thumbnail": "../assets/images/works/02.abc_thumb.png",
+  "thumbnail": "../assets/images/works/abc-mart-pos-thumb.webp",
   "featuredOnHome": true,
   "experienceTitle": "C# One-Source 기반 멀티 디바이스 통합 고성능 결제 인프라",
   "date": "2025.12",
@@ -41,5 +41,5 @@
     "solution",
     "app"
   ],
-  "screenshotImg": "../assets/images/works/02.abc.png"
+  "screenshotImg": "../assets/images/works/abc-mart-pos-showcase.webp"
 }

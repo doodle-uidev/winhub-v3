@@ -1,6 +1,6 @@
 {
   "typeTag": "MOBILE PAYMENT & STORE SERVER   ",
-  "thumbnail": "../assets/images/works/01.ak_thumb.png",
+  "thumbnail": "../assets/images/works/ak-pos-thumb.webp",
   "featuredOnHome": true,
   "experienceTitle": "Kotlin 네이티브 기반 고성능 모바일 결제 플랫폼",
   "date": "2026.05",
@@ -41,5 +41,5 @@
     "solution",
     "pos"
   ],
-  "screenshotImg": "../assets/images/works/01.ak.png"
+  "screenshotImg": "../assets/images/works/ak-pos-showcase.webp"
 }

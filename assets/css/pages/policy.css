@@ -7,6 +7,7 @@
   background-color: #212a3c;
   color: var(--color-white);
   padding-top: clamp(13rem, 15vh, 17rem);
+  overflow-x: clip;
 }
 
 .wh-policy-hero__inner {
@@ -23,29 +24,29 @@
   padding-bottom: clamp(5rem, 7vh, 8.4rem);
 }
 
-/* 뒤로가기 원형 버튼 */
+/* 뒤로가기 원형 버튼 — works-detail과 동일한 투명 기본 상태 + 대형 화살표 */
 .wh-policy-back-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 5.6rem;
-  height: 5.6rem;
+  width: 7.2rem;
+  height: 7.2rem;
   border-radius: 50%;
-  background-color: var(--color-primary);
+  background-color: transparent;
   color: var(--color-white);
   flex-shrink: 0;
   transition: background-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wh-policy-back-btn svg {
-  width: 2rem;
-  height: 2rem;
+  width: 5.5rem;
+  height: 5.5rem;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wh-policy-back-btn:hover,
 .wh-policy-back-btn:focus-visible {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary);
   transform: scale(1.04);
 }
 
@@ -64,11 +65,11 @@
 }
 
 .wh-policy-hero-meta {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.2rem 2.4rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-block: 2.2rem;
   font-family: var(--font-mono);
   font-size: 1.5rem;
@@ -77,6 +78,18 @@
   color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.wh-policy-hero-meta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background-color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
 }
 
 .wh-policy-hero-meta__center {
@@ -330,13 +343,13 @@
   }
 
   .wh-policy-back-btn {
-    width: 4.4rem;
-    height: 4.4rem;
+    width: 5.4rem;
+    height: 5.4rem;
   }
 
   .wh-policy-back-btn svg {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 4.2rem;
+    height: 4.2rem;
   }
 
   .wh-policy-hero-title {

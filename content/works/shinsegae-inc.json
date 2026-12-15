@@ -1,6 +1,6 @@
 {
   "typeTag": "EV CHARGING & CLOUD CSMS",
-  "thumbnail": "../assets/images/works/03.shinsegae_thumb.png",
+  "thumbnail": "../assets/images/works/shinsegae-inc-thumb.webp",
   "featuredOnHome": true,
   "experienceTitle": "대규모 클라우드 네이티브 기반 전국 충전 인프라 관제 플랫폼",
   "date": "2024.07",
@@ -40,5 +40,5 @@
     "web",
     "solution"
   ],
-  "screenshotImg": "../assets/images/works/03.shinsegae.png"
+  "screenshotImg": "../assets/images/works/shinsegae-inc-showcase.webp"
 }

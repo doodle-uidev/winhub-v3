@@ -147,6 +147,7 @@
 }
 
 .works-detail-stack__row {
+  padding-left: 1.25rem;
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.9;
@@ -155,9 +156,9 @@
 }
 
 .works-detail-stack__key {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
   padding-bottom: 0.15rem;
   /* border-bottom: 1.5px solid rgba(21, 21, 21, 0.28); */
   font-weight: 700;
@@ -167,11 +168,14 @@
 
 .works-detail-stack__key::before {
   content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
   background-color: var(--color-primary);
-  flex-shrink: 0;
 }
 
 .works-detail-badges {

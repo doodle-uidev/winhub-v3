@@ -9,7 +9,7 @@
       "pos"
     ],
     "date": "2026.05",
-    "thumbnail": "../assets/images/works/01.ak_thumb.png",
+    "thumbnail": "../assets/images/works/ak-pos-thumb.webp",
     "featuredOnHome": true,
     "homeOrder": 3,
     "homeDesc": "Kotlin 네이티브 기반 백화점 모바일 결제 PDA 및 점포 분산 중계 서버"
@@ -24,7 +24,7 @@
       "app"
     ],
     "date": "2025.12",
-    "thumbnail": "../assets/images/works/02.abc_thumb.png",
+    "thumbnail": "../assets/images/works/abc-mart-pos-thumb.webp",
     "featuredOnHome": true,
     "homeOrder": 1,
     "homeDesc": "C# One-Source 멀티 디바이스 POS/SCO/모바일 시스템 구축"
@@ -38,7 +38,7 @@
       "solution"
     ],
     "date": "2024.07",
-    "thumbnail": "../assets/images/works/03.shinsegae_thumb.png",
+    "thumbnail": "../assets/images/works/shinsegae-inc-thumb.webp",
     "featuredOnHome": true,
     "homeOrder": 2,
     "homeDesc": "전국 단위 충전 인프라 실시간 제어 및 대규모 클라우드 CSMS 플랫폼"
@@ -52,7 +52,7 @@
       "solution"
     ],
     "date": "2024.05",
-    "thumbnail": "../assets/images/works/04.lxhausys_thumb.png",
+    "thumbnail": "../assets/images/works/lx-hausys-thumb.webp",
     "featuredOnHome": true,
     "homeOrder": 4,
     "homeDesc": "API Gateway 및 Kafka 기반 실시간 데이터 파이프라인 엔터프라이즈 현대화"
