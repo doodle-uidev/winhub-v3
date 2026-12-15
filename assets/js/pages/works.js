@@ -89,6 +89,7 @@ function renderWorksGrid(items, root = document) {
     const activeTab = document.querySelector(".works-tab.is-active");
     applyWorksFilter(activeTab?.dataset.filter || "all");
     initScrollReveal();
+    window.dispatchEvent(new CustomEvent("wh:works-tabs-updated"));
   }
 }
 
@@ -164,11 +165,49 @@ function initWorksFilter() {
     }
   };
 
+  const tabsOuter = tabsWrap.closest(".works-tabs-wrap");
+  const prevBtn = tabsOuter?.querySelector(".works-tabs__prev");
+  const nextBtn = tabsOuter?.querySelector(".works-tabs__next");
+
+  const setNavState = (btn, visible) => {
+    if (!btn) return;
+    btn.setAttribute("aria-hidden", String(!visible));
+    btn.tabIndex = visible ? 0 : -1;
+  };
+
+  // 좌우 가로 오버플로우 여부에 따라 페이드 + 화살표 인디케이터 노출 제어
+  const syncTabsOverflow = () => {
+    if (!tabsOuter) return;
+    const hasLeft = tabsWrap.scrollLeft > 4;
+    const hasRight = tabsWrap.scrollWidth - tabsWrap.clientWidth - tabsWrap.scrollLeft > 4;
+    tabsOuter.classList.toggle("has-overflow-left", hasLeft);
+    tabsOuter.classList.toggle("has-overflow-right", hasRight);
+    setNavState(prevBtn, hasLeft);
+    setNavState(nextBtn, hasRight);
+  };
+
+  const scrollTabsByDirection = (direction) => {
+    const step = Math.max(160, Math.round(tabsWrap.clientWidth * 0.6));
+    tabsWrap.scrollBy({ left: step * direction, behavior: "smooth" });
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => scrollTabsByDirection(-1));
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => scrollTabsByDirection(1));
+  }
+
+  tabsWrap.addEventListener("scroll", syncTabsOverflow, { passive: true });
+
   const initialActive = tabsWrap.querySelector(".works-tab.is-active") || tabs[0];
   moveIndicator(initialActive, false);
+  syncTabsOverflow();
   document.fonts?.ready.then(() => {
     const current = tabsWrap.querySelector(".works-tab.is-active") || tabs[0];
     moveIndicator(current, false);
+    syncTabsOverflow();
   });
 
   window.addEventListener(
@@ -176,9 +215,16 @@ function initWorksFilter() {
     () => {
       const current = tabsWrap.querySelector(".works-tab.is-active") || tabs[0];
       moveIndicator(current, false);
+      syncTabsOverflow();
     },
     { passive: true }
   );
+
+  window.addEventListener("wh:works-tabs-updated", () => {
+    const current = tabsWrap.querySelector(".works-tab.is-active") || tabs[0];
+    moveIndicator(current, false);
+    syncTabsOverflow();
+  });
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -190,6 +236,7 @@ function initWorksFilter() {
         btn.setAttribute("aria-selected", String(isCurrent));
       });
 
+      tab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       // 아이콘 너비 변화 반영 후 클릭한 탭 위치로 슬라이드 트랜지션
       requestAnimationFrame(() => moveIndicator(tab, true));
       applyWorksFilter(filter);

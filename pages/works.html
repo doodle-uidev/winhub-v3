@@ -272,9 +272,15 @@
         <div class="container">
           <h2 class="works-showcase__title works-reveal">WORKS SHOWCASE</h2>
 
-          <!-- 카테고리 필터 탭 -->
-          <div class="works-tabs works-reveal" role="tablist" aria-label="프로젝트 카테고리 필터">
-            <button type="button" class="works-tab is-active" role="tab" aria-selected="true" data-filter="all">
+          <!-- 카테고리 필터 탭 (모바일 가로 오버플로우 시 좌우 페이드 + 화살표 인디케이터) -->
+          <div class="works-tabs-wrap works-reveal">
+            <button type="button" class="works-tabs__nav works-tabs__prev" aria-label="이전 카테고리 보기" aria-hidden="true" tabindex="-1">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="works-tabs" role="tablist" aria-label="프로젝트 카테고리 필터">
+              <button type="button" class="works-tab is-active" role="tab" aria-selected="true" data-filter="all">
               <svg class="works-tab__icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path
                   d="M1.10742 17.4463C1.10735 17.7521 0.859547 18 0.553711 18C0.247937 17.9999 7.2754e-05 17.7521 0 17.4463L7.38398e-07 0.553711C7.38089e-05 0.247937 0.247938 7.30438e-05 0.553712 0C0.859547 1.33685e-08 1.10735 0.247892 1.10742 0.553711L1.10742 17.4463Z"
@@ -343,6 +349,12 @@
                   fill="currentColor" />
               </svg>
               <span>Solution (2)</span>
+            </button>
+            </div>
+            <button type="button" class="works-tabs__nav works-tabs__next" aria-label="다음 카테고리 보기" aria-hidden="true" tabindex="-1">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
           </div>
 
