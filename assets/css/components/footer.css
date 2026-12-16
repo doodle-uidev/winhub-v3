@@ -3,6 +3,7 @@
 .wh-footer {
   background-color: var(--color-white);
   color: var(--color-dark);
+  border-top: 1px solid var(--color-gray-300);
   /* padding-top: 4.8rem; */
 }
 

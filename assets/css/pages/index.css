@@ -36,6 +36,7 @@
   object-fit: cover;
   object-position: center;
   transform: scale(1.02);
+
 }
 
 /* 공통 오버레이 스타일은 base.css에서 통합 관리 */
@@ -881,6 +882,7 @@
   border-color: var(--color-primary);
   box-shadow: 0 0.8rem 2.2rem rgba(26, 86, 219, 0.14);
 }
+
 /* Step 0: 첫 번째 노드 아이콘 */
 .business-flow[data-icon-step="0"] .flow-node:nth-child(1) .flow-svg--pos {
   animation: flowMonitorBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1284,9 +1286,9 @@
 .work-card__meta {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 0.8rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 2.2rem;
 }
 
 .work-card__tag {

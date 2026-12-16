@@ -134,6 +134,10 @@ export function initHeaderGnb() {
     if (p.includes("about")) return "About Us";
     if (p.includes("works")) return "Works";
     if (p.includes("contact")) return "Contact Us";
+    if (p.includes("policy-terms")) return "이용약관";
+    if (p.includes("policy-privacy")) return "개인정보처리방침";
+    if (p.includes("policy-email")) return "이메일주소무단수집거부";
+    if (p.includes("policy")) return "Legal";
     return "Home";
   };
 
@@ -219,14 +223,24 @@ export function initHeaderGnb() {
     pageWrap.offsetHeight;
     document.body.classList.add("is-nav-open");
 
+    curtain.removeAttribute("inert");
     curtain.setAttribute("aria-hidden", "false");
     menuBtn.setAttribute("aria-expanded", "true");
     menuBtn.setAttribute("aria-label", "전체 메뉴 닫기");
   };
 
   const closeMenu = () => {
+    // 커튼 내부에 포커스가 남아 있으면 aria-hidden 경고가 발생하므로 먼저 포커스 이동
+    if (curtain.contains(document.activeElement)) {
+      menuBtn.focus({ preventScroll: true });
+      if (curtain.contains(document.activeElement) && document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    }
+
     document.body.classList.remove("is-nav-open");
     curtain.setAttribute("aria-hidden", "true");
+    curtain.setAttribute("inert", "");
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-label", "전체 메뉴 열기");
 

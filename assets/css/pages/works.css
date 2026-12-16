@@ -481,8 +481,9 @@
 .work-card__meta {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.8rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 2.2rem;
 }
 
 .work-card__tag {
@@ -671,7 +672,7 @@
 .workflow-step--2,
 .workflow-step--3 {
   padding-left: 2.8rem;
-  padding-right: 2.4rem;
+  padding-right: 4.4rem;
 }
 
 .workflow-step--4 {
@@ -796,9 +797,10 @@
 
 .cap-card--monitor .cap-card__art {
   position: absolute;
+  left: 0;
   right: 0;
   bottom: 0;
-  width: min(100%, clamp(28rem, 38dvh, 42rem));
+  width: 100%;
   height: auto;
   pointer-events: none;
 }
@@ -860,6 +862,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -869,6 +872,7 @@
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -878,17 +882,20 @@
   from {
     stroke-dashoffset: 28;
   }
+
   to {
     stroke-dashoffset: 0;
   }
 }
 
 @keyframes capNodePulse {
+
   0%,
   100% {
     transform: scale(1);
     opacity: 0.9;
   }
+
   50% {
     transform: scale(1.22);
     opacity: 1;
@@ -896,23 +903,28 @@
 }
 
 @keyframes capFloatGentle {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-4px);
   }
 }
 
 @keyframes capKeyNudge {
+
   0%,
   100% {
     transform: translateX(0) rotate(0deg);
   }
+
   45% {
     transform: translateX(5px) rotate(-4deg);
   }
+
   70% {
     transform: translateX(2px) rotate(2deg);
   }
@@ -923,13 +935,16 @@
     stroke-dashoffset: 180;
     opacity: 0.2;
   }
+
   20% {
     opacity: 1;
   }
+
   75% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+
   100% {
     stroke-dashoffset: -180;
     opacity: 0.2;
@@ -1248,9 +1263,12 @@
     width: 28rem;
   }
 
-  .cap-card--api,
-  .cap-card--monitor {
+  .cap-card--api {
     min-height: 20rem;
+  }
+
+  .cap-card--monitor {
+    min-height: clamp(20rem, 48vw, 32rem);
   }
 
   .cap-card--api .cap-card__art {
@@ -1259,7 +1277,7 @@
 
   .cap-card--monitor .cap-card__art {
     width: 100%;
-    max-width: 36rem;
+    max-width: none;
   }
 
   .works-cta {
