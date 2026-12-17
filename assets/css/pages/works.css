@@ -1,237 +1,31 @@
 /* WORKS 페이지 전용 스타일 (Figma 03.WORKS-PC-Ver2 / 1400px 기준) */
 
 /* --------------------------------------------------------------------------
-   1. 히어로 섹션 (about-hero / index-hero 공통 비주얼 톤 통일)
+   1. 히어로 섹션 (공통 히어로 레이아웃·배경·오버레이·보케·배지·버튼·스크롤은 base.css 통합 관리)
    -------------------------------------------------------------------------- */
-.works-hero {
-  position: relative;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 64rem;
-  padding-bottom: 2.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-white);
-  background-color: #0d1016;
-  overflow: hidden;
+.wh-hero--works .wh-hero__title {
+  margin-bottom: clamp(1.8rem, 2.6dvh, 2.8rem);
 }
 
-.works-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.works-hero__bg-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.02);
-}
-
-/* 인덱스·About 히어로와 동일한 스탠실 도트 오버레이 */
-/* 공통 오버레이 스타일은 base.css에서 통합 관리 */
-
-.works-hero__bokeh {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 1.8s ease;
-}
-
-.works-hero__bokeh.is-active {
-  opacity: 1;
-}
-
-.works-hero__inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
-  margin-inline: auto;
-  padding-inline: var(--gutter-pc);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.works-hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: fit-content;
-  padding: 0.9rem 2rem;
-  border: 1px solid var(--color-accent);
-  border-radius: 3.1rem;
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--color-accent);
-  margin-bottom: 3.4rem;
-  animation: worksHeroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-.works-hero__badge-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-}
-
-.works-hero__title {
-  font-size: clamp(4.2rem, 4.8vw, 7.2rem);
-  font-weight: 600;
-  line-height: 1.26;
-  letter-spacing: -0.025em;
-  margin-bottom: 2.8rem;
-  word-break: keep-all;
-}
-
-.works-hero__line {
-  display: block;
-  animation: worksHeroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.works-hero__line:nth-child(1) {
+.wh-hero--works .wh-hero__line:nth-child(1) {
   animation-delay: 0.24s;
 }
 
-.works-hero__line:nth-child(2) {
+.wh-hero--works .wh-hero__line:nth-child(2) {
   animation-delay: 0.38s;
 }
 
-.works-hero__subtitle {
-  max-width: 87.4rem;
-  font-size: clamp(1.7rem, 1.6vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.85);
+.wh-hero--works .wh-hero__subtitle {
   margin-bottom: 6.4rem;
-  word-break: keep-all;
-  animation: worksHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+  animation: whHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
 }
 
-.works-hero__actions {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  animation: worksHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
+.wh-hero--works .wh-hero__actions {
+  animation: whHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
 }
 
-.works-hero__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  height: 6.4rem;
-  padding-inline: 3.2rem;
-  border-radius: var(--radius-sm);
-  font-size: 2.2rem;
-  font-weight: 600;
-}
-
-/* hover 효과는 base.css에서 통합 관리 */
-
-.works-hero__btn--white {
-  background-color: var(--color-white);
-  color: var(--color-dark);
-}
-
-.works-hero__btn--white:hover {
-  background-color: #ebebeb;
-}
-
-.works-hero__btn--accent {
-  background-color: var(--color-accent);
-  color: var(--color-dark);
-}
-
-.works-hero__btn--accent:hover {
-  background-color: var(--color-accent-hover);
-}
-
-.works-hero__btn-icon {
-  width: 2.2rem;
-  height: 2.2rem;
-  display: block;
-  flex-shrink: 0;
-}
-
-.works-hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 3.6rem;
-  transform: translate3d(-50%, 0, 0);
+.wh-hero--works .wh-hero__scroll {
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  color: rgba(255, 255, 255, 0.78);
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease, color 0.2s ease;
-  animation: worksScrollIn 0.6s ease 0.85s backwards;
-}
-
-.works-hero__scroll.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(-50%, -1.8rem, 0);
-}
-
-.works-hero__scroll:hover {
-  color: var(--color-white);
-}
-
-.works-hero__scroll svg {
-  width: 2.2rem;
-  height: 1.1rem;
-  animation: worksScrollBounce 1.9s ease-in-out infinite;
-}
-
-@keyframes worksScrollIn {
-  from {
-    opacity: 0;
-    transform: translate3d(-50%, 1.2rem, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes worksHeroFadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(2.4rem);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes worksScrollBounce {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(0.5rem);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1070,6 +864,11 @@
   transform: translateY(0);
 }
 
+/* 프로젝트 카드는 등장 시 순차 지연(--work-stagger) 적용 */
+.work-card.works-reveal.is-visible {
+  transition-delay: var(--work-stagger, 0ms);
+}
+
 .works-cta__btn.works-reveal {
   transition: opacity 0.55s ease, background-color 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1141,30 +940,9 @@
 }
 
 @media (max-width: 768px) {
-  .works-hero {
-    min-height: 60rem;
-  }
-
-  .works-hero__badge {
-    font-size: 1.4rem;
-    padding: 0.7rem 1.4rem;
-    margin-bottom: 2.4rem;
-  }
-
-  .works-hero__title {
+  .wh-hero--works .wh-hero__title {
     font-size: 3.4rem;
     margin-bottom: 2rem;
-  }
-
-  .works-hero__subtitle {
-    font-size: 1.55rem;
-    margin-bottom: 4rem;
-  }
-
-  .works-hero__btn {
-    height: 5.2rem;
-    padding-inline: 2.2rem;
-    font-size: 1.7rem;
   }
 
   .works-showcase {

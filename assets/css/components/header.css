@@ -41,19 +41,28 @@ body.is-nav-open .page-wrap {
 
 /* 페이지 전환 완료 전까지 진입 히어로 텍스트·버튼·스크롤 안내 숨김 및 애니메이션 대기 */
 .wh-hero-pending [data-hero-anim],
-.wh-hero-pending .about-hero__inner > *,
-.wh-hero-pending .about-hero__line,
-.wh-hero-pending .about-hero__scroll,
-.wh-hero-pending .works-hero__inner > *,
-.wh-hero-pending .works-hero__line,
-.wh-hero-pending .works-hero__scroll,
-.wh-hero-pending .contact-hero__inner > *,
-.wh-hero-pending .contact-hero__line,
-.wh-hero-pending .contact-hero__scroll,
+.wh-hero-pending .wh-hero__inner > *,
+.wh-hero-pending .wh-hero__line,
+.wh-hero-pending .wh-hero__scroll,
 .wh-hero-pending .works-detail-hero__title-row,
 .wh-hero-pending .works-detail-hero__bar {
   opacity: 0 !important;
   animation: none !important;
+}
+
+/* 슬라이드 전환 중 이전 페이지(currentPane)의 히어로 진입 애니메이션 재실행 방지 */
+.wh-slide-pane--frozen [data-hero-anim],
+.wh-slide-pane--frozen .wh-hero__badge,
+.wh-slide-pane--frozen .wh-hero__line,
+.wh-slide-pane--frozen .wh-hero__subtitle,
+.wh-slide-pane--frozen .wh-hero__actions,
+.wh-slide-pane--frozen .wh-hero__scroll {
+  animation: none !important;
+}
+
+.wh-slide-pane--frozen [data-hero-anim] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* 상단 고정 헤더 — 배경색 없이 투명 + difference 블렌드로 배경 명도에 따라 자동 반전 */

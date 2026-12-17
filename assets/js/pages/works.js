@@ -16,8 +16,10 @@ function normalizeWorkAsset(path) {
   return path ? path.replace(/^\/?(?:\.\.\/)?/, "../") : "";
 }
 
-function applyWorksFilter(filter) {
-  const cards = document.querySelectorAll(".work-card");
+function applyWorksFilter(filter, animate = false) {
+  const cards = Array.from(document.querySelectorAll(".work-card"));
+  const matchedCards = [];
+
   cards.forEach((card) => {
     const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
     const matches =
@@ -25,7 +27,30 @@ function applyWorksFilter(filter) {
       categories.includes(filter) ||
       (filter === "erp" && categories.includes("pos"));
     card.classList.toggle("is-hidden", !matches);
+    if (animate) {
+      card.classList.remove("is-visible");
+    }
+    if (matches) {
+      matchedCards.push(card);
+    } else {
+      card.style.removeProperty("--work-stagger");
+    }
   });
+
+  // 보이는 카드 순서대로 90ms 간격 순차 지연 부여
+  matchedCards.forEach((card, idx) => {
+    card.style.setProperty("--work-stagger", `${idx * 90}ms`);
+  });
+
+  if (animate && matchedCards.length) {
+    // 초기 숨김 상태를 한 프레임 확정 지은 뒤 순차 등장 트리거
+    void document.querySelector(".works-grid")?.offsetHeight;
+    requestAnimationFrame(() => {
+      matchedCards.forEach((card) => {
+        card.classList.add("is-visible");
+      });
+    });
+  }
 }
 
 function updateWorksTabCounts(items, root = document) {
@@ -239,7 +264,7 @@ function initWorksFilter() {
       tab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       // 아이콘 너비 변화 반영 후 클릭한 탭 위치로 슬라이드 트랜지션
       requestAnimationFrame(() => moveIndicator(tab, true));
-      applyWorksFilter(filter);
+      applyWorksFilter(filter, true);
     });
   });
 }
@@ -264,14 +289,19 @@ function initScrollDown() {
   }
 }
 
-/* 섹션 및 카드 스크롤 등장 애니메이션 */
+/* 섹션 및 카드 스크롤 등장 애니메이션 (카드는 순차 지연 적용) */
 function initScrollReveal() {
   const targets = document.querySelectorAll(".works-reveal");
   if (!targets.length) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
+      let cardOrder = 0;
       entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.target.classList.contains("work-card") && !entry.target.classList.contains("is-hidden")) {
+          entry.target.style.setProperty("--work-stagger", `${cardOrder * 90}ms`);
+          cardOrder += 1;
+        }
         entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     },
@@ -283,9 +313,9 @@ function initScrollReveal() {
 
 /* 히어로 보케 캔버스 (영상 재생 후 5.5초 시점에 자연스럽게 페이드인) */
 function initHeroBokeh() {
-  const hero = document.querySelector(".works-hero");
-  const canvas = hero?.querySelector(".works-hero__bokeh");
-  const video = hero?.querySelector(".works-hero__bg-video");
+  const hero = document.querySelector(".wh-hero");
+  const canvas = hero?.querySelector(".wh-hero__bokeh");
+  const video = hero?.querySelector(".wh-hero__bg-video");
   if (!hero || !canvas) return;
 
   const ctx = canvas.getContext("2d");

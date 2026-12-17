@@ -206,10 +206,10 @@
   <div class="page-wrap">
     <main>
       <!-- 1. 히어로 섹션 -->
-      <section class="works-hero" aria-label="Works 메인 비주얼">
-        <div class="works-hero__bg" aria-hidden="true">
+      <section class="wh-hero wh-hero--works" aria-label="Works 메인 비주얼">
+        <div class="wh-hero__bg" aria-hidden="true">
           <video
-            class="works-hero__bg-video"
+            class="wh-hero__bg-video"
             autoplay
             muted
             playsinline
@@ -218,13 +218,13 @@
           >
             <source src="/assets/mp4/works_hero_movie.mp4" type="video/mp4" />
           </video>
-          <div class="works-hero__overlay"></div>
-          <canvas class="works-hero__bokeh" aria-hidden="true"></canvas>
+          <div class="wh-hero__overlay"></div>
+          <canvas class="wh-hero__bokeh" aria-hidden="true"></canvas>
         </div>
 
-        <div class="works-hero__inner">
-          <span class="works-hero__badge">
-            <svg class="works-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+        <div class="wh-hero__inner">
+          <span class="wh-hero__badge">
+            <svg class="wh-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true">
               <path
                 d="M1.10742 17.4463C1.10735 17.7521 0.859547 18 0.553711 18C0.247937 17.9999 7.2754e-05 17.7521 0 17.4463L7.38398e-07 0.553711C7.38089e-05 0.247937 0.247938 7.30438e-05 0.553712 0C0.859547 1.33685e-08 1.10735 0.247892 1.10742 0.553711L1.10742 17.4463Z"
@@ -239,26 +239,26 @@
             <span>WORKS</span>
           </span>
 
-          <h1 class="works-hero__title">
-            <span class="works-hero__line">성공적인 비즈니스로 증명된</span>
-            <span class="works-hero__line">기술적 혁신과 실질적인 결과물</span>
+          <h1 class="wh-hero__title">
+            <span class="wh-hero__line">성공적인 비즈니스로 증명된</span>
+            <span class="wh-hero__line">기술적 혁신과 실질적인 결과물</span>
           </h1>
 
-          <p class="works-hero__subtitle">
+          <p class="wh-hero__subtitle">
             AI · Cloud · Big Data 기술 리더십과 검증된 수행 역량으로 최적의 비즈니스 솔루션을 제시합니다.
           </p>
 
-          <div class="works-hero__actions">
-            <a href="/pages/contact.html#sec-inquiry" class="works-hero__btn works-hero__btn--white"><span>문의</span></a>
-            <a href="#none" data-disabled-link="/pages/contact.html" class="works-hero__btn works-hero__btn--accent"
+          <div class="wh-hero__actions">
+            <a href="/pages/contact.html#sec-inquiry" class="wh-hero__btn wh-hero__btn--white"><span>문의</span></a>
+            <a href="#none" data-disabled-link="/pages/contact.html" class="wh-hero__btn wh-hero__btn--accent"
               aria-disabled="true">
               <span>회사 소개서</span>
-              <img class="works-hero__btn-icon" src="/assets/icons/common/ic-download.svg" alt="" />
+              <img class="wh-hero__btn-icon" src="/assets/icons/common/ic-download.svg" alt="" />
             </a>
           </div>
         </div>
 
-        <button type="button" class="works-hero__scroll" id="works-scroll-btn" aria-label="scroll down - 아래 섹션으로 이동">
+        <button type="button" class="wh-hero__scroll" id="works-scroll-btn" aria-label="scroll down - 아래 섹션으로 이동">
           <span>scroll down</span>
           <svg viewBox="0 0 24 12" fill="none" aria-hidden="true">
             <path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"

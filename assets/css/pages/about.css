@@ -1,228 +1,45 @@
 /* ABOUT US 페이지 전용 스타일 (Figma 02.ABOUT-PC-Ver2 / 1400px 기준) */
 
-/* 1. 히어로 섹션 (브라우저 100vh 풀스크린 + 1400px 중앙 정렬) */
-.about-hero {
-  position: relative;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 64rem;
-  padding-bottom: 2.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-white);
-  background-color: #0d1016;
-  overflow: hidden;
+/* 1. 히어로 섹션 (공통 히어로 레이아웃·배경·오버레이·보케·배지·버튼·스크롤은 base.css 통합 관리) */
+.wh-hero--about .wh-hero__title {
+  margin-bottom: clamp(4.2rem, 7.8dvh, 9.2rem);
 }
 
-.about-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.about-hero__bg-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.02);
-}
-
-.about-hero__bokeh {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-/* 인덱스 히어로와 동일한 스탠실 도트 오버레이 — 그라디언트 톤 보정 + 도트 마스크 */
-/* 공통 오버레이 스타일은 base.css에서 통합 관리 */
-
-.about-hero__inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: calc(var(--container-max) + (var(--gutter-pc) * 2));
-  margin-inline: auto;
-  padding-inline: var(--gutter-pc);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.about-hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: fit-content;
-  padding: 0.9rem 2rem;
-  border: 1px solid var(--color-accent);
-  border-radius: 3.1rem;
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--color-accent);
-  margin-bottom: 3.4rem;
-  animation: hero-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-.about-hero__badge-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-}
-
-.about-hero__title {
-  font-size: clamp(4.6rem, 4.8vw, 7.2rem);
-  font-weight: 600;
-  line-height: 1.26;
-  letter-spacing: -0.025em;
-  margin-bottom: 10rem;
-}
-
-.about-hero__line {
-  display: block;
-  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.about-hero__line:nth-child(1) {
+.wh-hero--about .wh-hero__line:nth-child(1) {
   animation-delay: 0.24s;
 }
 
-.about-hero__line:nth-child(2) {
+.wh-hero--about .wh-hero__line:nth-child(2) {
   animation-delay: 0.38s;
 }
 
-.about-hero__line:nth-child(3) {
+.wh-hero--about .wh-hero__line:nth-child(3) {
   animation-delay: 0.52s;
 }
 
-.about-hero__title .is-accent {
+.wh-hero--about .wh-hero__title .is-accent {
   color: var(--color-accent);
 }
 
-.about-hero__actions {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+.wh-hero--about .wh-hero__actions {
+  animation: whHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
 }
 
-.about-hero__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  height: 6.4rem;
-  padding-inline: 3.2rem;
-  border-radius: var(--radius-sm);
-  font-size: 2.2rem;
-  font-weight: 600;
-}
-
-.about-hero__btn-icon {
-  width: 2.2rem;
-  height: 2.2rem;
-  display: block;
-  flex-shrink: 0;
+.wh-hero--about .wh-hero__btn-icon {
   transition: transform 0.2s ease;
 }
 
-/* hover 효과는 base.css에서 통합 관리 */
-
-.about-hero__btn--white {
-  background-color: var(--color-white);
-  color: var(--color-dark);
-}
-
-.about-hero__btn--white:hover {
-  background-color: #ebebeb;
-}
-
-.about-hero__btn--accent {
-  background-color: var(--color-accent);
-  color: var(--color-dark);
-}
-
-.about-hero__btn--accent:hover {
-  background-color: var(--color-accent-hover);
-}
-
-.about-hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 3.6rem;
-  transform: translate3d(-50%, 0, 0);
+.wh-hero--about .wh-hero__scroll {
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  color: rgba(255, 255, 255, 0.78);
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
-  animation: hero-scroll-in 0.6s ease 0.85s backwards;
-}
-
-.about-hero__scroll.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(-50%, -1.8rem, 0);
-}
-
-.about-hero__scroll svg {
-  animation: hero-scroll-bounce 1.9s infinite ease-in-out;
-}
-
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 2.2rem, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes hero-scroll-in {
-  from {
-    opacity: 0;
-    transform: translate3d(-50%, 1.2rem, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .about-hero__badge,
-  .about-hero__line,
-  .about-hero__actions,
-  .about-hero__scroll {
+  .wh-hero--about .wh-hero__badge,
+  .wh-hero--about .wh-hero__line,
+  .wh-hero--about .wh-hero__actions,
+  .wh-hero--about .wh-hero__scroll {
     animation: none;
-  }
-}
-
-@keyframes hero-scroll-bounce {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(0.5rem);
   }
 }
 
@@ -1779,7 +1596,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
 @media (max-width: 768px) {
 
   /* 1. 히어로 (모바일 Figma 기준 좌측 정렬 + 하단 좌측 버튼 배치) */
-  .about-hero {
+  .wh-hero--about {
     min-height: 100vh;
     min-height: 100dvh;
     align-items: flex-start;
@@ -1787,25 +1604,25 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
     padding-bottom: clamp(14rem, 20dvh, 20rem);
   }
 
-  .about-hero__inner {
+  .wh-hero--about .wh-hero__inner {
     position: static;
     height: auto;
     justify-content: flex-start;
     padding-inline: var(--gutter-mobile);
   }
 
-  .about-hero__badge {
+  .wh-hero--about .wh-hero__badge {
     padding: 0.8rem 1.8rem;
     font-size: 1.4rem;
     margin-bottom: clamp(3rem, 5dvh, 5.4rem);
   }
 
-  .about-hero__badge-icon {
+  .wh-hero--about .wh-hero__badge-icon {
     width: 1.4rem;
     height: 1.4rem;
   }
 
-  .about-hero__title {
+  .wh-hero--about .wh-hero__title {
     font-size: clamp(3.2rem, 9.6vw, 4rem);
     line-height: 1.26;
     letter-spacing: -0.02em;
@@ -1813,7 +1630,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
     margin-bottom: 0;
   }
 
-  .about-hero__actions {
+  .wh-hero--about .wh-hero__actions {
     position: absolute;
     left: 0;
     right: 0;
@@ -1824,7 +1641,7 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
     gap: 1.2rem;
   }
 
-  .about-hero__btn {
+  .wh-hero--about .wh-hero__btn {
     height: 5.1rem;
     padding-inline: 2.4rem;
     font-size: 1.7rem;
@@ -1833,16 +1650,16 @@ body:not(.is-header-hidden) .about-tabs.is-stuck {
     border-radius: 0.8rem;
   }
 
-  .about-hero__btn--white {
+  .wh-hero--about .wh-hero__btn--white {
     min-width: 9.6rem;
   }
 
-  .about-hero__btn-icon {
+  .wh-hero--about .wh-hero__btn-icon {
     width: 1.7rem;
     height: 1.7rem;
   }
 
-  .about-hero__scroll {
+  .wh-hero--about .wh-hero__scroll {
     bottom: 2.6rem;
     font-size: 1.3rem;
   }

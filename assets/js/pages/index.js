@@ -604,7 +604,7 @@ async function initRecentWorksCms() {
 }
 
 export function initIndexPage() {
-  const heroVideo = document.querySelector(".index-hero__bg-video");
+  const heroVideo = document.querySelector(".wh-hero__bg-video");
   if (heroVideo && heroVideo.paused && heroVideo.dataset.resumeAfterCurtain !== "1") {
     heroVideo.play().catch(() => {});
   }

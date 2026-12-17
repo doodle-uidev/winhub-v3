@@ -8,217 +8,28 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. 히어로 섹션
+   1. 히어로 섹션 (공통 히어로 스타일은 base.css 통합 관리 — 메인 마키 공간 확보분만 지정)
    -------------------------------------------------------------------------- */
-.index-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
+.wh-hero--index {
+  height: auto;
   min-height: calc(100vh - 10rem);
   min-height: calc(100dvh - 10rem);
   padding-top: 9rem;
   padding-bottom: 8rem;
-  overflow: hidden;
-  background-color: #070d16;
-  color: var(--color-white);
 }
 
-.index-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.index-hero__bg-img,
-.index-hero__bg-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.02);
-
-}
-
-/* 공통 오버레이 스타일은 base.css에서 통합 관리 */
-
-.index-hero__container {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.wh-hero--index .wh-hero__inner {
   min-height: calc(100dvh - 27rem);
 }
 
-.index-hero__content {
+.wh-hero--index .wh-hero__content {
   max-width: 92rem;
   transform: translateY(-2.4rem);
 }
 
-.index-hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.9rem 2rem;
-  margin-bottom: 3rem;
-  border: 1px solid rgba(255, 175, 1, 0.72);
-  border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(8px);
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--color-accent);
-}
-
-.index-hero__eyebrow-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-}
-
-.index-hero__title {
-  margin-bottom: 2.4rem;
-  font-size: clamp(4.6rem, 4.8vw, 7.2rem);
-  font-weight: 600;
-  line-height: 1.26;
-  letter-spacing: -0.025em;
-  color: var(--color-white);
-  word-break: keep-all;
-}
-
-.index-hero__subtitle {
-  margin-bottom: 4.8rem;
-  font-size: clamp(1.7rem, 1.6vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.65);
-  word-break: keep-all;
-}
-
-.index-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.4rem;
-  transform: translateY(1rem);
-}
-
-/* 공통 히어로 버튼 */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  height: 6.4rem;
-  padding-inline: 3.2rem;
-  border-radius: var(--radius-sm);
-  font-size: 2.2rem;
-  font-weight: 600;
-}
-
-/* hover 효과는 base.css에서 통합 관리 */
-
-.btn--white {
-  background-color: var(--color-white);
-  color: var(--color-dark);
-}
-
-.btn--white:hover {
-  background-color: #ebebeb;
-}
-
-.btn--accent {
-  background-color: var(--color-accent);
-  color: var(--color-dark);
-}
-
-.btn--accent:hover {
-  background-color: var(--color-accent-hover);
-}
-
-.btn__icon {
-  width: 2.2rem;
-  height: 2.2rem;
-}
-
-/* 스크롤 다운 인디케이터 */
-.index-hero__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 3rem;
-  z-index: 3;
-  transform: translate3d(-50%, 0, 0);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  color: rgba(255, 255, 255, 0.72);
-  transition: color var(--transition-fast), opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
-}
-
-.index-hero__scroll.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(-50%, -1.8rem, 0);
-}
-
-.index-hero__scroll:hover {
-  color: var(--color-white);
-}
-
-.index-hero__scroll-text {
-  font-family: var(--font-mono);
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-}
-
-.index-hero__scroll-arrow {
+.wh-hero--index .wh-hero__scroll-arrow {
   width: 2rem;
   height: 2rem;
-  animation: heroScrollBounce 1.9s ease-in-out infinite;
-}
-
-@keyframes heroScrollBounce {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(0.5rem);
-  }
-}
-
-/* 히어로 진입 모션 */
-[data-hero-anim] {
-  opacity: 0;
-  transform: translateY(2rem);
-  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-[data-hero-anim="1"] {
-  animation-delay: 0.08s;
-}
-
-[data-hero-anim="2"] {
-  animation-delay: 0.18s;
-}
-
-[data-hero-anim="3"] {
-  animation-delay: 0.28s;
-}
-
-[data-hero-anim="4"] {
-  animation-delay: 0.38s;
-}
-
-@keyframes heroFadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -266,12 +77,24 @@
   width: auto;
   object-fit: contain;
   opacity: 0.88;
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  filter: grayscale(0%);
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s ease,
+    filter 0.36s ease;
 }
 
 .partner-marquee__item:hover img {
   opacity: 1;
-  transform: scale(1.04);
+  filter: grayscale(0%);
+  transform: scale(1.14);
+}
+
+/* 특정 로고 hover 시 나머지 로고는 그레이 톤으로 통일 */
+.partner-marquee__track:has(.partner-marquee__item:hover) .partner-marquee__item:not(:hover) img {
+  filter: grayscale(100%);
+  opacity: 0.45;
 }
 
 @keyframes partnerMarquee {
@@ -1604,7 +1427,7 @@ section:not(.is-visible) .index-cta__btn {
     padding-block: 6.4rem;
   }
 
-  .index-hero {
+  .wh-hero--index {
     min-height: calc(100vh - 7.6rem);
     min-height: calc(100dvh - 7.6rem);
     align-items: stretch;
@@ -1612,7 +1435,7 @@ section:not(.is-visible) .index-cta__btn {
     padding-bottom: clamp(11rem, 15dvh, 15rem);
   }
 
-  .index-hero__container {
+  .wh-hero--index .wh-hero__inner {
     min-height: auto;
     flex: 1;
     justify-content: flex-start;
@@ -1620,7 +1443,7 @@ section:not(.is-visible) .index-cta__btn {
     padding-bottom: 0;
   }
 
-  .index-hero__content {
+  .wh-hero--index .wh-hero__content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1628,24 +1451,24 @@ section:not(.is-visible) .index-cta__btn {
     transform: none;
   }
 
-  .index-hero__eyebrow {
+  .wh-hero--index .wh-hero__badge {
     padding: 0.8rem 1.8rem;
     margin-bottom: clamp(3rem, 5dvh, 5.4rem);
     font-size: 1.4rem;
   }
 
-  .index-hero__title {
+  .wh-hero--index .wh-hero__title {
     margin-bottom: 0;
     font-size: clamp(3.2rem, 9.6vw, 4rem);
     line-height: 1.26;
     letter-spacing: -0.02em;
   }
 
-  .index-hero__subtitle {
+  .wh-hero--index .wh-hero__subtitle {
     display: none;
   }
 
-  .index-hero__actions {
+  .wh-hero--index .wh-hero__actions {
     position: static;
     margin-top: auto;
     padding-top: 3.2rem;
@@ -1654,7 +1477,7 @@ section:not(.is-visible) .index-cta__btn {
     gap: 1.2rem;
   }
 
-  .btn {
+  .wh-hero--index .wh-hero__btn {
     min-height: 5.1rem;
     padding: 1.3rem 2.4rem;
     border-radius: 0.8rem;
@@ -1662,11 +1485,11 @@ section:not(.is-visible) .index-cta__btn {
     font-weight: 600;
   }
 
-  .btn--white {
+  .wh-hero--index .wh-hero__btn--white {
     min-width: 9.6rem;
   }
 
-  .index-hero__scroll {
+  .wh-hero--index .wh-hero__scroll {
     bottom: 2.6rem;
   }
 

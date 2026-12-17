@@ -304,10 +304,10 @@ export function initHeaderGnb() {
     };
   };
 
-  // 전 페이지 히어로 버튼: 문자별 세로 플립 + 아이콘 지연값 설정
+  // 전 페이지 히어로·스크롤·CTA 버튼: 문자별 세로 플립(정방향/리버스) + 아이콘 지연값 설정
   const initHeroButtonAnimations = (root = document) => {
     const buttons = root.querySelectorAll(
-      ".btn, .about-hero__btn, .works-hero__btn, .contact-hero__btn, .index-cta__btn, .works-cta__btn"
+      ".wh-hero__btn, .wh-hero__scroll, .index-cta__btn, .works-cta__btn"
     );
     buttons.forEach((btn) => {
       if (btn.dataset.btnFlipInit === "1") return;
@@ -324,7 +324,7 @@ export function initHeaderGnb() {
       flipWrap.className = "wh-btn-flip";
       flipWrap.setAttribute("aria-hidden", "true");
 
-      let charCount = 0;
+      const charNodes = [];
       [...label].forEach((ch) => {
         const charEl = document.createElement("span");
         if (ch === " ") {
@@ -332,15 +332,21 @@ export function initHeaderGnb() {
           charEl.innerHTML = "&nbsp;";
         } else {
           charEl.className = "wh-btn-flip__char";
-          charEl.style.setProperty("--btn-char-idx", String(charCount));
+          charEl.style.setProperty("--btn-char-idx", String(charNodes.length));
           charEl.innerHTML = `<span class="wh-btn-flip__track"><span>${ch}</span><span>${ch}</span></span>`;
-          charCount += 1;
+          charNodes.push(charEl);
         }
         flipWrap.appendChild(charEl);
       });
 
+      // 마우스 아웃 시 뒷글자부터 역순(리버스)으로 복귀하도록 역인덱스 부여
+      const totalChars = charNodes.length;
+      charNodes.forEach((el, idx) => {
+        el.style.setProperty("--btn-char-rev", String(totalChars - 1 - idx));
+      });
+
       textSpan.appendChild(flipWrap);
-      btn.style.setProperty("--btn-icon-delay", `${Math.max(0, (charCount - 1) * 28 + 120)}ms`);
+      btn.style.setProperty("--btn-icon-delay", `${Math.max(0, (totalChars - 1) * 28 + 120)}ms`);
     });
   };
 
@@ -493,7 +499,7 @@ export function initHeaderGnb() {
       track.className = "wh-slide-track";
 
       const currentPane = document.createElement("div");
-      currentPane.className = "wh-slide-pane";
+      currentPane.className = "wh-slide-pane wh-slide-pane--frozen";
       currentPane.innerHTML = pageWrap.innerHTML;
       currentPane.querySelectorAll("video").forEach((clonedVideo, idx) => {
         const liveVideo = liveVideos[idx];

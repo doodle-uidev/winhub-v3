@@ -816,9 +816,9 @@ function initScrollReveal() {
 
 /* 히어로 보케 캔버스 (야간 스카이라인·석양 톤, 9.5초 시점 페이드인 후 12초 정지 프레임 위 부유) */
 function initHeroBokeh() {
-  const hero = document.querySelector(".contact-hero");
-  const canvas = hero?.querySelector(".contact-hero__bokeh");
-  const video = hero?.querySelector(".contact-hero__bg-video");
+  const hero = document.querySelector(".wh-hero");
+  const canvas = hero?.querySelector(".wh-hero__bokeh");
+  const video = hero?.querySelector(".wh-hero__bg-video");
   if (!hero || !canvas) return;
 
   const ctx = canvas.getContext("2d");

@@ -208,10 +208,10 @@
     <div class="page-wrap">
       <main>
         <!-- 1. 히어로 섹션 -->
-        <section class="index-hero" aria-label="메인 비주얼">
-          <div class="index-hero__bg" aria-hidden="true">
+        <section class="wh-hero wh-hero--index" aria-label="메인 비주얼">
+          <div class="wh-hero__bg" aria-hidden="true">
             <video
-              class="index-hero__bg-video"
+              class="wh-hero__bg-video"
               autoplay
               muted
               loop
@@ -221,13 +221,13 @@
             >
               <source src="/assets/mp4/index_hero_movie.mp4" type="video/mp4" />
             </video>
-            <div class="index-hero__overlay"></div>
+            <div class="wh-hero__overlay"></div>
           </div>
 
-          <div class="container index-hero__container">
-            <div class="index-hero__content">
-              <div class="index-hero__eyebrow" data-hero-anim="1">
-                <svg class="index-hero__eyebrow-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <div class="wh-hero__inner">
+            <div class="wh-hero__content">
+              <span class="wh-hero__badge" data-hero-anim="1">
+                <svg class="wh-hero__badge-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path
                     d="M1.10742 17.4463C1.10735 17.7521 0.859547 18 0.553711 18C0.247937 17.9999 7.2754e-05 17.7521 0 17.4463L7.38398e-07 0.553711C7.38089e-05 0.247937 0.247938 7.30438e-05 0.553712 0C0.859547 1.33685e-08 1.10735 0.247892 1.10742 0.553711L1.10742 17.4463Z"
                     fill="currentColor"
@@ -242,30 +242,30 @@
                   />
                 </svg>
                 <span>엔터프라이즈 맞춤형 IT 인프라 &amp; 솔루션</span>
-              </div>
+              </span>
 
-              <h1 class="index-hero__title" data-hero-anim="2">
+              <h1 class="wh-hero__title" data-hero-anim="2">
                 기업 IT 인프라와 시스템 연동,<br />
                 <span class="text-accent">WINHUB</span> 하나로 완성하세요.
               </h1>
 
-              <p class="index-hero__subtitle" data-hero-anim="3">
+              <p class="wh-hero__subtitle" data-hero-anim="3">
                 유통·리테일 리딩 기업이 검증한 POS/ERP 구축부터 클라우드 통합 운영까지
               </p>
 
-              <div class="index-hero__actions" data-hero-anim="4">
-                <a href="/pages/contact.html#sec-inquiry" class="btn btn--white"><span>문의</span></a>
-                <a href="#none" data-disabled-link="#none" class="btn btn--accent" aria-disabled="true">
+              <div class="wh-hero__actions" data-hero-anim="4">
+                <a href="/pages/contact.html#sec-inquiry" class="wh-hero__btn wh-hero__btn--white"><span>문의</span></a>
+                <a href="#none" data-disabled-link="#none" class="wh-hero__btn wh-hero__btn--accent" aria-disabled="true">
                   <span>회사 소개서</span>
-                  <img src="/assets/icons/common/ic-download.svg" alt="" class="btn__icon" />
+                  <img src="/assets/icons/common/ic-download.svg" alt="" class="wh-hero__btn-icon" />
                 </a>
               </div>
             </div>
           </div>
 
-          <button type="button" class="index-hero__scroll" id="hero-scroll-btn" aria-label="scroll down - 아래 섹션으로 이동">
-            <span class="index-hero__scroll-text">scroll down</span>
-            <svg class="index-hero__scroll-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <button type="button" class="wh-hero__scroll" id="hero-scroll-btn" aria-label="scroll down - 아래 섹션으로 이동">
+            <span class="wh-hero__scroll-text">scroll down</span>
+            <svg class="wh-hero__scroll-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>

@@ -476,7 +476,7 @@ function initSectionReveal() {
 
 /* 히어로 영상 1회 재생 후 마지막 프레임에서 정지 */
 function initHeroVideoLoop() {
-  const video = document.querySelector(".about-hero__bg-video");
+  const video = document.querySelector(".wh-hero__bg-video");
   if (!video) return;
 
   video.loop = false;
@@ -486,8 +486,9 @@ function initHeroVideoLoop() {
 }
 
 function initHeroBokeh() {
-  const hero = document.querySelector(".about-hero");
-  const canvas = hero?.querySelector(".about-hero__bokeh");
+  const hero = document.querySelector(".wh-hero");
+  const canvas = hero?.querySelector(".wh-hero__bokeh");
+  const video = hero?.querySelector(".wh-hero__bg-video");
   if (!hero || !canvas) return;
 
   const ctx = canvas.getContext("2d");
@@ -507,6 +508,7 @@ function initHeroBokeh() {
   let rafId = null;
   let lastTime = 0;
   let isHeroVisible = true;
+  let isStarted = false;
   let mouseX = 0;
   let mouseY = 0;
   let targetMouseX = 0;
@@ -619,14 +621,35 @@ function initHeroBokeh() {
       drawFrame(0);
       return;
     }
-    if (!rafId && isHeroVisible && !document.hidden) {
+    if (isStarted && !rafId && isHeroVisible && !document.hidden) {
       lastTime = 0;
       rafId = window.requestAnimationFrame(loop);
     }
   };
 
+  // 히어로 영상 후반부/종료 시점에 맞춰 보케 효과 활성화
+  const activateBokeh = () => {
+    if (isStarted) return;
+    isStarted = true;
+    canvas.classList.add("is-active");
+    start();
+  };
+
   resize();
-  start();
+
+  if (video) {
+    const onTimeUpdate = () => {
+      if (video.currentTime >= 5.5 || video.ended) {
+        video.removeEventListener("timeupdate", onTimeUpdate);
+        activateBokeh();
+      }
+    };
+    video.addEventListener("timeupdate", onTimeUpdate);
+    video.addEventListener("ended", activateBokeh, { once: true });
+    window.setTimeout(activateBokeh, 5500);
+  } else {
+    window.setTimeout(activateBokeh, 5500);
+  }
 
   window.addEventListener("resize", resize, { passive: true });
   hero.addEventListener(
@@ -656,7 +679,7 @@ function initHeroBokeh() {
 }
 
 function initHeroScrollIndicator() {
-  const scrollEl = document.querySelector(".about-hero__scroll");
+  const scrollEl = document.querySelector(".wh-hero__scroll");
   if (!scrollEl) return;
 
   const update = () => {
