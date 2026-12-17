@@ -592,6 +592,17 @@ export function initHeaderGnb() {
       isTransitioning = false;
       pageWrap.classList.remove("wh-hero-pending");
       window.dispatchEvent(new Event("wh:page-entered"));
+
+      // 해시(#sec-business 등)가 포함된 페이지 전환 시 해당 섹션으로 이동
+      if (targetUrl.hash) {
+        const hashId = decodeURIComponent(targetUrl.hash.slice(1));
+        const hashTarget = hashId ? document.getElementById(hashId) : null;
+        if (hashTarget) {
+          requestAnimationFrame(() => {
+            hashTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
       // 메뉴 이동 완료 후 1초 대기 뒤 새 페이지 히어로 영상 재생
       videoResumeTimer = setTimeout(() => {
         videoResumeTimer = null;
