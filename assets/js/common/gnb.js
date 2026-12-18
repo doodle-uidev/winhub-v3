@@ -704,6 +704,23 @@ export function initHeaderGnb() {
     const url = new URL(rawHref, window.location.href);
     if (url.origin !== window.location.origin) return;
 
+    // 약관/법적 고지 뒤로가기 버튼은 직전 방문 페이지로 히스토리 백 (히스토리 없으면 /index.html 폴백)
+    if (link.classList.contains("wh-policy-back-btn")) {
+      let hasSameOriginReferrer = false;
+      try {
+        hasSameOriginReferrer = Boolean(
+          document.referrer && new URL(document.referrer, window.location.href).origin === window.location.origin
+        );
+      } catch {
+        hasSameOriginReferrer = false;
+      }
+      if (currentNavIdx > 0 || (window.history.length > 1 && hasSameOriginReferrer)) {
+        e.preventDefault();
+        window.history.back();
+        return;
+      }
+    }
+
     navigateWithCurtain(e, url.href);
   });
 
@@ -869,6 +886,7 @@ export function initHeaderGnb() {
 
   initBackToTop();
   initDisabledLinks();
+  initBrochureModal();
 }
 
 // 임시 비활성화된 타 페이지 이동 링크 클릭 차단
@@ -909,5 +927,297 @@ function initBackToTop() {
 
   topBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// 회사소개서 다운로드 리드 수집 모달 (전 페이지 공통)
+function initBrochureModal() {
+  if (document.getElementById("wh-brochure-modal")) return;
+
+  // 세션 최초 유입 경로(네이버/구글 검색 등) 보존
+  try {
+    if (!sessionStorage.getItem("wh_entry_referrer")) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const utm = urlParams.get("utm_source");
+      const ref = document.referrer;
+      const entry = utm ? `UTM: ${utm}` : (ref || "직접 방문 (URL 입력/북마크)");
+      sessionStorage.setItem("wh_entry_referrer", entry);
+    }
+  } catch {
+    /* storage 차단 환경 무시 */
+  }
+
+  const EMAILJS_PUBLIC_KEY = "KP61W9VFSlI9aXaqE";
+  const EMAILJS_SERVICE_ID = "service_9s8v415";
+  const EMAILJS_TEMPLATE_ID = "template_6sor7sm";
+
+  const modal = document.createElement("div");
+  modal.id = "wh-brochure-modal";
+  modal.className = "wh-brochure-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "wh-brochure-title");
+
+  modal.innerHTML = `
+    <div class="wh-brochure-modal__backdrop" data-brochure-close></div>
+    <div class="wh-brochure-modal__dialog">
+      <button type="button" class="wh-brochure-modal__close" aria-label="닫기" data-brochure-close>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <span class="wh-brochure-modal__eyebrow">Company Profile</span>
+      <h2 class="wh-brochure-modal__title" id="wh-brochure-title">WINHUB 회사소개서 다운로드</h2>
+      <p class="wh-brochure-modal__desc">
+        정보를 입력하시면 즉시 회사소개서(PDF)를 다운로드하실 수 있습니다.
+      </p>
+
+      <form class="wh-brochure-modal__form" id="wh-brochure-form" novalidate>
+        <div class="wh-brochure-modal__field">
+          <label class="wh-brochure-modal__label" for="wh-brochure-company">
+            회사명<span class="is-req">*</span>
+          </label>
+          <input
+            type="text"
+            id="wh-brochure-company"
+            name="company"
+            class="wh-brochure-modal__input"
+            placeholder="예: (주)윈허브"
+            required
+          />
+        </div>
+
+        <div class="wh-brochure-modal__field">
+          <label class="wh-brochure-modal__label" for="wh-brochure-email">
+            이메일<span class="is-req">*</span>
+          </label>
+          <input
+            type="email"
+            id="wh-brochure-email"
+            name="email"
+            class="wh-brochure-modal__input"
+            placeholder="name@company.co.kr"
+            required
+          />
+        </div>
+
+        <div class="wh-brochure-modal__field">
+          <label class="wh-brochure-modal__label" for="wh-brochure-name">
+            담당자명 (선택)
+          </label>
+          <input
+            type="text"
+            id="wh-brochure-name"
+            name="name"
+            class="wh-brochure-modal__input"
+            placeholder="성함 또는 직책"
+          />
+        </div>
+
+        <label class="wh-brochure-modal__agree">
+          <input type="checkbox" id="wh-brochure-agree" required />
+          <span>
+            <a href="/pages/policy-privacy.html" target="_blank" rel="noopener noreferrer">개인정보 수집 및 이용</a>에 동의합니다.
+          </span>
+        </label>
+
+        <p class="wh-brochure-modal__error" id="wh-brochure-error" role="alert"></p>
+
+        <button type="submit" class="wh-brochure-modal__submit" id="wh-brochure-submit">
+          <span>소개서 다운로드</span>
+        </button>
+      </form>
+
+      <div class="wh-brochure-modal__done">
+        <div class="wh-brochure-modal__done-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="wh-brochure-modal__done-title">다운로드가 시작되었습니다</h3>
+        <p class="wh-brochure-modal__done-desc">
+          브라우저 다운로드가 자동으로 시작되지 않으면 아래 버튼을 눌러 다시 받아주세요.
+        </p>
+        <button type="button" class="wh-brochure-modal__submit" id="wh-brochure-retry">
+          <span>PDF 다시 다운로드</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const form = document.getElementById("wh-brochure-form");
+  const companyInput = document.getElementById("wh-brochure-company");
+  const emailInput = document.getElementById("wh-brochure-email");
+  const nameInput = document.getElementById("wh-brochure-name");
+  const agreeInput = document.getElementById("wh-brochure-agree");
+  const errorEl = document.getElementById("wh-brochure-error");
+  const submitBtn = document.getElementById("wh-brochure-submit");
+  const retryBtn = document.getElementById("wh-brochure-retry");
+
+  let emailJsPromise = null;
+  const ensureEmailJs = () => {
+    if (window.emailjs && typeof window.emailjs.send === "function") {
+      return Promise.resolve(window.emailjs);
+    }
+    if (emailJsPromise) return emailJsPromise;
+    emailJsPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+      script.async = true;
+      script.onload = () => {
+        if (window.emailjs) {
+          window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+          resolve(window.emailjs);
+        } else {
+          reject(new Error("EmailJS load failed"));
+        }
+      };
+      script.onerror = () => reject(new Error("EmailJS script error"));
+      document.head.appendChild(script);
+    });
+    return emailJsPromise;
+  };
+
+  // Cloudflare Pages Function(/api/brochure) 우선, 로컬/GitHub Pages 정적 폴백 지원
+  const triggerBrochureDownload = async () => {
+    const candidates = [
+      "/api/brochure",
+      "/assets/docs/winhub-company-profile.pdf",
+      "/functions/api/winhub-company-profile.pdf",
+    ];
+
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const contentType = (res.headers.get("content-type") || "").toLowerCase();
+        if (contentType.includes("text/html")) continue;
+
+        const blob = await res.blob();
+        if (!blob || blob.size < 1024) continue;
+
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = "WINHUB_Company_Profile.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+        return true;
+      } catch {
+        /* 다음 후보 경로 시도 */
+      }
+    }
+    return false;
+  };
+
+  const openModal = () => {
+    modal.classList.remove("is-success");
+    errorEl.textContent = "";
+    form.reset();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => companyInput?.focus(), 60);
+  };
+
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-brochure-open]")) {
+      e.preventDefault();
+      openModal();
+      return;
+    }
+    if (e.target.closest("[data-brochure-close]")) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  retryBtn?.addEventListener("click", () => {
+    triggerBrochureDownload();
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorEl.textContent = "";
+
+    const company = companyInput?.value.trim() || "";
+    const email = emailInput?.value.trim() || "";
+    const name = nameInput?.value.trim() || "미입력";
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!company) {
+      errorEl.textContent = "회사명을 입력해 주세요.";
+      companyInput?.focus();
+      return;
+    }
+    if (!email || !emailPattern.test(email)) {
+      errorEl.textContent = "올바른 이메일 주소를 입력해 주세요.";
+      emailInput?.focus();
+      return;
+    }
+    if (!agreeInput?.checked) {
+      errorEl.textContent = "개인정보 수집 및 이용에 동의해 주세요.";
+      agreeInput?.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const submitLabel = submitBtn.querySelector("span");
+    const prevText = submitLabel ? submitLabel.textContent : "소개서 다운로드";
+    if (submitLabel) submitLabel.textContent = "처리 중...";
+
+    try {
+      const emailjs = await ensureEmailJs();
+      const nowStr = new Date().toLocaleString("ko-KR");
+      let entryReferrer = "직접 방문";
+      try {
+        entryReferrer = sessionStorage.getItem("wh_entry_referrer") || document.referrer || "직접 방문";
+      } catch {
+        entryReferrer = document.referrer || "직접 방문";
+      }
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          title: `${company} (${email})`,
+          company,
+          email,
+          name,
+          page_url: window.location.href,
+          referrer: entryReferrer,
+          requested_at: nowStr,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+    } catch (err) {
+      console.warn("Brochure lead mail send skipped:", err);
+    }
+
+    const downloaded = await triggerBrochureDownload();
+    submitBtn.disabled = false;
+    if (submitLabel) submitLabel.textContent = prevText;
+
+    if (downloaded) {
+      modal.classList.add("is-success");
+    } else {
+      errorEl.textContent = "파일을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    }
   });
 }

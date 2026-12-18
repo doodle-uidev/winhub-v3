@@ -190,48 +190,28 @@
   transition: fill 0.35s ease, stroke 0.35s ease, transform 0.35s ease;
 }
 
-/* 1) 99.98% Uptime 아이콘 모션 */
+/* 1) 99.98% Uptime 아이콘 모션 (hover 정방향 / 아웃 시 리버스 트랜지션) */
 .wh-stat-svg--uptime .wh-svg-arrow-badge {
   transform-origin: 30px 30px;
+  transform: translateY(0);
+  transition: fill 0.35s ease, stroke 0.35s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wh-stat-svg--uptime .wh-svg-clock-hand-wrap {
   transform-origin: 84px 63px;
+  transform: rotate(0deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .achievement-card:hover .wh-stat-svg--uptime .wh-svg-arrow-badge {
-  animation: uptimeArrowBounce 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateY(-6px);
 }
 
 .achievement-card:hover .wh-stat-svg--uptime .wh-svg-clock-hand-wrap {
-  animation: uptimeHandSpin 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: rotate(360deg);
 }
 
-@keyframes uptimeArrowBounce {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes uptimeHandSpin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* 2) 15+ YRS 키보드 타이핑 모션 */
+/* 2) 15+ YRS 키보드 타이핑 모션 (hover 정방향 / .is-leaving 아웃 시 역순 리버스) */
 .wh-stat-svg--exp .wh-svg-keycap {
   transform-origin: center center;
 }
@@ -264,6 +244,34 @@
   animation: spacePressPop 0.3s ease 0.46s;
 }
 
+.achievement-card.is-leaving .wh-svg-keycap--0 {
+  animation: spacePressPop 0.26s ease 0.02s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--6 {
+  animation: keyPressPop 0.24s ease 0.08s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--8 {
+  animation: keyPressPop 0.24s ease 0.14s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--4 {
+  animation: keyPressPop 0.24s ease 0.20s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--11 {
+  animation: keyPressPop 0.24s ease 0.26s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--5 {
+  animation: keyPressPop 0.24s ease 0.32s;
+}
+
+.achievement-card.is-leaving .wh-svg-keycap--9 {
+  animation: keyPressPop 0.24s ease 0.38s;
+}
+
 @keyframes keyPressPop {
   0% {
     transform: translateY(0) scale(1);
@@ -292,74 +300,38 @@
   }
 }
 
-/* 3) 50+ SYS 개발자 코드 브래킷 모션 */
-.wh-stat-svg--developer .wh-svg-code-bracket-left,
-.wh-stat-svg--developer .wh-svg-code-slash,
+/* 3) 50+ SYS 개발자 코드 브래킷 모션 (hover < / > 순차 열림, 아웃 > / < 역순 리버스) */
+.wh-stat-svg--developer .wh-svg-code-bracket-left {
+  transform-origin: center center;
+  transform: translateX(0) scale(1);
+  transition: fill 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.wh-stat-svg--developer .wh-svg-code-slash {
+  transform-origin: center center;
+  transform: translateY(0) scale(1);
+  transition: fill 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
 .wh-stat-svg--developer .wh-svg-code-bracket-right {
   transform-origin: center center;
+  transform: translateX(0) scale(1);
+  transition: fill 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
-.achievement-card:hover .wh-svg-code-bracket-left {
-  animation: codeDrawLeft 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s;
+.achievement-card:hover .wh-stat-svg--developer .wh-svg-code-bracket-left {
+  transform: translateX(-3.5px) scale(1.06);
+  transition-delay: 0s;
 }
 
-.achievement-card:hover .wh-svg-code-slash {
-  animation: codeDrawSlash 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+.achievement-card:hover .wh-stat-svg--developer .wh-svg-code-slash {
+  transform: translateY(-2.5px) scale(1.08);
+  transition-delay: 0.08s;
 }
 
-.achievement-card:hover .wh-svg-code-bracket-right {
-  animation: codeDrawRight 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.26s;
-}
-
-@keyframes codeDrawLeft {
-  0% {
-    opacity: 0.4;
-    transform: translateX(-6px) scale(0.92);
-  }
-
-  60% {
-    opacity: 1;
-    transform: translateX(2px) scale(1.06);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes codeDrawSlash {
-  0% {
-    opacity: 0.4;
-    transform: translateY(5px) scale(0.9);
-  }
-
-  60% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.08);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes codeDrawRight {
-  0% {
-    opacity: 0.4;
-    transform: translateX(6px) scale(0.92);
-  }
-
-  60% {
-    opacity: 1;
-    transform: translateX(-2px) scale(1.06);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
+.achievement-card:hover .wh-stat-svg--developer .wh-svg-code-bracket-right {
+  transform: translateX(3.5px) scale(1.06);
+  transition-delay: 0.16s;
 }
 
 /* 4) 24/7 모니터 토폴로지 — JS 실시간 그래프 웨이브 모션 사용 */

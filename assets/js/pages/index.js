@@ -315,7 +315,7 @@ function getRandomCharFor(ch, prev = "") {
   return next;
 }
 
-function scrambleText(el, targetText, stepMs = 22) {
+function scrambleText(el, targetText, stepMs = 22, reverse = false) {
   if (!el || !targetText) return;
   if (el._scrambleTimer) {
     window.clearInterval(el._scrambleTimer);
@@ -325,11 +325,17 @@ function scrambleText(el, targetText, stepMs = 22) {
   const spans = prepareScrambleChars(el, targetText);
   const staggerTicks = 3; // 이전 글자가 풀리는 흐름에 맞춰 순차 등장 (약 66ms 간격)
   const rollTicks = 9; // 속도감 있게 충분히 회전하는 랜덤 횟수
+  const total = spans.length;
   let tickCount = 0;
 
-  // 시작 시 모든 글자 숨김
-  spans.forEach(({ span }) => {
-    span.style.opacity = "0";
+  // 정방향 진입 시에만 시작 전 글자 숨김, 리버스 복귀 시에는 현재 텍스트에서 역순 스크램블
+  spans.forEach(({ span, ch }) => {
+    if (reverse) {
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      span.style.opacity = "1";
+    } else {
+      span.style.opacity = "0";
+    }
   });
 
   el._scrambleTimer = window.setInterval(() => {
@@ -343,11 +349,12 @@ function scrambleText(el, targetText, stepMs = 22) {
         return;
       }
 
-      const startTick = idx * staggerTicks;
+      const orderIdx = reverse ? total - 1 - idx : idx;
+      const startTick = orderIdx * staggerTicks;
       const endTick = startTick + rollTicks;
 
       if (tickCount < startTick) {
-        span.style.opacity = "0";
+        if (!reverse) span.style.opacity = "0";
         allDone = false;
       } else if (tickCount < endTick) {
         span.style.opacity = "1";
@@ -399,7 +406,13 @@ function initAchievementCards() {
   }
 
   cards.forEach((card) => {
+    let leaveTimer = null;
     card.addEventListener("mouseenter", () => {
+      if (leaveTimer) {
+        window.clearTimeout(leaveTimer);
+        leaveTimer = null;
+      }
+      card.classList.remove("is-leaving");
       cards.forEach((c) => c.classList.remove("is-active"));
       card.classList.add("is-active");
       const valueEl = card.querySelector("[data-scramble]");
@@ -410,6 +423,15 @@ function initAchievementCards() {
 
     card.addEventListener("mouseleave", () => {
       card.classList.remove("is-active");
+      card.classList.add("is-leaving");
+      const valueEl = card.querySelector("[data-scramble]");
+      if (valueEl) {
+        scrambleText(valueEl, valueEl.dataset.scramble, 22, true);
+      }
+      leaveTimer = window.setTimeout(() => {
+        card.classList.remove("is-leaving");
+        leaveTimer = null;
+      }, 680);
     });
   });
 
@@ -425,7 +447,9 @@ function initAchievementCards() {
     if (dot1 && dot2 && dot3 && line1 && line2) {
       const base = [50.3, 28.8, 44.6];
       const peak = [28.8, 50.3, 28.8];
-      const delays = [0, 130, 260];
+      const forwardDelays = [0, 130, 260];
+      const reverseDelays = [260, 130, 0];
+      let activeDelays = forwardDelays;
       let rafId = null;
       let startTime = null;
 
@@ -449,9 +473,9 @@ function initAchievementCards() {
       const step = (now) => {
         if (!startTime) startTime = now;
         const elapsed = now - startTime;
-        const p1 = waveEase(elapsed, delays[0]);
-        const p2 = waveEase(elapsed, delays[1]);
-        const p3 = waveEase(elapsed, delays[2]);
+        const p1 = waveEase(elapsed, activeDelays[0]);
+        const p2 = waveEase(elapsed, activeDelays[1]);
+        const p3 = waveEase(elapsed, activeDelays[2]);
 
         applyY(
           base[0] + (peak[0] - base[0]) * p1,
@@ -469,6 +493,14 @@ function initAchievementCards() {
 
       monitorCard.addEventListener("mouseenter", () => {
         if (rafId) window.cancelAnimationFrame(rafId);
+        activeDelays = forwardDelays;
+        startTime = null;
+        rafId = window.requestAnimationFrame(step);
+      });
+
+      monitorCard.addEventListener("mouseleave", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        activeDelays = reverseDelays;
         startTime = null;
         rafId = window.requestAnimationFrame(step);
       });
